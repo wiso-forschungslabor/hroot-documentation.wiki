@@ -1,3 +1,6 @@
+todo: Ingmar macht 2, 3 fertig, ,6
+Jan macht 4 fertig, 5 und 7
+
 Welcome to the hroot-documentation wiki!
 
 1. Installation
