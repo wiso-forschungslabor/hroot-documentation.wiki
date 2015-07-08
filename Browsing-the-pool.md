@@ -1,5 +1,3 @@
-## User management
-
 ### User display, paging and sorting
 
 When you are logged in with the role 'admin', you can browse all users of the system (poolmembers, experimenters and other admins) using the user management page (4th link "Users" in the main menu).
