@@ -7,7 +7,7 @@ When you are logged in with the role 'admin', you can browse all users of the sy
 In a typical installation you will see the following columns of the user list:
 
 - Full name
-- role
+- role (user=pool member, experimenter, admin)
 - email address
 - course of studies
 - gender
