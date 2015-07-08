@@ -2,7 +2,7 @@ Welcome to the hroot-documentation wiki!
 
 1. Installation
 2. Overview
-    2.1. First steps (the first admin account)
+    1. First steps (the first admin account)
     2.2. Areas of the software
     2.3. Roles: Users, Admins, Experimenters
     2.4. Experiments, Sessions, session types
