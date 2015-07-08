@@ -1,0 +1,15 @@
+## Adding users
+
+Adding users can be done in two ways: Users can sign up for themselves, and you can add users manually.
+
+### Registering as a user
+
+Registering in hroot as an experiment participant is easy - just guide your users to the registration page (&lt;your site url&gt;/register). Users have to have a unique email address, they have to pick a password and repeat it, and they have to provide all data fields marked as mandatory (in the official version these fields are first name, last name, gender and student number, but this is configurable).
+
+After providing all necessary data, users will have to confirm their email by visiting the url they receive in the confirmation email.
+
+After registration and confirmation, users can log in and signup for sessions of experiments they were invited for.
+
+### Adding users manually
+
+As an admin, you can add new users manually without the confirmation email loop. Just click on the "Users" item in the admin menu and click "New user" on the top of the page. Fill in all necessary information and click "save" to create the user. Manually created users can log in immediately, so be sure you enter the correct email address, as there is no check whether the email exists using a confirmation email.
