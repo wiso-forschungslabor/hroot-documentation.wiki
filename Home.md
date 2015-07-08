@@ -15,5 +15,8 @@ Welcome to the hroot-documentation wiki!
   4. [[Deleting users]]
   5. [[More user management]]
   6. [[Finding duplicate users]]
-
+4. [[Experiment management]]
+5. [[Calendar]]
+6. [[Sending messages]]
+7. [[Settings]]
 
