@@ -1,5 +1,3 @@
-## Adding users
-
 Adding users can be done in two ways: Users can sign up for themselves, and you can add users manually.
 
 ### Registering as a user
