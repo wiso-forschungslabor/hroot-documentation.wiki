@@ -13,7 +13,7 @@ In the list overview it is possible to create a new experiment, with the button 
 As soon as an experiment is created, sessions can be crated as well as participants and experimenters can be assigned.
 
 ## General settings on Experiments
-The general settings of an existing experiment can be found on the experiments  Options->General tab. Experimenters need the access right "edit common data" to access this page.
+The general settings of an existing experiment can be found on the experiments Options->General tab. Experimenters need the access right "edit common data" to access this page.
 ### Information
 The general settings of an experiment include information about the experiment for internal usage.
 -	Name (mandatory field!)
