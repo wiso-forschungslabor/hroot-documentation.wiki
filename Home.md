@@ -9,11 +9,11 @@ Welcome to the hroot-documentation wiki!
   5. Overview messaging in hroot
 
 3. Subject pool and user management
-  1. Browsing the pool
-  2. Exporting data
-  3. Adding users
-  4. Deleting users
-  5. More user management
-  6. Finding duplicate users
+  1. [[Browsing the pool]]
+  2. [[Exporting data]]
+  3. [[Adding users]]
+  4. [[Deleting users]]
+  5. [[More user management]]
+  6. [[Finding duplicate users]]
 
 
