@@ -79,3 +79,7 @@ When you have selected at least one participant, by checking the box at the fron
 ## Remove participants from sessions
 
 When you have selected at least one participant, by checking the box at the front of the line, you can remove the participants from the session. They will also get no information about this removal, but since they are only removed from the session and are still assigned to the experiment, they can sign up for another session of the experiment, if there is one still available.
+
+## Self removal of participants
+
+Participants can deregister from a session while it is still 24 hours before the start of the session.
