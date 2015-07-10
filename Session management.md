@@ -55,6 +55,27 @@ You can change the subject and body of the email to the default reminder text by
 
 ## Documentating participation
 
+The five columns at the end of the list can be used to document the participation in the session. 
+
+The three checkboxes are corresponding to each other and belong to the show up concept. The headings mean:
+
+-	N - Non show
+	The participant has not shown up for the session.
+-	S - Show 
+	The participant showed up for the session, but due to overbooking could not participate in the session.
+-	P - Participated
+	The participant showed up and participated in the session.
+
+Since the participation includes the show up it is automatically checked if the checkbox for participated is checked. While when the "Non show" checkbox is checked, both other checkboxes are unchecked.
+
+The data from these checkboxes is used internaly to calculate the number of "No show"s and the number of participations. Furthermore the participated checkbox is used for the filters regarding other experiments when assigning participants. Therefore this documentation should be made during or soon after a session. 
+
+The text boxes for Number and amount can be used to document the seating number in the lab and the total amount earned. These values are currently not used in hroot, but they can be exported.  In the future they might be used for statistics or to analyse participants over different experiments.
+
 ## Move participants to other sessions
 
+When you have selected at least one participant, by checking the box at the front of the line, you can move the participants to another session or session group, if there is any. It is possible to move a participant to any session of the same experiment, regardless wether the number of maximum participants is reached or not. There are no checks applied. Also there is no information send to the user of this change. Only a reminder is sent, if a reminder is activated and the reminder has passed the due date.
+
 ## Remove participants from sessions
+
+When you have selected at least one participant, by checking the box at the front of the line, you can remove the participants from the session. They will also get no information about this removal, but since they are only removed from the session and are still assigned to the experiment, they can sign up for another session of the experiment, if there is one still available.
