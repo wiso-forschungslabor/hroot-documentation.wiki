@@ -4,6 +4,7 @@ Jan macht 4 fertig, 5 und 7
 Welcome to the hroot-documentation wiki!
 
 1. Installation
+
 2. Overview
   1. First steps (the first admin account)
   2. Areas of the software
@@ -18,8 +19,18 @@ Welcome to the hroot-documentation wiki!
   4. [[Deleting users]]
   5. [[More user management]]
   6. [[Finding duplicate users]]
-4. [[Experiment management]]
+
+4. Experiment management
+  1. [[Managing Experiments]]
+  2. [[Adding Sessions]]
+  3. [[Assign participants from the pool]]
+  4. [[Inviting participants]]
+  5. [[Session management]]
+  6. [[Waiting list]]
+
 5. [[Calendar]]
+
 6. [[Sending messages]]
+
 7. [[Settings]]
 
