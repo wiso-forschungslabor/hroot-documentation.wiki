@@ -1,3 +1,5 @@
+### Roles: Users, Admins, Experimenters
+
 Users in hroot are categorized in three roles:
 
 _Users_ are typically participants of experiments. They signup to hroot using a register page, they confirm their email address, and then they wait for invitations to experiments. Once they are selected and invited to experiments, they can interact with hroot to register for experiments and to choose their experiment sessions.
