@@ -2,11 +2,11 @@ When you are logged in with the role 'admin', you can browse all experiments of 
 
 In the list overview it is possible to create a new experiment, via the menu item “new experiment“. Moreover in a typical installation you will see 
 
-    ... the name of the experiment in blue, if the experiment is activ;
-    ... the name of the experiment in gray, if the experiment is done;
-    ... on the right side information Registration is inactive, if users can not registrate for the experiment;
-    ... on the right side information Registration is active, if users can registrate for the experiment;
-    ... on the right side information if currently sending invitations.
+* the name of the experiment in blue, if the experiment is activ;
+* the name of the experiment in gray, if the experiment is done;
+* on the right side information Registration is inactive, if users can not registrate for the experiment;
+* on the right side information Registration is active, if users can registrate for the experiment;
+* on the right side information if currently sending invitations.
 
 If you select an experiment an overview of all sessions, grouped and ungrouped, for the selected experiment will be shown.
 
