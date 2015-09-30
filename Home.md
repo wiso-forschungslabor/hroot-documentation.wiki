@@ -19,7 +19,6 @@ Welcome to the hroot-documentation wiki!
   3. [[Adding users]]
   4. [[Deleting users]]
   5. [[More user management]]
-  6. [[Finding duplicate users]]
 
 4. Experiment management
   1. [[Managing Experiments]]
