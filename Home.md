@@ -17,7 +17,7 @@ Welcome to the hroot-documentation wiki!
   2. [[Exporting data]]
   3. [[Adding users]]
   4. [[Deleting users]]
-  5. [[More user management]] -- todo
+  5. [[More user management]]
 
 4. Experiment management
   1. [[Managing Experiments]]
