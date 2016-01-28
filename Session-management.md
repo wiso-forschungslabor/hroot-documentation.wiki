@@ -49,7 +49,7 @@ Crossed out users will also be shown in grey. These users have been marked as de
 
 ## Sending mails to participants
 
-From the session list it is possible to send a message to all session participants or the ones you have checked with the checkbox at the beginning of the line. Since this message is in the context of a session it is possible to use session variables as explained in [sending Messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages). Also these mails will be added to the message history of the experiment
+From the session list it is possible to send a message to all session participants or the ones you have checked with the checkbox at the beginning of the line. Since this message is in the context of a session it is possible to use session variables as explained in [sending messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages). Also these mails will be added to the message history of the experiment
 
 You can change the subject and body of the email to the default reminder text by one click.
 
