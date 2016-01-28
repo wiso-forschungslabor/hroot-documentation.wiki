@@ -43,7 +43,7 @@ The icons in the first column can be
 
 -	crossed circle
 
-	This icon means, that the user was not activated after import. Therefore it can only appear if users were imported from an old database and the activate function was used. Usually you shall not see this icon in the participants list, since not activated users should not be able to sign up for a session, but it can happen when users are assigned to the session manually. The corrsponding users will be shown in grey.
+	This icon means, that the user was not activated after import. Therefore it can only appear if users were imported from an old database and the activate function was used. Usually you shall not see this icon in the participants list, since not activated users should not be able to sign up for a session, but it can happen when users are assigned to the session manually. The corresponding users will be shown in grey.
 
 Crossed out users will also be shown in grey. These users have been marked as deleted, but are kept in the database for documentation purposes.
 
