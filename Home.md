@@ -1,4 +1,4 @@
-todo: Ingmar macht 2, 3 fertig, ,6
+todo: Ingmar macht 2, 3 fertig
 
 todo: Index page and internal links
 
