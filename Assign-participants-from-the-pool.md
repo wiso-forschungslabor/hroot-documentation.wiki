@@ -126,7 +126,7 @@ Again there are two buttons regarding the current result and all checked partici
 
 It is possible to move participants to a session. The participation limits of the session are not checked in this case. Also there is mail send to the participant(s). If the user had signed up for another session, they will be removed from that one.
 
-One may send emails to the complete list or checked users. For more information about this see [Sending out messages].
+One may send emails to the complete list or checked users. For more information about this see [Sending out messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages).
 
 Last it is possible to export the (filtered) list as excel or csv file. Or print it.  
 
