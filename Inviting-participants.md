@@ -4,7 +4,7 @@ Once you have setup your sessions and assigned pool members to an experiment, yo
 
 ## Configuring emails for an experiment
 
-Before you send out invitations you should addapt the email texts for the experiment according to your needs. When creating an experiment the email texts are filled with the default from the [options]. Most of the times these defaults will do, but often there some details differing from the defaults and if the defaults are changed after the creation of an experiment, the texts in the experiments are not changed. How to build the email templates is described in the [Sending messages] section.
+Before you send out invitations you should addapt the email texts for the experiment according to your needs. When creating an experiment the email texts are filled with the default from the [options]. Most of the times these defaults will do, but often there some details differing from the defaults and if the defaults are changed after the creation of an experiment, the texts in the experiments are not changed. How to build the email templates is described in the [Sending Messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages) section.
 
 ## Sending invitations
 
