@@ -118,7 +118,7 @@ After activating the check box which enables the automatic reminder email, there
 
 -	The body of the email.
 
-How to use the email features of hroot is described in [Sending out messages]
+How to use the email features of hroot is described in [Sending out messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages)
 
 ## Deleting sessions
 
