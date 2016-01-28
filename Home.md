@@ -2,8 +2,6 @@ todo: Ingmar macht 2, 3 fertig
 
 todo: Index page and internal links
 
-todo: Deleting users
-
 Welcome to the hroot-documentation wiki!
 
 1. Installation
@@ -18,15 +16,15 @@ Welcome to the hroot-documentation wiki!
   1. [[Browsing the pool]]
   2. [[Exporting data]]
   3. [[Adding users]]
-  4. [[Deleting users]]
-  5. [[More user management]]
+  4. [[Deleting users]] -- todo
+  5. [[More user management]] -- todo
 
 4. Experiment management
   1. [[Managing Experiments]]
   2. [[Adding Sessions]]
   3. [[Assign participants from the pool]]
   4. [[Inviting participants]]
-  5. [[Session management]]
+  5. [[Session management]]  -- todos
   6. [[Waiting list]]
 
 5. [[Calendar]]
