@@ -1,7 +1,5 @@
 todo: Ingmar macht 2, 3 fertig
 
-todo: Index page and internal links
-
 Welcome to the hroot-documentation wiki!
 
 1. Installation
