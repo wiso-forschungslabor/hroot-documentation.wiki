@@ -7,11 +7,18 @@ If you want to have additional information about users, you can use the text fie
 
 As an admin, you can look for the tab "Duplicate accounts" under "Settings" on your Admin Menu. Here you find a list of the accounts with identical first and last names and the creation date of these accounts.
 
-_Accounts marked as deleted are not displayed._
+_Accounts marked as blocked are not displayed._
 
+## Icons and crossed users
 
-todo: 
+The icons in the first column can be
 
-Icons
-Roles
-Login as user for debugging
+-	text bubble
+
+	Stating there is a note attachted to this user. When hovering with the mouse above the icon, the note is displayed.
+
+-	crossed circle
+
+	This icon means, that the user was not activated after import. Therefore it can only appear if users were imported from an old database and the activate function was used. Usually you shall not see this icon in the participants list, since not activated users should not be able to sign up for a session, but it can happen when users are assigned to the session manually. The corresponding users will be shown in grey.
+
+Crossed out users will also be shown in grey. These users have been marked as blocked, but are kept in the database for documentation purposes.
