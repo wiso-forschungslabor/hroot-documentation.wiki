@@ -1,9 +1,3 @@
-***
-
-**Warning - this feature is not yet available**
-
-***
-
 When sending emails in hroot, it is possible to include a variety of variables to include session times, locations and information about whether a session is a single event of belongs to a group of sessions. We will discuss several examples on this page to guide you through the different possibilities
 
 # Invitation emails
