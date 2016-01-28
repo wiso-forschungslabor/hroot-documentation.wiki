@@ -31,7 +31,7 @@ Welcome to the hroot-documentation wiki!
 5. [[Calendar]]
 
 6. [[Sending messages]]
-  1. [[Sending-messages#invitation-emails]]
+  1. [[Invitation emails]]
   2. [[Confirmation emails]]
   3. [[Session reminder emails]]
   4. [[Default locale and date formats]]
