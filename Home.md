@@ -24,7 +24,7 @@ Welcome to the hroot-documentation wiki!
   2. [[Adding Sessions]]
   3. [[Assign participants from the pool]]
   4. [[Inviting participants]]
-  5. [[Session management]]  -- todos
+  5. [[Session management]]
   6. [[Waiting list]]
 
 5. [[Calendar]]
