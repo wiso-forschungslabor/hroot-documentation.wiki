@@ -43,7 +43,7 @@ Locations can only be deleted if they are not in use for any session or booking.
 
 On the "Emails" tab there can be defined a set of default emails. These default emails are used when creating an experiment to pre fill the experiment emails with these defaults. Changing the defaults **will not** change any email text in existing experiments.
 
-How to build a template for these emails is explained in [[Sending out messages]].b
+How to build a template for these emails is explained in [sending out messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages)
 
 It is possible to predefine here:
 
