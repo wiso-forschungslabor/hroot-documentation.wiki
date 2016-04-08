@@ -5,10 +5,9 @@ Welcome to the hroot-documentation wiki!
 1. Installation
 
 2. Overview
-  1. [[First steps]] (the first admin account)
-  2. [[Areas of the software]]
-  3. [[Roles: Users, Admins, Experimenters]]
-  4. [[Experiments, Sessions, session types]]
+  1. [[First steps]]
+  2. [[Roles: Users, Admins, Experimenters]]
+  3. [[Experiments, Sessions, session types]]
 
 3. Subject pool and user management
   1. [[Browsing the pool]]
