@@ -1,6 +1,5 @@
-todo: Ingmar macht 2, 3 fertig
 
-Welcome to the hroot-documentation wiki!
+## Welcome to the hroot documentation project!
 
 1. Installation
 
