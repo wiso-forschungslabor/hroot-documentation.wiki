@@ -13,7 +13,7 @@
   4. [[Language configuration and timezone]]
   5. [[Production server with Phusion Passenger]]
   6. [[Cronjob for background task]]
-2. Overview
+2. [[Overview]]
   1. [[First steps]]
   2. [[Roles: Users, Admins, Experimenters]]
   3. [[Experiments, Sessions, session types]]
