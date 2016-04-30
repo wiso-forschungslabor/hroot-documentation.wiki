@@ -13,7 +13,7 @@ in case you only have a production environment.
 Access the url http://localhost:3000 to see your server in action for the first time. You should be able to log in with the email `admin@domain.net` and the password `admin_12345`. If you want to evaluate hroot, you can do so with a local server, just keep in mind, that for a real installation, you need to setup hroot as a production server together with a webserver (i.e. apache). Also, several features are not working in the local server mode, a background job for sending emails is missing for example, so no emails will be sent out by the server.
 
 ***
-** Do not use the development server on port 3000 to run a live hroot site! The performance and security of the development server is not sufficient to run a website with hundreds of users! **
+**Do not use the development server on port 3000 to run a live hroot site! The performance and security of the development server is not sufficient to run a website with hundreds of users!**
 ***
 
 
