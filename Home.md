@@ -6,8 +6,7 @@
   2. [[Some terms and concepts in hroot]]
   3. [[Software project overview]]
 
-1. Installation
-  0. [[Overview Installation]]
+1. [[Installation]]
   1. [[Some concepts and terms explained]]
   2. [[Getting the source, Gem installation and database setup]]
   3. [[Starting a local server and running automated tests]]
