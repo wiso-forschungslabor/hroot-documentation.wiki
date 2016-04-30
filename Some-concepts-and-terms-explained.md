@@ -58,10 +58,6 @@ To run hroot in production mode, a webserver is required. For testing purposes, 
 
 Another popular server option is [unicorn](http://unicorn.bogomips.org/), in this case Apache serves only as a proxy.
 
-### Capistrano and deploys
-
-Capistrano is a deployment tool which helps you getting your local hroot code to a server. If you plan to develop features for hroot, it is a good idea to get used to capistrano. If you just want to install hroot and use it as a user, capistrano is a bit too much, so just skip the capistrano sections
-
 ## Hroot concepts
 
 ### Users and roles
