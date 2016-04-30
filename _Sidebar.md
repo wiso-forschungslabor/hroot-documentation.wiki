@@ -1,16 +1,18 @@
-1. Installation
-  1. [[Some concepts and terms explained]]
-  2. [[Getting the source, Gem installation and database setup]]
-  3. [[Starting a local server and running automated tests]]
-  4. [[Basic configuration]]
-  5. [[Language configuration and timezone]]
-  6. [[Production server with Phusion Passenger]]
-  7. [[Cronjob for background task]]
+0. Introduction
+  1. [[About the hroot project]]
+  2. [[Some terms and concepts in hroot]]
+  3. [[Software project overview]]
 
-2. Overview
-  1. [[First steps]]
-  2. [[Roles: Users, Admins, Experimenters]]
-  3. [[Experiments, Sessions, session types]]
+1. [[Installation]]
+  1. [[Getting the source, Gem installation and database setup]]
+  2. [[Starting a local server and running automated tests]]
+  3. [[Basic configuration]]
+  4. [[Language configuration and timezone]]
+  5. [[Production server with Phusion Passenger]]
+  6. [[Cronjob for background task]]
+2. [[Overview]]
+  1. [[Roles: Users, Admins, Experimenters]]
+  2. [[Experiments, Sessions, session types]]
 
 3. Subject pool and user management
   1. [[Browsing the pool]]
