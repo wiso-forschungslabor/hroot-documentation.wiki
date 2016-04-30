@@ -2,7 +2,7 @@
 ## Welcome to the hroot documentation project!
 
 1. Installation
-
+  1. [[Overview]]
 2. Overview
   1. [[First steps]]
   2. [[Roles: Users, Admins, Experimenters]]
