@@ -1,3 +1,6 @@
+1. Installation
+  1. [[Some concepts and terms explained]]
+
 2. Overview
   1. [[First steps]]
   2. [[Roles: Users, Admins, Experimenters]]
