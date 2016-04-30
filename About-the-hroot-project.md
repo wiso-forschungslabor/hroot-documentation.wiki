@@ -11,13 +11,9 @@ Reference:
 
 hroot is implemented with Ruby on Rails, a powerful web development framework. However, installation and maintenance of a webserver running Rails is a bit more challenging than installing a PHP-Site.
 
-__Please do not work with the main repository. Create yourself a fork of the main repository. For help see [Fork a Repo](https://help.github.com/articles/fork-a-repo).__
-
-This way, you can commit your configuration changes to your own repository and add to or change the code without interfering with the code of the main repository. To get updates added to the main repository after your fork, see the above help page "Step 3" and "Pull in upstream changes".
-
 ### Getting help and reporting bugs
 
-Since this software is relatively new and we haven't had much feedback of users of hroot, this documentation might be a bit lacking. Please contribute your experience using hroot by sending us emails, or contacting us in case of problems.
+Please contribute your experience using hroot by sending us emails, or contacting us in case of problems.
 
 If you find bugs or have a good idea about a feature, please use the Github issue tracker for this project: https://github.com/wiso-forschungslabor/hroot/issues.
 
