@@ -2,7 +2,13 @@
 ## Welcome to the hroot documentation project!
 
 1. Installation
-  1. [[Overview]]
+  1. [[Some concepts and terms explained]]
+  2. [[Getting the source, Gem installation and database setup]]
+  3. [[Starting a local server and running automated tests]]
+  4. [[Basic configuration]]
+  5. [[Language configuration and timezone]]
+  6. [[Production server with Phusion Passenger]]
+  7. [[Cronjob for background task]]
 2. Overview
   1. [[First steps]]
   2. [[Roles: Users, Admins, Experimenters]]
