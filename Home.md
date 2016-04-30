@@ -2,9 +2,9 @@
 ## Welcome to the hroot documentation project!
 
 0. Introduction
-  1. About the hroot project
-  2. Some terms and concepts in hroot
-  3. Software project overview
+  1. [[About the hroot project]]
+  2. [[Some terms and concepts in hroot]]
+  3. [[Software project overview]]
 
 1. Installation
   1. [[Some concepts and terms explained]]
