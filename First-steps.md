@@ -1,4 +1,4 @@
-After installing hroot using our installation guide, you start off with a very first user (login: admin@domain.net, password: admin_12345).
+After installing hroot using our installation guide, you start off with a very first user (login: admin@domain.net, password: _admin_12345_).
 
 The first step should be to change this user - click on the user menu and choose your first user, then click edit. Add your email address and a secure password, this user is now your admin account.
 
