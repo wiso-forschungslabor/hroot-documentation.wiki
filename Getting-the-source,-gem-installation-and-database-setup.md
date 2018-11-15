@@ -68,5 +68,7 @@ Lastly we need an initial user, you can insert this data using
 
 This will create a very first user with the email `admin@domain.net` and the password `admin_12345`
 
+It should be very clear and self-explanatory, that you have to change the password of this user immediately, otherwise you will have a well known open account. Duh.
+
 You should now be ready to start the server for the first time locally. Proceed to the next chapter: [[Starting a local server and running automated tests]]
 
