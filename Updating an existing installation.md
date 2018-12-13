@@ -1,8 +1,6 @@
 ## Updating an existing installation
 
-<div style="color:red">
-    Read this first: Before you make any changes to an existing installation, please make a complete copy of a) the database of your installation (via a mysql client or `mysqldump`) and b) your complete source folder.
-</div>
+**Read this first: Before you make any changes to an existing installation, please make a complete copy of a) the database of your installation (via a mysql client or `mysqldump`) and b) your complete source folder.**
 
 Updating an existing is similar to installing hroot - depending on how many changes you made to the original code you can do an update in the following ways:
 
