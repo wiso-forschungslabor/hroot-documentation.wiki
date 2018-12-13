@@ -23,7 +23,7 @@ This will take a minute or two, bundler will now fetch and install all necessary
 
     gem install bundler
 
-To give you some background information here: The required gems of hroot are defined in the file Gemfile in the root folder of the hroot project. Since from time to time, gems are updated, the exact version of the installed gems are defined in the file Gemfile.lock. You can update gems yourself, but be careful, as newer versions migt break some features of hroot. It is best to just run bundle install, we will upgrade the gems from time to time and checkin a new version of the Gemfile and Gemfile.lock, This way, you can be sure to have a compatible set of gems.
+To give you some background information here: The required gems of hroot are defined in the file Gemfile in the root folder of the hroot project. Since from time to time, gems are updated, the exact version of the installed gems are defined in the file Gemfile.lock. You can update gems yourself, but be careful, as newer versions might break some features of hroot. It is best to just run bundle install, we will upgrade the gems from time to time and checkin a new version of the Gemfile and Gemfile.lock, This way, you can be sure to have a compatible set of gems.
 
 
 
@@ -68,7 +68,7 @@ Lastly we need an initial user, you can insert this data using
 
 This will create a very first user with the email `admin@domain.net` and the password `admin_12345`
 
-It should be very clear and self-explanatory, that you have to change the password of this user immediately, otherwise you will have a well known open account. Duh.
+It should be very clear and self-explanatory, that you have to change the password of this user immediately, otherwise you will have a well known open account.
 
 You should now be ready to start the server for the first time locally. Proceed to the next chapter: [[Starting a local server and running automated tests]]
 
