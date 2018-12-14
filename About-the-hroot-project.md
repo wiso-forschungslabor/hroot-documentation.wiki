@@ -1,8 +1,9 @@
-Hroot is a web-based software for the organisation and management of experiments, experimenters and participants. It is developed by the WiSo research laboratory of the University of Hamburg (http://www.wiso.uni-hamburg.de/en/forschung/forschungslabor/home/). If you have questions that go beyond this wiki documentation, please feel free to contact us at the University of Hamburg. Technical staff in charge for support: thais.m.hamasaki@wiso.uni-hamburg.de. 
+Hroot is a web-based software for the organisation and management of experiments, experimenters and participants. It is developed by the WiSo research laboratory of the University of Hamburg (http://www.wiso.uni-hamburg.de/en/forschung/forschungslabor/home/). If you have questions that go beyond this wiki documentation, please feel free to contact us at the University of Hamburg. Contact technical staff in charge of support: experiments@wiso.uni-hamburg.de. 
 
 You can install and use hroot for free, the program can be licensed free of charge. To receive the software just download the hroot license agreement on our homepage (http://www.wiso.uni-hamburg.de/en/forschung/forschungslabor/experimentallabor/aktuelle-projekte/hroot/) and send us four completely filled and signed copies via postal service to the following address: Universität Hamburg, School of Business, Economics and Social Sciences, WiSo Research Laboratory, Von-Melle-Park 5, 20146 Hamburg,Germany.
 
 When you report results of experiments administered with hroot, the licence requires that you mention its use in your publication and cite our Working Paper. The correct citation is: 
+
 > The experiment was organized and recruited with the software hroot (Bock, Nicklisch, Baetge 2012).
 
 Reference: 

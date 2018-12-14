@@ -14,13 +14,13 @@ Next, `cd` into the hroot directory. RVM should now automatically choose ruby 2.
 
 ### Installing required gems
 
-Gems are packages in the ruby world, and hroot relies on a number of these packages. We use `bundler` to manage these dependencies. Initially run `gem install bundler` to install this tool
+Gems are packages in the ruby world, and hroot relies on a number of these packages. We use `bundler` to manage these dependencies. Initially run `gem install bundler` to install this tool.
 
-Now we can install the gems which are necessary to run hroot. We will use bundler for this, run:
+Now we can install the gems which are necessary to run hroot. We will use bundler for this, run the following command in your hroot folder:
 
     bundle install
 
-This will take a minute or two, bundler will now fetch and install all necessary gems for hroot. On some systems you might experience error messages, but we are not able to cover all possible problems here. Usually any installation problem of gems can be quickly resolved by looking for an answer on stackoverflow.com, which has a large ruby on rails community.
+This will take a minute or two, bundler will now fetch and install all necessary gems for hroot. On some systems you might experience error messages, but we are not able to cover all possible problems here. Usually any installation problem of gems can be quickly resolved by looking for an answer on stackoverflow.com, which has a large ruby on rails community. Also, most of the time a failing gem is simply due to missing dependencies which can be installed via aptitude or yum depending on your linux flavor.
 
 To give you some background information here: The required gems of hroot are defined in the file Gemfile in the root folder of the hroot project. Since from time to time, gems are updated, the exact version of the installed gems are defined in the file Gemfile.lock. You can update gems yourself, but be careful, as newer versions might break some features of hroot. It is best to just run bundle install, we will upgrade the gems from time to time and checkin a new version of the `Gemfile` and `Gemfile.lock`. 
 
