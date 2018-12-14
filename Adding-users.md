@@ -13,6 +13,7 @@ The content of the start page can be configured manually, if you want to link to
     <a href="/register">Register now!</a>
 
 You can edit the start page content in _Settings_ / _Texts_
+
 ### Adding users manually
 
 As an admin, you can add new users manually without the confirmation email loop. Just click on the "Users" item in the admin menu and click "New user" on the top of the page. Fill in all necessary information and click "save" to create the user. Manually created users can log in immediately, there is no confirmation of email address, so be sure you enter the correct email address, as there is no check whether the email exists using a confirmation email.

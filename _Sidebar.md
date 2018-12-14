@@ -10,18 +10,22 @@
    4. [[Language configuration and timezone]]
    5. [[Production server with Phusion Passenger]]
    6. [[Cronjob for background task]]
-2. [[Overview]]
+   7. [[Custom field definitions]]
+
+2. [[Updating an existing installation]]
+
+3. [[Overview]]
    1. [[Roles: Users, Admins, Experimenters]]
    2. [[Experiments, Sessions, session types]] 
 
-3. Subject pool and user management
+4. Subject pool and user management
    1. [[Browsing the pool]]
    2. [[Exporting data]]
    3. [[Adding users]]
    4. [[Deleting users]]
    5. [[More user management]]
 
-4. Experiment management
+5. Experiment management
    1. [[Managing Experiments]]
    2. [[Adding Sessions]]
    3. [[Assign participants from the pool]]
@@ -29,12 +33,12 @@
    5. [[Session management]]
    6. [[Waiting list]]
 
-5. [[Calendar]]
+6. [[Calendar]]
 
-6. [[Sending messages]]
+7. [[Sending messages]]
    1. [[Invitation emails]]
    2. [[Confirmation emails]]
    3. [[Session reminder emails]]
    4. [[Default locale and date formats]]
 
-7. [[Settings]]
+8. [[Settings]]

@@ -34,4 +34,15 @@ Once you have successfully installed Phusion Passenger, you can change the apach
 
 Now you should be able to access your server with the url `www.your-server-name.org`, running in production mode.
 
-We also advise you to use `https` to serve hroot, since passwords are submitted in plaintext, so you should consider obtaining an ssl certificate and run your server securely.
+We also advise strongly you to use `https` to serve hroot. Please obtain the necessary ssl certificates and run your server securely.
+
+
+## Assets in the production environment
+
+To speed up serving the static assets, these should get preompiled in a production environment. Missing this step is often also the reason for a broken layout once the server is put into production mode.
+
+To generate the production ready CSS and JS files, run
+
+    RAILS_ENV=production rails assets:precompile
+
+This step must be repeated if you make changes to the javascript or CSS files of hroot.

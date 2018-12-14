@@ -16,6 +16,13 @@ Note: the content and naming of variables in config files might change between v
 
 Since the database usually evolves and adds new columns and tables, you will have to run `rake db:migrate` (or `RAILS_ENV=production rake db:migrate` in case you have multiple environments) to update your database to the latest version. It is crucial to have a backup before running this script in case of problems!
 
+### Updating ruby and gems
+
+When installing a new version of hroot, chances are high that you should also install a current version of ruby - as of time of writing, the current ruby version is 2.5.3, please use `rvm` or your preferred method of installation to update your ruby version.
+
+Along with an update of ruby, you will have to update the gems necessary to run hroot. This can be done by running `bundle install` in your hroot folder (and if bundler is not installed, run `gem install bundler`).
+
+
 ### Merging the code updates with your source
 
 If you have made substantial code changes, you can add the github repository of hroot as a remote using git and fetch/merge the code of the new version with your code. Be aware that this is a bit advanced and might result in merge conflicts, which have to be resolved manually.

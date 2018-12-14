@@ -1,6 +1,4 @@
-After installing hroot using our installation guide, you start off with a very first user (login: admin@domain.net, password: _admin_12345_).
-
-The first step should be to change this user - click on the user menu and choose your first user, then click edit. Add your email address and a secure password, this user is now your admin account.
+After installing hroot using our installation guide, you start off with a very first user, see [[Getting the source, Gem installation and database setup]] on how to create and initial admin user.
 
 To prepare for your first experiments, you might want to setup some additional data: Head over to [[Settings]] where you can add your experiment locations. Also, now is a good time to author the default texts for emails sent by the system - these default texts will be copied to new experiments and can be changed by the experimenters.
 

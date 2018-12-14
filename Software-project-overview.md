@@ -36,11 +36,11 @@ Packages and external add-ons are called gems in the ruby world. hroot uses many
 
 hroot uses the rails i18n framework, meaning that all text strings are stored in languages files (in .yml format). This way the user can choose the interface language, and it is fairly easy to add more languages. See [config/locales/en.yml](https://github.com/wiso-forschungslabor/hroot/blob/master/config/locales/en.yml) for an example. Currently, we have locales for English and German, we are more than happy about additional locales, please contribute if you have the time.
 
-### rake
+### rake and rails
 
-Rake is the ruby build tool, you can compare it to make in the C world or ant in the Java world. We will use rake in the shell to perform tasks like database creation and migration or asset compilation. You can get an overview of all tasks if you run
+In ealier versions of hroot and rails, rake was used as a task runner - however, most tasks are not run using the `rails` command. You can get an overview over all tasks by running 
 
-    rake -T
+    rails -T
 
 in your hroot home folder.
 

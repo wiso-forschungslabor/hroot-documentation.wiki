@@ -1,11 +1,15 @@
 Sometimes users want to close their account, and depending on your location, different legal requirements about storing and deleting data might apply - here we list the current options for removing data.
 
-Currently there is no automated way for users to close their account - if you are legally obliged to support that option, provide contact information, so users can send you an email, if they want to close their account. Future versions of hroot might include an automated request for account deletion. The best way to inform users about their options to leave the system is the start page, the signup page and the content of the signup email.
+There are four different ways of blocking or deleting a user:
 
-You have three diferent ways of deleting a user:
+### Block user
+Users will be marked as blocked - they can't log in anymore, but all data will remain in the system. Blocking can be removed later. Blocked users will not appear on the page for assigning new users, but they will appear on the list of assigned users, styled as crossed out.
 
-You can simply block a user by selecting the user in the main user list and select _Block user accounts_ from the _Selected users_ menu (this menu appears once you select one or more users using the checkbox). It will remove a user but keep the history. The data of this user will be kept, however the user will not be able to log in, and experimenters will not be able to add this user as a participant for new experiments.
+### Delete user
+Personal data will be removed permanently, but the user will still appear in sessions as anonymous. So the payout and participation information will be kept, but you will not be able to identify the user.
 
-If you have the legal requirement to remove personal data, you can use one of the other two delete function _Delete user_ from _Edit User_ - with or without blocking the email addresse. You will delete the personal information of the user (name/surname/email) - this way you can keep the correct session participation counts intact, but can still remove the personal data of a user. 
+### Delete and blacklist user
+Personal data will be removed permanently and the email will be blacklisted, but the user will still appear in sessions as anonymous. So the payout and participation information will be kept, but you will not be able to identify the user. You can find the blacklisted emails and other attributes in the settings area, where you can also remove entries from the blacklist.
 
-You can choose to block the email address, the user will be no allowed to registrate a new account with the email same address in hroot. That prevents that an deleted user participate two times in the same experiment.
+### Erase all user related information:
+All user data will be deleted permanently. Warning - this will also delete all session participation entries and any history entries of emails, so it will remove session history entries and payout information and wipe any information of the user entirely.
