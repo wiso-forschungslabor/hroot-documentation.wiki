@@ -4,11 +4,11 @@ You can install and use hroot for free, the program can be licensed free of char
 
 When you report results of experiments administered with hroot, the licence requires that you mention its use in your publication and cite our Working Paper. The correct citation is: 
 
-> The experiment was organized and recruited with the software hroot (Bock, Nicklisch, Baetge 2012).
+> The experiment was organized and recruited with the software hroot (Bock, Olaf, Ingmar Baetge & Andreas Nicklisch, 2014).
 
 Reference: 
 
-> Olaf Bock; Andreas Nicklisch; Ingmar Baetge (2012): hroot: Hamburg registration and organization online tool. WiSo-HH Working Paper Series No. 1, 2012.
+> Bock, Olaf, Ingmar Baetge & Andreas Nicklisch (2014). hroot – Hamburg registration and organization online tool. European Economic Review 71, 117-120.
 
 hroot is implemented with Ruby on Rails, a powerful web development framework. However, installation and maintenance of a webserver running Rails is a bit more challenging than installing a PHP-Site.
 
