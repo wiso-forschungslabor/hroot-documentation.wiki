@@ -16,5 +16,5 @@ hroot is implemented with Ruby on Rails, a powerful web development framework. H
 
 Please contribute your experience using hroot by sending us emails, or contacting us in case of problems.
 
-If you find bugs or have a good idea about a feature, please use the Github issue tracker for this project: https://github.com/wiso-forschungslabor/hroot/issues. You can also send us an email via experiments@wiso.uni-hamburg.de.
+If you find bugs or have a good idea about a feature, please use the Github issue tracker for this project: https://github.com/wiso-forschungslabor/hroot/issues. You can also send us an email via hroot.wiso@uni-hamburg.de.
 
