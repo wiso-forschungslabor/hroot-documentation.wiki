@@ -61,7 +61,7 @@ The following column types are used, depending on the field type:
 | ----------- | -------------------- |
 | `:text`        | `VARCHAR(255)` or `TEXT` |
 | `:date`        | `DATE`                 |
-| `:selection` | `VARCHAR(255)` or `TEXT` if your `db_values` are strings or if you want to allow multi-selection, or INT if your `db_values` are numbers and you don't allow multi-selection |
+| `:selection` | `VARCHAR(255)` or `TEXT` if your `db_values` are strings or if you want to allow multi-selection, or `INT` if your `db_values` are numbers and you don't allow multi-selection |
 | `:boolean`, `:bool`, `:yesno`, `:checkbox`, `:approval`  |  `BOOLEAN`  |
 
 ## Providing translations
@@ -77,6 +77,8 @@ For a typical selection column, the following translation keys will have to be p
 | `activerecord.attributes.user.custom_[columnname]` | form captions |
 | `search.links.[columnname]` | links for filters in admin backend |
 | `search.titles.custom_[columnname]` | admin backend, column selection |
-| `user.column_header.custom_[columnname]` |  admin backend, column header| 
+| `user.column_header.custom_[columnname]` | admin backend, column header| 
 | `customfields.[columnname].value1`, `customfields.[columnname].value2`, ... | caption of value if your `db_values` are numbers |
 | `customfields.[columnname].[string1]`, `customfields.[columnname].[string2]`, ... | caption of value if your `db_values` are strings, and the column should be translated |
+
+Missing translations will be shown as `translation missing...` in the UI, so you can simply visit the pages of your hroot installation and provide translation keys as you find them.
