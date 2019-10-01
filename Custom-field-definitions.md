@@ -18,7 +18,7 @@ Custom field definitions are placed in the config files (i.e. `production.log`),
       { type: :text, name: :student_id },
     
       # a custom gender field with 3 options, meaning of values 1, 2 and 3 is determined by translations
-      { type: :selection, name: :gender, db_values: [1, 2, 3] },  # a custom gender field with 3 options
+      { type: :selection, name: :gender, db_values: [1, 2, 3] }
 
       # an optional birthday date field
       { type: :date, name: :birthday, required: false },
