@@ -11,7 +11,7 @@ Adding a custom field consists of 3 steps - you have to configure the field in o
 
 ## Configuration of custom fields
 
-Custom field definitions are placed in the config files (i.e. `production.log`), here are some example definitions:
+Custom field definitions are placed in the config files (i.e. `config/environments/production.rb`), here are some example definitions:
 
     config.customfields = [
       # a custom mandatory text field named student_id
