@@ -1,5 +1,3 @@
-# Custom field definitions
-
 Most labs need to introduce some custom field definitions - hroot provides a simple mechanism for customization: You can add additional fields to the user table. At the moment, the following field types are supported:
 
 - free text entry
