@@ -43,6 +43,8 @@ __required__: Either `true` or `false` - determines if the value is optional or 
 
 __store_multiple__: Either `true` or `false` - for a selection field, determines whether a user can pick multiple values from a selection - default is `false`.
 
+__other_option__: Either `true` or `false` - for a selection field, determines whether a user can pick an additional value "other" - this will then display a text field, where users can provide a textual value. Textual values are currently not searchable and do not show up in the backend search, this should  be improved in the future.
+
 ## Changes to the database
 
 For each custom field, a corresponding database column (prefixed with `custom_`) must be created. This can be done with a helper task:
