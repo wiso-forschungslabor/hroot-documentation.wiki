@@ -43,7 +43,9 @@ __required__: Either `true` or `false` - determines if the value is optional or 
 
 __store_multiple__: Either `true` or `false` - for a selection field, determines whether a user can pick multiple values from a selection - default is `false`.
 
-__other_option__: Either `true` or `false` - for a selection field, determines whether a user can pick an additional value "other" - this will then display a text field, where users can provide a textual value. Textual values are currently not searchable and do not show up in the backend search, this should  be improved in the future.
+__other_option__: Either `true` or `false` - for a selection field, determines whether a user can pick an additional value "other" - this will then display a text field, where users can provide a textual value. Textual values are currently not searchable and do not show up in the backend search, this should  be improved in the future. Default is `false`.
+
+__hidden__: Creates a custom field which is not included in the user-facing forms, so only admins and experimenters can see and manipulate it. Must not be mixed with `required: true`, default is `false`.
 
 ## Changes to the database
 
