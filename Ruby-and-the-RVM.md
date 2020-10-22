@@ -4,7 +4,7 @@ Most linux versions already have a ruby version installed, but since hroot uses 
 
 So the first step will be to install the [Ruby Version Manager RVM](http://rvm.io/). Please visit this site for installation instructions.
 
-Once you have installed the rvm, check you installation with
+Once you have installed the rvm, check your installation with
 
     rvm info
 
