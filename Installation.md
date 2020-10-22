@@ -1,4 +1,4 @@
-To install hroot, we will provide you a fork (a github copy) of hour main repository. For help see [Fork a Repo](https://help.github.com/articles/fork-a-repo).
+To install hroot, we will provide you a fork (a github copy) of our main repository. For help see [Fork a Repo](https://help.github.com/articles/fork-a-repo).
 
 This way, you can commit your configuration changes to your own repository and add to or change the code without interfering with the code of the main repository. To get updates added to the main repository after your fork, see the above help page "Step 3" and "Pull in upstream changes".
 
