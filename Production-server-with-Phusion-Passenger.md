@@ -6,9 +6,8 @@ You can find the installation instructions and the software on this site:
 
 https://www.phusionpassenger.com
 
-There are several way of installing Phusion Passenger. On way is to follow the instructions in the manual of Phusion Passenger: http://www.modrails.com/documentation/Users%20guide%20Apache.html#install_on_debian_ubuntu.
-
-Another simple way of installing Passenger is the installation as a ruby gem, you can find the instructions here: http://www.modrails.com/documentation/Users%20guide%20Apache.html#rubygems_generic_install
+There are several way of installing Phusion Passenger. On way is to follow the instructions in the manual of Phusion Passenger: 
+https://www.phusionpassenger.com/docs/tutorials/deploy_to_production/
 
 Both installation types will guide you through the setup, and setup typically involves the installation of several linux packages as a requirement. The documentation of Passenger is very good, so we would like to point you there for questions.
 
