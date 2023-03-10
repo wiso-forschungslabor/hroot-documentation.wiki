@@ -1,6 +1,6 @@
 hroot uses MySQL as a database server. On many ubuntu versions, MySQL is already installed, you can install it with the following command:
 
-    sudo apt-get install mysql-server mysql-client
+    sudo apt-get install mysql-server mysql-client libmysqlclient-dev
 
 For more information see https://help.ubuntu.com/12.04/serverguide/mysql.html or the documentation of your linux distribution. You can also find a lot of information in the [MySQL installation guide](http://dev.mysql.com/doc/refman/5.5/en/installing.html).
 
