@@ -8,7 +8,7 @@ Open a shell, change to the directory where you want to place the code and run t
 
 Now you have a local copy of the source code.
 
-Next, `cd` into the hroot directory. RVM should now automatically choose ruby 2.5.3 and the hroot gemset (this is due to the files .ruby-version and .ruby-gemset in the hroot folder). Check this with
+Next, `cd` into the hroot directory. RVM should now automatically choose the latest ruby version and the hroot gemset (this is due to the files .ruby-version and .ruby-gemset in the hroot folder). Check this with
 
     rvm info
 
