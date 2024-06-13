@@ -30,7 +30,7 @@ To give you some background information here: The required gems of hroot are def
 
 Note: Skip this step, if you're updating an existing installation.
 
-Now we need a database for our hroot installation. Be sure to have a running mysql server on your machine. The database access data is located in the file `config/database.yml`. Add your database user in this file, and add the url of your database server, as well as port information, in case you are running mysql on a non-standard port. If you only want to run the server in production mode, you can delete the development environment completely, however, we advise to also have a test database to be able to run the automated tests.
+Now we need a database for our hroot installation. Be sure to have a running mysql server on your machine. The database access data is located in the file `config/database.yml` (the file 'config/database.example.yml' gives an example on the required fields). Add your database user in the database.yml-file, and add the url of your database server, as well as port information, in case you are running mysql on a non-standard port. If you only want to run the server in production mode, you can delete the development environment completely, however, we advise to also have a test database to be able to run the automated tests.
 
 To create the empty databases, run
 
