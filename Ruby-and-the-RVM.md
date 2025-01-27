@@ -10,7 +10,7 @@ Once you have installed the rvm, check your installation with
 
 You should get a bunch of information about ruby versions and installation paths of rvm.
 
-Now we can install Ruby using RVM, we will use version 2.0.0:
+Now we can install Ruby using RVM, we will use version 2.5.3:
 
     rvm install 2.5.3
 
