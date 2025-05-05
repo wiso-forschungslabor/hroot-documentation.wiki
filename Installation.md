@@ -4,7 +4,7 @@ This way, you can commit your configuration changes to your own repository and a
 
 ### Prerequisites
 
-To run hroot, there are some prerequisites. First of all, we assume you will be running a server with linux, this documentation was written and checked using Ubuntu Server 12.04.3 LTS (http://www.ubuntu.com). Most of the documentation should apply to other Unix/Linux derivatives. We have no experience of installing hroot in a windows environment, please share your experience if you try. Most steps except the steps involving production setup can also be performed on MacOS, in fact most of the development work is done on Mac.
+To run hroot, there are some prerequisites. First of all, we assume you will be running a server with linux, this documentation was written and checked using Ubuntu Server 12.04.3 LTS (http://www.ubuntu.com). Most of the documentation should apply to other Unix/Linux derivatives, and we are currently running hroot on Ubuntu 22 LTS with no issues. We have no experience of installing hroot in a windows environment, please share your experience if you try. Most steps except the steps involving production setup can also be performed on MacOS, in fact most of the development work is done on Mac.
 
 [[Ruby and the RVM]]
 
