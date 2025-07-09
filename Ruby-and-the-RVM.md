@@ -10,9 +10,9 @@ Once you have installed the rvm, check your installation with
 
 You should get a bunch of information about ruby versions and installation paths of rvm.
 
-Now we can install Ruby using RVM, we will use version 2.5.3:
+Now we can install Ruby using RVM, we will use version 3.2.1:
 
-    rvm install 2.5.3
+    rvm install 3.2.1
 
 The management of packages and third party extensions used by hroot is also much easier using the concept of gemsets: Gems (Packages and libraries in Ruby) can be installed into a gemset, which will only be used by hroot without interfering with your system ruby or other ruby applications on you server. For this to work, we will create an empty gemset:
 
@@ -20,7 +20,7 @@ The management of packages and third party extensions used by hroot is also much
 
 After these steps, your installation of the RVM and Ruby should be complete - you can now use your custom ruby for hroot with the command
 
-    rvm use 2.5.3@hroot
+    rvm use 3.2.1@hroot
 
 Run the following command to verify the correct version:
 
