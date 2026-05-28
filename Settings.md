@@ -24,20 +24,26 @@ It is possible to open the participant’s page directly and compare other relev
 
 Since deleted users are not included in the comparison, it is not possible to check if a user you have excluded from the pool has registered again with another email.
 
-## Location management
+## Location management & Buildings
 
-The tab "Locations" in the settings section allows defining, editing and deleting locations that can be used for sessions.
+The tab "Locations" in the settings section allows defining, editing and deleting locations and buildings that can be used for sessions.
 
+### 1. Buildings (Gebäude)
+Starting with version 4.0, laboratories can group individual rooms or testing locations under specific physical **Buildings**.
+- **Management**: A new sub-page or tab allows defining building names and addresses.
+- **Association**: When editing or creating a location, administrators can assign it to a building.
+- **Mail Integration**: Email templates support the placeholder `#location_building` to output the name of the building associated with the session's location automatically.
+
+### 2. Locations (Räume/Standorte)
 The list shows all locations that have been defined. Locations have a name and a description. As of version 3 the name should be short as it is used at many places for quick overview. The description can have all the detailed information, like how to get to the location. 
 
-### Creating locations
-
-The button “create new location” opens a simple form, where one can submit the name and the description, the edit button opens a similar form but the fields are filled with the previous saved data for the location.
+#### Creating locations
+The button “create new location” opens a simple form, where one can submit the name, the building association, and the description. The edit button opens a similar form filled with the previously saved data.
 Locations can be set active or inactive. Only active locations can be chosen for sessions or bookings. All changes must be saved by clicking on “save”.
 
-### Deleting locations
+#### Deleting locations
+Locations can only be deleted if they are not in use for any session or booking. If you need to keep a location for documentation purposes, but want to remove it from the list of possible locations you can set it to inactive by unchecking the box "Location is active" on its edit page.
 
-Locations can only be deleted if they are not in use for any session or booking. If you need to keep a location for documentation purposes, but want to remove it from the list of possible locations you can set it to inactive by dechecking the box "Location is active" on its edit page.
 
 ## Default email texts
 

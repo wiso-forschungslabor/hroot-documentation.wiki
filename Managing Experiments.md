@@ -127,6 +127,11 @@ Settings defined at the **Experiment level** act as default configurations that 
 - **Inherited Fields**: Session payout, payout increases, round-up parameters, preparation/teardown times, group size, and location.
 - **Overrides**: Modifying these fields on individual sessions overrides the experiment-level defaults for that specific session without changing the parent experiment's configuration.
 
+### Experiment Auto-Close
+Experimenters can automate the closing of experiment registrations:
+*   **Enable Auto-Close (Experimentanmeldung automatisch schließen)**: Toggle option in experiment settings.
+*   **Threshold (%)**: Specify a threshold percentage. The system will automatically close registrations for all sessions (marking them closed and turning off auto-open queues) once the number of registered/confirmed participants exceeds the required treatment target by the specified threshold percent (e.g. 10% more than needed).
+
 ---
 
 ## 2. Ablaufpläne (Procedures & Versions)
@@ -152,7 +157,14 @@ The **Laborbericht (Labreport)** tab aggregates key scientific and execution met
 - **Session Metrics**: Tracks session duration, delays, and remarks.
 - **Field Observations**: Allows logging technical problems, payout increases, early payouts, vandalism (Schmierereien), and meeting points.
 - **Team Roles & Verification**: Logs which experimenters were responsible for executing the session (`paid_by`/`counted_by` and `attended_started`), requiring explicit verification.
+- **Usability Status (Verwertbar / Usable - "V")**:
+  *   Experimenters can mark individual participant data as scientifically **usable (verwertbar)**. This is represented by a checkbox on the session participants list.
+  *   *Rules*: A participation can only be marked as usable if the user actually showed up and participated (cannot be usable if marked as no-show).
+  *   *Metrics*: The user's total count of usable participations is tracked on their profile (`usable_count`).
+  *   *Warnings*: If the total number of participated subjects differs from the number of usable subjects, the report displays a warning note indicating the mismatch.
+  *   *External Sync*: When syncing hours to external tools like Kimai, researchers can toggle between syncing the absolute participated count ("T") or only the scientifically usable count ("V").
 - **Finalization**: Reports can be marked as "packed" (finalized) to prevent further edits.
+
 
 ---
 

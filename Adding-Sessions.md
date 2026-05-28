@@ -130,18 +130,40 @@ Sessions can be deleted only when there are no participants signed up for it and
 
 Starting with version 4.0, `hroot` allows creating and managing multiple sessions in bulk using the **Batch Session** features.
 
-### 1. Batch Session Creation (CSV/Form)
+### 1. Batch Session Creation (Batch-Sessions anlegen)
 
-Experimenters can quickly instantiate multiple sessions at once by navigating to the experiment sessions tab and clicking **Batch New Session** (under `sessions/batch_new`).
+Experimenters can quickly instantiate and configure multiple sessions at once by navigating to the experiment's sessions tab and clicking **Batch-Sessions anlegen / Batch New Session** (`sessions/batch_new`).
 
-- **Input Grid**: Enter session parameters (Start Date, Start Time, Duration, Location, Needed, Reserve, Grouping ID) in a structured table or paste CSV data.
-- **Bulk Grouping**: Specifying a temporary group identifier in the import maps those sessions into a new `SessionGroup` automatically.
-- **Treatment Allocation**: Specify targeting splits for experiment treatments (e.g. required gender splits) directly in the batch form.
-- **Voucher/Token Lists**: Link token lists to the sessions or upload a file containing participant tokens in bulk.
+#### Interactive Input Grid
+The interface provides a dynamic grid/table where rows representing individual sessions can be added or manipulated:
+*   **Session hinzufügen**: Adds a new session row to the table.
+*   **Fields per Row**:
+    *   **Datum / Date**: The date of the session.
+    *   **Uhrzeit / Time**: The start time of the session.
+    *   **Treatment**: Lists all treatments configured for the experiment. Each treatment has a checkbox to enable it for this session and a number input for the target participant count. If multiple treatments are checked, the system automatically distributes the total needed participants among them (adjustable manually).
+    *   **Kategorie / Category**: Only relevant for **Mix & Match** group sign-up mode (participants must register for exactly one session from each category).
+    *   **Token-Quelle / Token source**: Choose the participant token source. If set to **upload**, a file upload input appears to attach the token file directly to that row.
 
-### 2. Bulk Updates
+#### Selection and Grouping
+Sessions in the grid can be grouped together using the checkboxes on the left:
+*   **Markierte gruppieren / Group Selected**: Groups the checked sessions into a `SessionGroup` (assigned a distinct background color and group badge like *Gruppe 1*, *Gruppe 2*, etc.).
+*   **Gruppierung aufheben / Ungroup Selected**: Removes the grouping mapping for the checked sessions.
+*   **Markierte löschen / Delete Selected**: Removes the selected rows from the batch creation list.
 
-If multiple sessions need adjustment (e.g. changing the location, adjusting needed participant counts, duration, or session payouts), you can check multiple sessions from the grid list and apply bulk actions:
+#### Bulk Edit Modal (Werte anpassen)
+To quickly apply identical settings to multiple sessions in the grid, check the sessions and click **Werte anpassen (Bulk Edit)**. This opens a modal to specify:
+*   **Location**: Predefined venue/room for the selected sessions.
+*   **Duration**: Length of the sessions in minutes.
+*   **Needed & Reserve**: Total target and reserve participant counts.
+*   **Payout Settings**: Session payout amount, currency/payment types, rounding rules, and payout additions.
+*   **Setup/Teardown Times**: Pre-session and post-session staff prep times.
+*   **Bulk Treatment Allocation**: Enable specific treatments and distribute count splits across the selected sessions simultaneously.
+
+Once finalized, clicking **Batch speichern** verifies all sessions, checks for room collisions, and creates the sessions in bulk.
+
+### 2. Bulk Updates in Session Lists
+
+If multiple existing sessions need adjustment, you can check multiple sessions from the main sessions list and apply bulk actions:
 - **Location & Duration**: Update the venue and length of all checked sessions.
 - **Participation limits**: Adjust target needed/reserve capacities.
 - **Payout configuration**: Set payout values, payment types (currencies), or rounding logic.

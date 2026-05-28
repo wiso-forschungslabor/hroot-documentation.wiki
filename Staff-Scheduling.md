@@ -5,13 +5,20 @@ This page describes the **Staff Scheduling** module in `hroot`, including staff 
 > [!NOTE]
 > Staff scheduling and availability tracking features can be enabled or disabled via Site Settings (under Feature switches).
 
-## 1. Staff Availabilities (Einsatzbereitschaft)
+## 1. Staff Availabilities (Einsatzbereitschaft / Teamverfügbarkeiten)
 
 Staff members (experimenters, administrators, observers) can input their weekly availability directly through their accounts (`account/staff_availabilities`).
 
-- **Weekly Configurations**: Staff can select the weeks for which they want to submit availabilities.
+- **Availability Types**:
+  *   **Recurring Availabilities**: Standard weekly availability slots (e.g., every Monday from 9:00 to 12:00).
+  *   **One-Time Availabilities**: Specific date/time slots override or supplement recurring slots for a particular week.
+  *   **Exceptions**: Mark specific days or periods as unavailable, preventing scheduling.
 - **Grids and Overviews**: Administrators can see the aggregate availabilities of all staff members in a grid format to assign duties to sessions.
-- **Confirmation Flow**: The system allows confirming availability for specific weeks. The number of weeks ahead required for confirmation is configurable in Site Settings (Default is 2–4 weeks).
+- **Confirmation Flow**:
+  *   Staff can confirm their availability week-by-week.
+  *   The setting **Wochen für Einsatzplanung bestätigen / Weeks to confirm for staff scheduling** under Site Settings sets how many weeks in advance staff must confirm their schedules.
+  *   If a staff member has unconfirmed weeks within this required window, a red exclamation mark warning icon (`glyphicon-exclamation-sign`) is displayed next to their account's "Staff Availabilities" tab.
+- **Calendar Overlay**: In the calendar view (`calendar/index`), admins and banking administrators can toggle **Show availabilities** (`show_availabilities=true`) to overlay available staff members over the scheduled sessions for easy shift assignment.
 
 ---
 
@@ -44,3 +51,22 @@ Concrete tasks (`StaffTask`) represent actual duties assigned to a specific pers
 - **Task Progression**: Tasks have states: `open`, `in_progress`, `completed`, `cancelled`.
 - **Sequential Processing**: For recurring series, only the oldest open task is shown to keep lists uncluttered.
 - **Auto-completion**: When a child task is marked completed, the system automatically checks off any preceding/overdue virtual tasks in that series.
+
+---
+
+## 4. Shift & Task Plans Dispatch (Versand von Einsatz- und Aufgabenplan)
+
+Administrators can compile and distribute comprehensive shift plans and task lists directly to staff members via email.
+
+### Sending the Plan
+Through the shift planning view (`calendar/shift_plan`), administrators can:
+1.  Define a specific date range (Start Date and End Date).
+2.  Review the list of automatic recipients. The system automatically includes all staff members scheduled for a session or task within the selected timeframe, plus users configured to always receive plans.
+3.  Configure the **Subject** and **Body Text** (uses standard email templates with dynamic placeholders like `#team_assignments`, `#session_details`, and `#task_list`).
+4.  Send the plan. Each recipient receives a personalized email detailing their scheduled sessions, assigned roles (observer, supervisor, etc.), and concrete tasks.
+
+### Email Templates & Updates
+*   **Initial Plan**: Dispatched using custom settings `shift_plan_subject` and `shift_plan_text`.
+*   **Real-time Updates**: If an administrator modifies, adds, or cancels a session assignment or task after the initial plan has been sent, the system automatically triggers an update notification using `shift_plan_update_subject` and `shift_plan_update_text`.
+*   **Always-Receive List**: In the Staff Settings under options (`options/shift_plan`), administrators can maintain a list of users who should always receive a copy of every generated shift plan, regardless of whether they have active assignments during that period.
+
