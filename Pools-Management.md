@@ -1,45 +1,46 @@
 # Pools Management
 
-In `hroot` lassen sich Teilnehmer in verschiedene **Pools** einteilen. Dies erlaubt eine saubere Trennung und gezieltere Einladung von Probanden (z. B. nach Campus, Fachbereich oder speziellen Kriterien).
+In `hroot`, participants can be divided into different **User Pools**. This allows for clean separation and targeted recruitment of subjects (e.g., by campus, department, or specific criteria).
 
-Für jeden Pool können in den Site-Einstellungen umfassende Parameter konfiguriert werden, um den Beitritt, die rechtlichen Rahmenbedingungen, die Verifizierung und die Profil- sowie Auszahlungsdaten individuell zu steuern.
+For each pool, comprehensive parameters can be configured in the site settings to individually control enrollment, legal frameworks, verification rules, and profile/payout requirements.
 
 ---
 
-## Einstellungsoptionen für Pools
+## Configuration Options for Pools
 
-Beim Erstellen oder Bearbeiten eines Pools stehen folgende Konfigurationsmöglichkeiten zur Verfügung:
+When creating or editing a pool, the following configuration settings are available:
 
-### 1. Lokalisierung & Beschreibung
-*   **Name (Mehrsprachig):** Der Name des Pools für jede in der Applikation aktive Sprache (z. B. Deutsch, Englisch).
-*   **Beschreibung (Mehrsprachig):** Eine optionale Beschreibung, die den Teilnehmern den Zweck des Pools erläutert.
-*   **Datenschutzerklärung (Mehrsprachig):** Eine pool-spezifische Datenschutzerklärung, die Teilnehmern beim Beitritt angezeigt wird.
+### 1. Localization & Description
+*   **Name (Multilingual):** The name of the pool for each active language in the application (e.g., German, English).
+*   **Description (Multilingual):** An optional description explaining the purpose of the pool to participants.
+*   **Privacy Policy (Multilingual):** A pool-specific privacy policy displayed to participants upon joining.
 
-### 2. Datenschutz & Rechtliches
-*   **Globale Datenschutzerklärung verwenden:** Ist diese Option aktiv, wird die in den globalen Einstellungen hinterlegte Datenschutzerklärung verwendet und eine eventuell pool-spezifisch eingetragene Erklärung ignoriert.
+### 2. Privacy & Legal Settings
+*   **Use Global Privacy Policy:** If enabled, the privacy policy configured in the global settings is used, and any pool-specific privacy text is ignored.
 
-### 3. Beitritt & Automatisierung
-*   **Teilnehmern erlauben, diesem Pool selbstständig beizutreten/ihn zu verlassen:**
-    *   *Aktiv:* Teilnehmer können in ihrem Profil eigenständig wählen, diesem Pool beizutreten oder auszutreten.
-    *   *Inaktiv:* Der Pool ist für Teilnehmer nicht frei wählbar; die Zuweisung erfolgt ausschließlich administrativ oder über automatisierte Schnittstellen.
-*   **Shibboleth-Nutzer automatisch diesem Pool hinzufügen:** Registrieren oder melden sich Nutzer über den universitären Single Sign-On (Shibboleth) an, werden sie automatisch diesem Pool als Mitglied hinzugefügt.
+### 3. Access & Automation
+*   **Allow Self Switch:**
+    *   *Enabled:* Participants can independently choose to join or leave this pool via their profile settings.
+    *   *Disabled:* The pool is not freely selectable by participants; assignments are made exclusively by administrators or automated interfaces.
+*   **Auto-Assign Shibboleth:** If users register or log in via Shibboleth (university SSO), they are automatically added as members of this pool.
 
-### 4. Nachweise & Pflichtdaten
-*   **Matrikelbescheinigung/Studiennachweis erforderlich:** Legt fest, ob Mitglieder dieses Pools einen Nachweis über ihren Studierendenstatus erbringen müssen (z. B. für Pools, die ausschließlich Studierenden vorbehalten sind).
-*   **Auszahlungsdaten (IBAN/BIC) erforderlich:** Bestimmt, ob Mitglieder dieses Pools Bankdaten im System hinterlegen müssen, um für Auszahlungen (z. B. bei kostenpflichtigen Studien) freigeschaltet zu werden.
+### 4. Requirements & Mandatory Fields
+*   **Requires Matriculation:** Determines whether members of this pool must upload enrollment verification (e.g., for student-only pools).
+*   **Requires Banking:** Specifies whether members of this pool must provide payout details (IBAN/BIC) to sign up for sessions.
 
-### 5. Verifizierungs-Modus (Verification Mode)
-Dieser Modus steuert, wie die Berechtigung zur Mitgliedschaft im Pool geprüft wird:
-*   **Keine Prüfung (`none`):** Jeder Teilnehmer kann dem Pool ohne weitere Überprüfung beitreten.
-*   **Shibboleth-Login (`shibboleth`):** Der Beitritt setzt voraus, dass sich der Nutzer erfolgreich über Shibboleth authentifiziert hat, wodurch die Zugehörigkeit zur Institution (z. B. Universität) verifiziert ist.
-*   **Dokumentenupload (`document_upload`):** Der Teilnehmer muss ein Dokument (z. B. eine aktuelle Immatrikulationsbescheinigung) hochladen. Der Zugang zum Pool bleibt gesperrt, bis ein Administrator das Dokument geprüft und freigegeben hat.
-*   **Shibboleth oder Dokumentenupload (`shibboleth_or_document`):** Bietet dem Teilnehmer beide Optionen zur Verifizierung an. Er kann sich entweder per Shibboleth einloggen oder alternativ ein Dokument hochladen, das manuell geprüft wird.
+### 5. Verification Mode
+This setting controls how membership eligibility is checked:
+*   **None (`none`):** Any participant can join the pool without further verification.
+*   **Shibboleth Login (`shibboleth`):** Access requires the user to successfully authenticate via Shibboleth, verifying their affiliation with the institution.
+*   **Document Upload (`document_upload`):** The participant must upload a document (e.g., enrollment certificate). Access to the pool is blocked until an administrator reviews and approves the document.
+*   **Shibboleth or Document Upload (`shibboleth_or_document`):** Offers both options. The participant can verify either via Shibboleth login or by uploading a document for manual approval.
 
-### 6. Verknüpfte Custom Fields (Benutzerdefinierte Felder)
-Für jeden Pool kann festgelegt werden, welche global definierten Custom Fields (z. B. Studienfach, Händigkeit, Sehkraft) für die Mitglieder dieses Pools relevant sind.
-*   Nur die dem Pool zugewiesenen benutzerdefinierten Felder werden den Pool-Mitgliedern in ihrem Profil zur Ausfüllung angezeigt.
-*   Dies verhindert, dass Teilnehmer irrelevante Fragen beantworten müssen.
+### 6. Linked Custom Fields
+Configure which globally defined Custom Fields (e.g., field of study, handedness, vision) are relevant for the members of this pool.
+*   Only the custom fields associated with the pool are displayed in the participant profile.
+*   This prevents participants from having to fill out irrelevant profile questions.
 
-### 7. Erlaubte Bezahlmethoden (Payment Types)
-Hier wird definiert, welche Auszahlungs- oder Vergütungsarten (z. B. Banküberweisung, Gutschein, Barzahlung) für Teilnehmer dieses Pools zur Verfügung stehen. Das System schränkt bei der Abrechnung von Sessions die Optionen entsprechend der Pool-Zugehörigkeit ein.
+### 7. Allowed Payment Types
+Defines which payout or reimbursement methods (e.g., bank transfer, voucher, cash) are available for participants in this pool. The system filters payment options during session billing accordingly.
+
 
