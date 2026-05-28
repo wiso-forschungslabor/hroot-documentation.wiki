@@ -1,86 +1,73 @@
-Most labs need to introduce some custom field definitions - hroot provides a simple mechanism for customization: You can add additional fields to the user table. At the moment, the following field types are supported:
+Most labs need to introduce some custom field definitions - `hroot` provides a simple mechanism for customization: You can add additional fields to the user table.
 
-- free text entry
-- selection (one of n items)
-- checkboxes
-- date fields
+Starting with version 4.0, custom fields can be managed **directly via the admin interface** (UI), removing the need to edit configuration files manually.
 
-Any other custom fields have to be implemented manually, we are happy to include your pull request.
+---
 
-Adding a custom field consists of 3 steps - you have to configure the field in order to allow hroot to show the new custom field in the UI and on the register page for users, you have to add a database column per custom field, and you have to provide the necessary translations for captions and values.
+## 1. Custom Fields UI Management
 
-## Configuration of custom fields
+To manage custom fields:
+1. Navigate to **Site Settings** > **Custom Fields** (under `options/custom_fields`).
+2. Here you can see **Active Fields**, **Archived Fields**, and **Static Fields**.
+3. After creating or editing fields, click **Trigger Server Restart** (which touches `tmp/restart.txt`) to make the web workers reload the updated schema.
 
-Custom field definitions are placed in the config files (i.e. `config/environments/production.rb`), here are some example definitions:
+### Creating and Editing Custom Fields in the UI
+When adding a custom field (`options/custom_fields/new`), you can configure the following options:
 
-    config.customfields = [
-      # a custom mandatory text field named student_id
-      { type: :text, name: :student_id },
-    
-      # a custom gender field with 3 options, meaning of values 1, 2 and 3 is determined by translations
-      { type: :selection, name: :gender, db_values: [1, 2, 3] }
+- **Name**: The internal field identifier. The corresponding database column will be prefixed with `custom_`.
+- **Field Type**:
+  - `text` - Free text entry.
+  - `selection` - Dropdown list where the user picks from defined values.
+  - `date` - Calendar date selector.
+  - `boolean` / `bool` / `yesno` / `checkbox` / `approval` - True/false toggles and checkboxes.
+- **Required**: Determines if participants are forced to fill this field during registration.
+- **Hidden**: Creates a custom field that is hidden from participant-facing forms, so only admins and experimenters can see and edit it.
+- **Mutable**: If checked, participants can edit the value in their account settings after registration.
+- **Sort Order**: Numerical order controlling where the field appears on pages relative to others.
+- **Database Values** (for selection type): A comma-separated list of database values (e.g. `1, 2, 3` or `English, German, French`).
+- **Additional Checkbox Options**:
+  - `other_option` - For selections, allows participants to pick "Other" and input a custom text.
+  - `store_multiple` - Allows selecting multiple choices from the selection list.
+  - `fulltext` - Enables indexing this field for full-text searches.
+  - `translate` - Activates translation logic for values.
+  - `show_in_registration` - Explicitly shows the field on the registration form.
 
-      # an optional birthday date field
-      { type: :date, name: :birthday, required: false },
-  
-      # a language multiple selection field
-      { type: :selection, name: :language, db_values: ["English", "French",  "German"], translate: false, store_multiple: true }
-    ]
+---
 
-As you can see in this example, the property `config.customfields` is a list of Ruby hashes, each hash contains a custom field definition.
+## 2. Integrated Translations Editor
 
-The following keys can be used to define custom fields:
+The creation/edit form has a dedicated translation section for all active site locales (e.g. German, English, Italian). You can provide translations for:
+- **Field Label**: The caption shown next to the input field.
+- **Header**: Column header label used in tables and admin user lists.
+- **Option Values**: Human-readable translations for the defined database values (e.g. mapping numeric `1` to `Male` or `de` to `Deutsch`).
 
-__name__: The name of the custom field as Ruby symbol. This name is used to define the database column (which will be a combination of the prefix `custom_` and your field name), as well as the translation keys for all captions and texts necessary to display the UI for this custom field.
+---
 
-__type__: The type of the field as Ruby symbol. Currently, the following types are implemented: `:text`, `:selection`, `:date`, `:boolean`, `:bool`, `:yesno`, `:checkbox`, `:approval`
+## 3. Database Sync & Lifecycle
 
-__translate__: Either `true` or `false` - determines if the values of a selection field are translated - default is `true`.
+- **Automatic Schema updates**: When a new custom field is saved in the UI, `hroot` automatically adds the new column to the database users table.
+- **Archiving**: Clicking delete on an active field archives it (marks `active: false`). It will be hidden from the UI, but the collected data in the database remains safe.
+- **Archived Fields deletion**: Deleting an archived field permanently drops the database column from the users table.
 
-__db_values__: The values which will be stored in the database for a selection field - can be a list of numbers or a list of strings.
+---
 
-__required__: Either `true` or `false` - determines if the value is optional or required during registration - default is `true`.
+## 4. Legacy Configuration (File-based)
 
-__store_multiple__: Either `true` or `false` - for a selection field, determines whether a user can pick multiple values from a selection - default is `false`.
+For developers, custom fields can still be defined manually in `config/environments/production.rb` if needed:
 
-__other_option__: Either `true` or `false` - for a selection field, determines whether a user can pick an additional value "other" - this will then display a text field, where users can provide a textual value. Textual values are currently not searchable and do not show up in the backend search, this should  be improved in the future. Default is `false`.
+```ruby
+config.customfields = [
+  # A custom mandatory text field
+  { type: :text, name: :student_id },
 
-__hidden__: Creates a custom field which is not included in the user-facing forms, so only admins and experimenters can see and manipulate it. Must not be mixed with `required: true`, default is `false`.
+  # A custom gender field with selection options
+  { type: :selection, name: :gender, db_values: [1, 2, 3] },
 
-## Changes to the database
-
-For each custom field, a corresponding database column (prefixed with `custom_`) must be created. This can be done with a helper task:
-
-    rake hroot:create_db_fields_for_custom_fields
-
-    # or for production environment
-
-    RAILS_ENV=production rake hroot:create_db_fields_for_custom_fields
-
-The following column types are used, depending on the field type:
-
-| field type  | database column type |
-| ----------- | -------------------- |
-| `:text`        | `VARCHAR(255)` or `TEXT` |
-| `:date`        | `DATE`                 |
-| `:selection` | `VARCHAR(255)` or `TEXT` if your `db_values` are strings or if you want to allow multi-selection, or `INT` if your `db_values` are numbers and you don't allow multi-selection |
-| `:boolean`, `:bool`, `:yesno`, `:checkbox`, `:approval`  |  `BOOLEAN`  |
-
-## Providing translations
-
-As soon as you have your configuration and your database columns in place, you can test the system (restart your server to apply changes to the configuration file) - you should both see your custom fields on the registration page and in the admin area when browsing users.
-
-However, for captions and field values, translation strings are required. The easiest way to do this, is to browse through the system and identify the missing translations. You can set missing captions for labels and values on the translation page in the admin backend.
-
-For a typical selection column, the following translation keys will have to be provided:
-
-| translation key  | used in |
-| ----------- | -------------------- |
-| `activerecord.attributes.user.custom_[columnname]` | form captions |
-| `search.links.[columnname]` | links for filters in admin backend |
-| `search.titles.custom_[columnname]` | admin backend, column selection |
-| `user.column_header.custom_[columnname]` | admin backend, column header| 
-| `customfields.[columnname].value1`, `customfields.[columnname].value2`, ... | caption of value if your `db_values` are numbers |
-| `customfields.[columnname].[string1]`, `customfields.[columnname].[string2]`, ... | caption of value if your `db_values` are strings, and the column should be translated |
-
-Missing translations will be shown as `translation missing...` in the UI, so you can simply visit the pages of your hroot installation and provide translation keys as you find them.
+  # An optional date field
+  { type: :date, name: :birthday, required: false }
+]
+```
+To sync the database for file-defined fields, run:
+```bash
+RAILS_ENV=production bundle exec rake hroot:create_db_fields_for_custom_fields
+```
