@@ -1,63 +1,48 @@
-To install hroot, we will provide you a fork (a github copy) of our main repository. For help see [Fork a Repo](https://help.github.com/articles/fork-a-repo).
+# Installation and Deployment Overview
 
-This way, you can commit your configuration changes to your own repository and add to or change the code without interfering with the code of the main repository. To get updates added to the main repository after your fork, see the above help page "Step 3" and "Pull in upstream changes".
-
-### Prerequisites
-
-To run hroot, there are some prerequisites. First of all, we assume you will be running a server with linux, this documentation was written and checked using Ubuntu Server 12.04.3 LTS (http://www.ubuntu.com). Most of the documentation should apply to other Unix/Linux derivatives, and we are currently running hroot on Ubuntu 22 LTS with no issues. We have no experience of installing hroot in a windows environment, please share your experience if you try. Most steps except the steps involving production setup can also be performed on MacOS, in fact most of the development work is done on Mac.
-
-[[Ruby and the RVM]]
-
-[[MySQL]]
-
-[[Git]]
-
-### Installation and Configuration
-
-[[Getting the source, Gem installation and database setup]]
-
-[[Starting a local server and running automated tests]]
-
-[[Basic configuration]]
-
-[[Language configuration and timezone]]
-
-[[Production server with Phusion Passenger]]
-
-[[Cronjob for background task]]
+To install `hroot`, you will need a copy of the source code (typically a fork of the main repository, allowing you to track upstream updates). This page helps you choose the correct deployment path for your laboratory and redirects you to the detailed configuration steps.
 
 ---
 
-## 🛠️ Docker Deployment (Recommended for v4.0+)
+## 🏗️ Choosing Your Deployment Scenario
 
-Starting with version 4.0, `hroot` supports simplified deployment and management using **Docker** and **Docker Compose**. This isolates dependencies and avoids the manual configuration of Ruby/passenger on the host server.
+Use the comparative matrix below to decide which deployment path fits your infrastructure, security requirements, and technical expertise.
 
-### 1. Requirements
-- **Hardware**: At least 2GB RAM.
-- **Docker**: Docker and Docker Compose v2 installed.
+### 1. Docker vs. Manual Deployment
 
-### 2. Configure Environment
-1. Copy the environment template: `cp .env.example .env`
-2. Generate a secure secret base key by running `bundle exec rails secret` (or generating a random 64-character hex string) and paste it under `SECRET_KEY_BASE` in `.env`.
-3. Set your `APP_DOMAIN`, `CONTACT_EMAIL`, `SENDER_EMAIL`, and database credentials in `.env`.
+| Feature | 🐳 Docker Deployment (Recommended) | ⚙️ Manual Deployment (Legacy) |
+| :--- | :--- | :--- |
+| **Setup Speed** | **Fast (minutes)**: Pre-packaged dependencies. | **Medium**: Requires manual installation of Ruby/MySQL. |
+| **Isolation** | **High**: Runs in secure, separate containers. | **None**: Runs directly on host OS libraries. |
+| **System Maintenance** | **Low**: Container images are updated automatically. | **High**: Manual OS package & Ruby updates required. |
+| **Host Support** | Any Linux OS with Docker Engine. | Certified mostly on Ubuntu Server LTS editions. |
 
-### 3. Start Containers
-Choose the compose configuration that fits your infrastructure:
-- **Standard Setup (Single Instance)**:
-  ```bash
-  docker compose up -d
-  ```
-- **Shared Proxy Setup (Multiple Labs on One Server)**:
-  ```bash
-  docker compose -f docker-compose.yml -f docker/overrides/shared-proxy.yml up -d
-  ```
-- **App & DB only (with external Host-Nginx)**:
-  ```bash
-  docker compose -f docker-compose.yml -f docker/overrides/app-only.yml up -d
-  ```
+### 2. Selecting Your Docker Compose Setup Mode
 
-### 4. Automatic Setup
-After launching the containers, run the setup script to execute database migrations and initialize the administrator account:
-```bash
-docker compose exec web bin/docker-setup
-```
+If you choose the Docker deployment method, select one of the following scenarios based on your server architecture:
+
+| Scenario | Mode | Purpose | Routing & SSL Management |
+| :--- | :--- | :--- | :--- |
+| **A. Standard Setup** | Standalone Compose | A dedicated server hosting only one `hroot` instance. | Handled automatically by the built-in web container. |
+| **B. Shared Proxy** | Multi-Instance Compose | Hosting multiple instances/labs on a single server. | Routed through a central reverse proxy with shared SSL certificates. |
+| **C. App-Only** | External Host Proxy | Integrating with existing web servers on your Linux host. | Traffic is passed directly to the app container via NGINX/Apache on the host. |
+
+---
+
+## 🛠️ Installation Paths
+
+Once you have determined your target scenario, follow the step-by-step instructions:
+
+### Path A: Docker Deployment (Recommended)
+1. Proceed to **[[Docker Deployment]]** to install Docker and start the containers in your chosen mode.
+2. Configure your environment keys in **[[Environment Configuration]]**.
+
+### Path B: Manual Setup (No Docker)
+1. Read the software prerequisites in **[[Ruby and the RVM]]**, **[[MySQL]]**, and **[[Git]]**.
+2. Run code checkout and server provisioning steps in **[[Manual Deployment]]**.
+
+---
+
+## ⚙️ Initial Configuration & Maintenance
+*   **[[Environment Configuration]]**: Secrets, security keys, Web Push keys, and migrating old `production.rb` settings to `.env`.
+*   **[[Backup and Maintenance]]**: Backup workflows, updating the code, and mail relay setup checklists.

@@ -4,14 +4,14 @@
    3. [[Software project overview]]
 
 1. [[Installation]]
-   1. [[Getting the source, Gem installation and database setup]]
-   2. [[Starting a local server and running automated tests]]
-   3. [[Basic configuration]]
-   4. [[Language configuration and timezone]]
-   5. [[Production server with Phusion Passenger]]
-   6. [[Cronjob for background task]]
-   7. [[Custom field definitions]]
-   8. [[Deployment]]
+   1. [[Docker Deployment]]
+   2. [[Manual Deployment]]
+   3. [[Environment Configuration]]
+   4. [[Backup and Maintenance]]
+   5. [[Starting a local server and running automated tests]]
+   6. [[Basic configuration]]
+   7. [[Language configuration and timezone]]
+   8. [[Custom field definitions]]
 
 2. [[Updating an existing installation]]
 
