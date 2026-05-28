@@ -124,29 +124,86 @@ Checkboxes to toggle application features globally:
 
 ---
 
-## 3. Configuration File Options (`production.rb`)
+## 3. Server Configuration: `.env` vs. `production.rb`
 
-Sysadmins can tweak server-level configurations in `config/environments/production.rb` (use `production.rb.example` as a template):
+`hroot` uses the `dotenv` pattern. Almost all deployment-specific and sensitive variables are configured in a local `.env` file (copied from `.env.example` during installation). These values are then parsed and mapped inside `config/environments/production.rb`.
 
-### External Integrations
-*   **Shibboleth SSO Setup:**
-    *   `config.x.shibboleth_enabled = true/false`
-    *   `config.x.shibboleth_use_discovery_service = true/false`
-    *   `config.x.shibboleth_cert_path = '/path/to/sp-cert.pem'`
-    *   `config.x.shibboleth_key_path = '/path/to/sp-key.pem'`
-*   **Kimai Connection:**
-    *   `config.kimai_base_url = 'https://your-kimai.example.com'`
-    *   `config.kimai_api_token = 'YOUR_API_TOKEN'`
-*   **hCaptcha Spam Protection:**
-    *   `config.x.hcaptcha_enabled = true/false`
-    *   `config.x.hcaptcha_site_key = 'KEY'`
-    *   `config.x.hcaptcha_secret_key = 'KEY'`
-*   **SMS Gateway Connection:**
-    *   `config.sms_feature_enabled = true/false`
-    *   `config.hroot_sms_email = 'sms-gateway-email@example.com'`
-    *   `config.sms_subject_prefix = 'smsjb:'`
+### A. Environment Variables (`.env` file)
 
-### Email Delivery Methods
-*   Configure mailing using SMTP (e.g., via Office365/Gmail), local Sendmail, or File logs:
-    *   `config.action_mailer.delivery_method = :smtp | :sendmail | :file`
-    *   `config.action_mailer.smtp_settings = { address: '...', port: 25, ... }`
+Always store secrets, paths, domains, and specific connection configurations in `.env`. The file is split into the following categories:
+
+#### 1. Infrastructure & Domain Settings
+*   `RAILS_ENV`: Set to `production` for production environments.
+*   `APP_PORT`: The internal port the application listens on (default: `3000`).
+*   `APP_DOMAIN`: The domain name without protocol (e.g. `hroot.example.com`).
+*   `APP_SUBPATH`: Optional, if running hroot under a sub-path (e.g., `/hroot`).
+*   `APP_PROTOCOL`: Protocol used, usually `https`.
+*   `PROXY_HTTP_PORT` / `PROXY_HTTPS_PORT`: Ports exposed by the Nginx proxy container.
+
+#### 2. E-Mail & SMTP Configuration
+*   `CONTACT_EMAIL`: The support address shown to participants.
+*   `SENDER_EMAIL`: The outbound sender address (From header).
+*   `LOG_EMAIL` / `EXCEPTION_RECIPIENTS`: Addresses where admin logs and system error reports are sent.
+*   `MAIL_DELIVERY_METHOD`: Delivery protocol (`smtp`, `sendmail`, or `test`).
+*   `MAIL_PERFORM_DELIVERIES`: Set to `true` to enable outbound email delivery.
+*   `SMTP_ADDRESS` / `SMTP_PORT` / `SMTP_DOMAIN` / `SMTP_USER_NAME` / `SMTP_PASSWORD`: Standard SMTP credentials if `MAIL_DELIVERY_METHOD=smtp` is selected.
+*   `SMTP_AUTHENTICATION` / `SMTP_ENABLE_STARTTLS_AUTO`: Security policies for the SMTP server.
+*   `INTERCEPTOR_EMAIL`: In non-production environments, all emails are redirected to this address to avoid sending real messages to users during testing.
+
+#### 3. Secrets & Encryption Keys
+*   `RAILS_MASTER_KEY`: Decrypts `config/credentials.yml.enc`.
+*   `SECRET_KEY_BASE`: Used for signing and encrypting session cookies.
+*   `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY`: Keys used to sign Web Push notifications (generate via `bundle exec rails runner "puts WebPush.generate_key"`).
+
+#### 4. Database Connection
+*   `DATABASE_HOST`: Set to `db` when using Docker, or `localhost` / remote IP for bare-metal servers.
+*   `DATABASE_USERNAME` / `DATABASE_PASSWORD`: Credentials for the MySQL database.
+*   `DATABASE_NAME` / `PRODUCTION_DATABASE_NAME`: Database names (defaults to `hroot_production`).
+
+#### 5. hCaptcha Spam Protection
+*   `HCAPTCHA_ENABLED`: Set to `true` to enable captcha checks on registration.
+*   `HCAPTCHA_SITE_KEY` / `HCAPTCHA_SECRET_KEY`: Keys retrieved from hcaptcha.com.
+
+#### 6. Shibboleth SSO Integration
+*   `SHIBBOLETH_ENABLED`: Enable Single Sign-On.
+*   `SHIBBOLETH_USE_DISCOVERY_SERVICE`: Toggle discovery service usage.
+*   `SHIBBOLETH_SP_ENTITY_ID` / `SHIBBOLETH_IDP_ENTITY_ID` / `SHIBBOLETH_IDP_SSO_TARGET_URL`: SAML Entity IDs and endpoint URLs.
+*   `SHIBBOLETH_CERT_PATH` / `SHIBBOLETH_KEY_PATH`: Absolute paths to the Service Provider SSL certificates.
+*   `OMNIAUTH_FULL_HOST`: OmniAuth callback target URL.
+
+#### 7. Kimai Time-Tracking Integration
+*   `KIMAI_BASE_URL`: URL to your Kimai instance.
+*   `KIMAI_API_TOKEN`: The API access token for authentication.
+
+#### 8. SMS Gateway Configuration
+*   `SMS_FEATURE_ENABLED`: Enable SMS notifications for sessions.
+*   `SMS_SEND_MODE`: Mode of delivery (`api` for direct gateway requests, or `email` for email-to-SMS).
+*   `SMS_GATEWAY_API_URL` / `SMS_GATEWAY_API_USERNAME` / `SMS_GATEWAY_API_PASSWORD`: Direct API settings (usually for `sms-gate.app`).
+*   `SMS_GATEWAY_EMAIL` / `SMS_EMAIL_SUBJECT_PREFIX`: Gateway email target and prefix settings.
+
+---
+
+### B. Ruby Environment Configuration (`config/environments/production.rb`)
+
+While the `.env` file provides the variables, the Ruby configuration file defines *how* Rails loads them, handles asset compilation, caching, and sets server-wide rules that do not change between server restarts.
+
+The following configurations remain in `production.rb`:
+
+1.  **I18n Locales List & Default Locale:**
+    *   Specifies which languages are compiled and loaded, and sets the system default language (e.g., German):
+        ```ruby
+        config.locales = [:en, :de, :es]
+        config.locale_names = { en: 'English (en)', de: 'Deutsch (de)', es: 'Español (es)' }
+        config.i18n.default_locale = :de
+        ```
+2.  **Custom Field Definitions (`config.customfields`):**
+    *   Defines the structure of participant registration forms (e.g., gender selections, birthdate dates, matriculation number, study fields, hand preference, native languages) and maps options to indices in the database.
+3.  **Active Record & Caching Controls:**
+    *   Standard Rails behavior optimizations for production (e.g., `config.cache_classes = true`, `config.eager_load = true`, `config.assets.js_compressor = :terser`).
+4.  **Middleware Registrations:**
+    *   Sets up system exception monitoring frameworks (e.g., `ExceptionNotification::Rack` wrapping error reporting recipients).
+5.  **Default URL Options:**
+    *   Directs how Rails constructs full URL helpers dynamically in background processes (like links in emails). Code maps the `.env` settings into:
+        ```ruby
+        Rails.application.routes.default_url_options[:host] = domain
+        ```
