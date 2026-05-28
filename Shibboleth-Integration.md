@@ -1,39 +1,69 @@
 # Shibboleth / DFN AAI Integration
 
-This page describes the optional SAML authentication via Shibboleth (DFN-AAI / eduGAIN) using `omniauth-saml`.
+This page describes the optional SAML authentication via Shibboleth (DFN-AAI / eduGAIN) using `omniauth-saml`, and how the system handles enrollment/matriculation verification for students.
 
-> [!NOTE]
-> If enabled, Shibboleth login options are automatically shown to participants on the registration/login pages. This feature can be turned on/off under features in Site Settings or via the `.env` file.
+## What is Shibboleth?
+
+Shibboleth is a Single Sign-On (SSO) web authentication system based on the SAML (Security Assertion Markup Language) standard. It is widely used in academic federations (like DFN-AAI in Germany or eduGAIN internationally). By integrating Shibboleth, universities can configure `hroot` to allow students and staff to log in using their official university credentials. This eliminates the need for them to create separate passwords and provides an direct way to verify their university status.
+
+---
+
+## Activating and Deactivating Shibboleth
+
+You can enable or disable Shibboleth dynamically or through deployment environment variables:
+
+1.  **Global Toggle via `.env` file:**
+    *   Set `SHIBBOLETH_ENABLED=true` to turn it on (or `false` to turn it off).
+    *   Set `ENROLLMENT_VERIFICATION_ENABLED=true` to turn student verification requirements on or off globally.
+2.  **Toggle via the UI:**
+    *   Go to **Site Settings (Website-Einstellungen)** -> **Feature Switches (Systemmodule aktivieren)**.
+    *   Toggle the **Matriculation Verification (Immatrikulationsnachweis prüfen)** checkbox.
+    *   *Note:* The actual Shibboleth authentication backend registration (loading the OmniAuth SAML strategy) must be enabled in the `.env` file, as it requires a server reboot.
+
+---
 
 ## Configuration via Environment Variables
 
-The app reads the Shibboleth configuration from the `.env` file or directly from system environment variables. Adjust these values inside your `.env` file:
+The application reads configurations from the `.env` file. Adjust these settings inside your `.env`:
 
-- `SHIBBOLETH_ENABLED=false` - Set to `true` to enable SAML/Shibboleth logins and register the OmniAuth strategy on boot.
-- `ENROLLMENT_VERIFICATION_ENABLED=true` - Controls whether identity/enrollment verification is required.
-- `SHIBBOLETH_USE_DISCOVERY_SERVICE=false` - Set to `true` to use a discovery service instead of a single fixed IdP.
-- `SHIBBOLETH_DS_URL=https://wayf.example.com/DFN-AAI/wayf` - URL of the identity discovery service.
-- `SHIBBOLETH_SP_ENTITY_ID=https://sp.example.com/shibboleth` - Your Service Provider (SP) entity ID.
-- `SHIBBOLETH_IDP_ENTITY_ID=https://idp.example.com/shibboleth` - The target Identity Provider (IdP) entity ID.
-- `SHIBBOLETH_IDP_SSO_TARGET_URL=https://idp.example.com/idp/profile/SAML2/Redirect/SSO` - The SSO endpoint URL of the IdP.
-- `SHIBBOLETH_CERT_PATH=/rails/certs/sp-cert.pem` - Absolute path to the Service Provider certificate file.
-- `SHIBBOLETH_KEY_PATH=/rails/certs/sp-key.pem` - Absolute path to the Service Provider private key file.
-- `OMNIAUTH_FULL_HOST=https://hroot.example.com` - The full domain and protocol matching your Service Provider metadata.
-- `SHIBBOLETH_IDP_CERT` (Optional) - Can be specified to override the IdP certificate instead of using the default configuration files.
+*   `SHIBBOLETH_ENABLED=false` - Enable SAML/Shibboleth login and strategy on boot.
+*   `ENROLLMENT_VERIFICATION_ENABLED=true` - Global switch requiring students to have a valid matriculation proof.
+*   `SHIBBOLETH_USE_DISCOVERY_SERVICE=false` - Set to `true` if you want users to pick their specific home institution from a discovery service (WAYF) list rather than logging into a single fixed university IdP.
+*   `SHIBBOLETH_DS_URL` - Discovery service URL (e.g., `https://wayf.example.com/DFN-AAI/wayf`).
+*   `SHIBBOLETH_SP_ENTITY_ID` - Your Service Provider (SP) entity ID (e.g. `https://hroot.your-uni.edu/shibboleth`).
+*   `SHIBBOLETH_IDP_ENTITY_ID` - The Identity Provider (IdP) entity ID of your university.
+*   `SHIBBOLETH_IDP_SSO_TARGET_URL` - Target redirection URL of your IdP SSO endpoint.
+*   `SHIBBOLETH_CERT_PATH` / `SHIBBOLETH_KEY_PATH` - Paths to the Service Provider certificates used for request encryption.
+*   `OMNIAUTH_FULL_HOST` - The full domain URL (including protocol) matching your metadata.
 
-## Example `.env` Configuration
+---
 
-```dotenv
-SHIBBOLETH_ENABLED=true
-ENROLLMENT_VERIFICATION_ENABLED=true
-SHIBBOLETH_USE_DISCOVERY_SERVICE=false
-SHIBBOLETH_SP_ENTITY_ID=https://sp.example.com/shibboleth
-SHIBBOLETH_IDP_ENTITY_ID=https://idp.example.com/shibboleth
-SHIBBOLETH_IDP_SSO_TARGET_URL=https://idp.example.com/idp/profile/SAML2/Redirect/SSO
-SHIBBOLETH_CERT_PATH=/rails/certs/sp-cert.pem
-SHIBBOLETH_KEY_PATH=/rails/certs/sp-key.pem
-OMNIAUTH_FULL_HOST=https://hroot.example.com
-```
+## Student Verification Flows
+
+When student verification is active, `hroot` restricts students from registering for experiment sessions unless they have valid, unexpired enrollment proof. The system determines verification via two layers: pool-specific rules and legacy global overrides.
+
+### 1. Pool-Specific Verification Modes
+If the student belongs to one or more participant pools, the pool's specific configuration determines how they are verified (configured under **Site Settings** -> **Participant Pools** -> Edit Pool -> **Verification Mode**):
+
+*   **`shibboleth`**: The student is required to log in via Shibboleth. If they did not authenticate using SAML, they are blocked from registering and prompted to log in via Shibboleth.
+*   **`document_upload`**: The student must upload a proof of enrollment document (e.g., Certificate of Enrollment / Immatrikulationsbescheinigung).
+*   **`shibboleth_or_document`**: The student can satisfy verification by *either* logging in via Shibboleth OR uploading a verification document.
+
+### 2. What Happens to Students Without a Matriculation Number (Document Upload Flow)
+For students who do not have a verified matriculation status (either because their university doesn't use Shibboleth, they registered manually, or their matriculation proof has expired):
+
+1.  **Redirection to Upload Page:**
+    When trying to sign up for an active session, they are prevented from registering and redirected to the `/enroll/matrikel_verification` page.
+2.  **Document Upload:**
+    They must upload a verification file (such as a photo or PDF of their student ID card or current semester certificate).
+3.  **Pending Registration Permitted:**
+    Upon uploading the document, their account's `verification_status` changes to `pending`. While in `pending` status, they are temporarily allowed to sign up for sessions so they do not miss slot deadlines.
+4.  **Automatic Alerts:**
+    When they sign up with a `pending` status, the system automatically sends them an email (using the **Missing Matriculation Proof** mail template configured in Site Settings) reminding them that their proof must be verified by the admin before the experiment session starts.
+5.  **Admin Approval:**
+    An administrator can view all pending verification files in the **Users** menu, check the upload, and click **Verify** or **Reject**. Approving sets their `matrikel_date` expiration (usually the end of the current semester) and marks them as verified.
+
+---
 
 ## Attribute Mapping
 
