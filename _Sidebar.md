@@ -11,6 +11,7 @@
    5. [[Production server with Phusion Passenger]]
    6. [[Cronjob for background task]]
    7. [[Custom field definitions]]
+   8. [[Deployment]]
 
 2. [[Updating an existing installation]]
 
