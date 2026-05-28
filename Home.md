@@ -49,6 +49,7 @@ This wiki describes the **hroot** (Hamburg Registration and Organization Tool) w
    2. [[Confirmation emails]]
    3. [[Session reminder emails]]
    4. [[Default locale and date formats]]
+   5. [[SMS and Push Notifications]]
 
 8. [[Settings]]
    1. [[Shibboleth Integration]]
