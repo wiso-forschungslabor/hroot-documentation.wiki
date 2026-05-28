@@ -119,3 +119,73 @@ Often one wishes to reserve time in a location before actually creating the sess
 A booking consists of at least a start date, an end date and a location. If the box for "full day" is checked. Then all days from the start date to the end date are reserved. If the box is left unchecked a start time and end time can be set. In addition a description can be set to provide more information. The description is displayed in the info pop up in the calendar.
 
 The booking tab provides a list with all reservations for this experiment. Stating the time and date for the reservation and the location. There are buttons to edit and delete the bookings.
+
+---
+
+## 1. Experiment-Level Settings & Inheritance
+
+Settings defined at the **Experiment level** act as default configurations that automatically populate ("inherit") into newly created sessions.
+- **Inherited Fields**: Session payout, payout increases, round-up parameters, preparation/teardown times, group size, and location.
+- **Overrides**: Modifying these fields on individual sessions overrides the experiment-level defaults for that specific session without changing the parent experiment's configuration.
+
+---
+
+## 2. Ablaufpläne (Procedures & Versions)
+
+Experimenters can define **Procedures (Ablaufpläne)** detailing exact steps or protocols to follow during session execution.
+- **Procedure Versions**: Every publish action creates a new immutable version of the procedure.
+- **Diff Comparison**: Experimenters can view a line-by-line diff comparison between different procedure versions to track changes.
+- **Session Cloning**: Procedures can be cloned/copied to specific sessions and reset if needed.
+
+---
+
+## 3. Task Buckets & Experiment Füllungsstatus
+
+Under the **Laufende Experimente (Running Experiments)** dashboard, researchers can track task progression and the recruitment status:
+- **Task Buckets & Project Templates**: Selecting a project template filters the visible task buckets to only show relevant phases (e.g. preparation vs. post-processing). If a template is changed, the system ensures that buckets containing active tasks remain visible.
+- **Füllungsstatus (Recruitment Progress)**: Displays real-time metrics showing the number of enrolled subjects versus the target capacity, the number of future sessions, and completed sessions.
+
+---
+
+## 4. Laborbericht (Labreport / Experiment Reporting)
+
+The **Laborbericht (Labreport)** tab aggregates key scientific and execution metrics after a session or experiment is complete.
+- **Session Metrics**: Tracks session duration, delays, and remarks.
+- **Field Observations**: Allows logging technical problems, payout increases, early payouts, vandalism (Schmierereien), and meeting points.
+- **Team Roles & Verification**: Logs which experimenters were responsible for executing the session (`paid_by`/`counted_by` and `attended_started`), requiring explicit verification.
+- **Finalization**: Reports can be marked as "packed" (finalized) to prevent further edits.
+
+---
+
+## 5. Team Assignment (Sitzungs-Experimentatoren)
+
+In addition to global experiment privileges, researchers can assign specific roles to team members on a per-session basis via the **Team Assignment** popup:
+- **Roles**: Administrator, Supervisor, Logic Controller, Observer, or custom roles.
+- **Anonymization**: For non-admins, experimenter names can be masked in reporting views.
+
+---
+
+## 6. Treatment-Management & Reporting
+
+Each experiment can define multiple **Treatments** (experimental conditions/cells) with specific targeting rules:
+- **Participation Split**: Track target required participations against actual participations.
+- **Socio-demographic Statistics**: Compute and display pool statistics (such as average age, gender ratios, or custom fields distribution) compared to the eligible pool.
+- **Participant Remarks**: Participant feedback or remarks are integrated directly into the experiment's session reports.
+
+---
+
+## 7. Auto-Assignment (Automatch) & Saved Filters
+
+To automate participant recruitment, researchers can use **Automatch**:
+- **Match Criteria**: Define specific demographic/filter rules (using custom fields, age, or past participation).
+- **Auto-Enrollment**: If enabled, the background scheduler automatically checks for newly registered or confirmed users matching these filters and enrolls them in the experiment.
+- **Filter Templates**: Experimenters can save their custom participant search criteria as reusable filter templates.
+
+---
+
+## 8. Grouped and Coupled Sessions (Sitzungsgruppen)
+
+When multiple sessions are grouped together (`SessionGroup`), administrators can set one of three signup modes:
+1. **Randomized (Zufallszuordnung)**: The participant signs up for the group and is randomized to exactly one session that has open slots.
+2. **All (Kopplung / Gekoppelte Sitzungen)**: The participant registering for the group must attend all sessions within the group (useful for multi-part studies).
+3. **Choose One Per Category (Mix & Match)**: The sessions in the group are split into categories (defined by the `category` attribute on sessions, e.g. "Part 1", "Part 2"). The participant selects exactly one session from each category within the group.

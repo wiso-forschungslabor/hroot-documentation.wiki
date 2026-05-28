@@ -100,3 +100,29 @@ The texts are:
 		<a class="btn btn-primary btn-large" href="/register">Register now</a>
 
 	Eventually you have to change the href part to point to your actual register page based on your actual configuration.
+
+---
+
+## Site Settings (Features & Languages)
+
+Starting with version 4.0, a new **Site Settings** administration panel simplifies enabling, disabling, and configuring core systems.
+
+### 1. Feature Switches
+Administrators can toggle major modules on or off directly through the UI.
+- **Kimai Integration**: Toggles the external Kimai time tracking integration.
+- **Staff Tasks & Availabilities**: Toggles the staff scheduling and task management features.
+- **Usability Status**: Enforces rules regarding scientifically usable participations.
+- **Push Notifications**: Enables/disables web push notifications for invitations, reminders, or warnings.
+- **Cash Registers (Finances)**: Enables or disables the lab cash boxes, coins tracking, and cash register transaction log.
+- **Banking & Advances**: Toggles participant banking fields and payment advances tracking.
+- **Matriculation Verification**: Enables matriculation verification workflows.
+
+### 2. Usable Languages
+Allows selecting which languages are active on the site (e.g. English, German, French, etc.) from the site settings, enabling or disabling the language selector for participants.
+
+### 3. SMS Gateway Settings (sms-gate.app)
+
+To send reminders or notifications via SMS, `hroot` integrates with the `sms-gate.app` API.
+- **SMS Gateway Toggles**: Enable or disable first/second SMS reminders.
+- **Interception Mode**: In non-production environments, SMS sending can be set to interception mode to prevent actual transmission while keeping debug logs.
+- **Custom SMS**: Allows experimenters to send custom text messages to participants directly from the actions dropdown.

@@ -32,6 +32,8 @@
    4. [[Inviting participants]]
    5. [[Session management]]
    6. [[Waiting list]]
+   7. [[Online Surveys and Completion Links]]
+   8. [[Invitations Scheduling and Digests]]
 
 6. [[Calendar]]
 
@@ -42,3 +44,11 @@
    4. [[Default locale and date formats]]
 
 8. [[Settings]]
+   1. [[Shibboleth Integration]]
+   2. [[Kimai Integration]]
+
+9. [[Staff Scheduling]]
+
+10. [[Flexible Payment System and Finances]]
+
+11. [[Pools Management]]

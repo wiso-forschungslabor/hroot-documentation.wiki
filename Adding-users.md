@@ -20,3 +20,18 @@ As an admin, you can add new users manually without the confirmation email loop.
 
 When you manually create a user, you also have to specify a password for that user. Please provide this initial password in a safe manner - do not send passwords via email, the best way is to tell the password to the user in person. As soon as the user logs in, the password can be changed in the account settings.
 
+### CSV User Import (Mass-Import)
+
+For importing a large number of users at once (for example, migrating from a legacy system or registering a specific cohort), administrators can use the **CSV Import** feature.
+
+1. Navigate to the **Users** management section.
+2. Click **Import Users** (under `admin/users/import`).
+3. Upload your CSV file or paste the CSV data directly.
+4. **Column Mapping**: Match the columns of your CSV file to hroot user attributes (e.g., Email, First Name, Last Name, Gender, Matriculation Number).
+5. **Options**:
+   - **Send Invitation**: Toggle whether imported users should immediately receive an email invitation to set their password.
+   - **Generation of Activation Tokens**: The system automatically generates unique activation tokens for each imported user, which can be shared via email to let them securely claim and activate their account.
+6. **Preview**: Verify the mapped columns and imported data in the preview table before finalizing the import.
+7. Click **Commit** to create the user accounts in bulk.
+
+

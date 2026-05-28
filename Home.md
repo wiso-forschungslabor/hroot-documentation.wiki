@@ -1,5 +1,9 @@
-
 ## Welcome to the hroot documentation project!
+
+This wiki describes the **hroot** (Hamburg Registration and Organization Tool) web application.
+
+> [!NOTE]
+> This documentation has been updated to reflect the new features of **hroot version 4.0**, including Docker-based deployment, Shibboleth SAML single sign-on, Online surveys integration, dynamic site settings, staff scheduling, flexible payments, and multi-pool support.
 
 0. Introduction
    1. [[About the hroot project]]
@@ -35,6 +39,8 @@
    4. [[Inviting participants]]
    5. [[Session management]]
    6. [[Waiting list]]
+   7. [[Online Surveys and Completion Links]]
+   8. [[Invitations Scheduling and Digests]]
 
 6. [[Calendar]]
 
@@ -45,4 +51,11 @@
    4. [[Default locale and date formats]]
 
 8. [[Settings]]
+   1. [[Shibboleth Integration]]
+   2. [[Kimai Integration]]
 
+9. [[Staff Scheduling]]
+
+10. [[Flexible Payment System and Finances]]
+
+11. [[Pools Management]]

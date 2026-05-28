@@ -25,3 +25,39 @@ To run hroot, there are some prerequisites. First of all, we assume you will be 
 [[Production server with Phusion Passenger]]
 
 [[Cronjob for background task]]
+
+---
+
+## 🛠️ Docker Deployment (Recommended for v4.0+)
+
+Starting with version 4.0, `hroot` supports simplified deployment and management using **Docker** and **Docker Compose**. This isolates dependencies and avoids the manual configuration of Ruby/passenger on the host server.
+
+### 1. Requirements
+- **Hardware**: At least 2GB RAM.
+- **Docker**: Docker and Docker Compose v2 installed.
+
+### 2. Configure Environment
+1. Copy the environment template: `cp .env.example .env`
+2. Generate a secure secret base key by running `bundle exec rails secret` (or generating a random 64-character hex string) and paste it under `SECRET_KEY_BASE` in `.env`.
+3. Set your `APP_DOMAIN`, `CONTACT_EMAIL`, `SENDER_EMAIL`, and database credentials in `.env`.
+
+### 3. Start Containers
+Choose the compose configuration that fits your infrastructure:
+- **Standard Setup (Single Instance)**:
+  ```bash
+  docker compose up -d
+  ```
+- **Shared Proxy Setup (Multiple Labs on One Server)**:
+  ```bash
+  docker compose -f docker-compose.yml -f docker/overrides/shared-proxy.yml up -d
+  ```
+- **App & DB only (with external Host-Nginx)**:
+  ```bash
+  docker compose -f docker-compose.yml -f docker/overrides/app-only.yml up -d
+  ```
+
+### 4. Automatic Setup
+After launching the containers, run the setup script to execute database migrations and initialize the administrator account:
+```bash
+docker compose exec web bin/docker-setup
+```

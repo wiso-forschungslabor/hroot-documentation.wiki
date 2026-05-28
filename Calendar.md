@@ -51,3 +51,17 @@ In addition to sessions it is now possible to reserve time slots in a location f
 Bookings are always displayed in grey. They will be included in checks for overlapping and will get an warning sign as well.
 
 Similar to the session when clicking on the booking a pop up with more information appears. There are also links to edit the booking and list of all bookings for the respective experiment. The booking can be deleted from there with two clicks, there will be security message to confirm this action.
+
+---
+
+## External Calendar Integration & ICS Templates
+
+Starting with version 4.0, `hroot` offers enhanced ICS integration for syncing schedules with external calendar software (like Outlook, Google Calendar, Apple Calendar):
+
+### 1. ICS Calendar Exports
+- **Global ICS Calendar**: Exposes a subscription feed of all lab sessions for system administrators.
+- **Experiment-specific ICS Feed**: Exposes calendar feeds filtered by specific experiments.
+- **Personal Calendar Links**: Users can generate a secure, tokenized personal link (`home/personal_calendar/:key`) to sync only their own assigned sessions and staff tasks directly to their private devices.
+
+### 2. Custom ICS Templates
+Under site settings (Options > Calendar Templates), administrators can customize the content and formatting of the exported ICS calendar entries using template anchors (such as `#experiment_name`, `#session_info`, or `#location`).

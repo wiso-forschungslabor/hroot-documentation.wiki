@@ -1,0 +1,46 @@
+# Flexible Payment System and Finances
+
+This page describes the **Flexible Payment and Finance System** in `hroot`, which allows managing experimenter budgets, handling cash transactions (Barkasse), configuring different payment/currency types, and managing participant payout requests.
+
+> [!NOTE]
+> All finance features (including Cash Registers, Banking exports, and Payout Advances) can be selectively enabled or disabled in the **Finance Settings** under Site Settings.
+
+---
+
+## 1. Currency System & Payment Types (Zahlarten)
+
+`hroot` supports custom **Payment Types (Zahlarten)** that define how participants are compensated:
+- **Multi-Currency Support**: Different payment types can use different currencies and symbols (e.g. €, $, £, or points).
+- **Donation Payment Type**: Experiments and sessions can configure default donation payment modes. If selected, participants can choose to donate their rewards directly.
+- **Voucher Pools (Gutscheine)**: Payment types can be linked to automation pools that automatically issue voucher codes upon successful participation.
+
+---
+
+## 2. Cash Registers (Barkasse / Cash Boxes)
+
+The **Cash Registers** module allows tracking physical cash transactions in the lab.
+- **Cash Boxes**: Administrative settings allow defining multiple cash boxes (e.g., "Lab A Register", "Mobile Register").
+- **Denominations Tracking**: System parameters allow configuring standard bill (Scheine), coin (Münzen), and roll (Rollen) values for quick cash verification.
+- **Transactions log**: Transactions can be recorded directly against sessions, tracking deposits, payouts, and adjustments, with full audit trail history.
+
+---
+
+## 3. Budget Management (Budgets)
+
+Budgets allow tracking research grants and checking financial limits before sessions run.
+- **Allocation**: Budgets are created with a set amount and allocated to specific sessions. The system validates that the session's estimated payouts do not exceed the remaining budget limit.
+- **Approval Workflow**: Budgets can be approved, activated, closed, or reopened.
+- **Invoice Exports**: The interface provides dedicated exports for financial departments:
+  - **Internal Export**: For university internal accounting.
+  - **External Export**: For third-party funded projects.
+  - **Invoice Export**: Excel/CSV summaries of session-allocated expenses.
+
+---
+
+## 4. Banking & Participant Payout Workflow
+
+For cashless labs, `hroot` provides a secure participant bank transfer queue:
+- **Banking details**: Participants can input their bank details (IBAN, BIC, and Bank name) securely in their profile (`account/banking`).
+- **Validation**: Built-in verification helps detect typing errors.
+- **Payout Request Dashboard**: Participants can request payout of their earned rewards through their dashboard.
+- **SEPA Export (Banking / Star Banking)**: Admins can export the payout queue directly as SEPA XML files or specialized banking transfer formats to execute bulk bank transfers.
