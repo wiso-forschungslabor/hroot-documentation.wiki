@@ -41,6 +41,8 @@ Budgets allow tracking research grants and checking financial limits before sess
 
 For cashless labs, `hroot` provides a secure participant bank transfer queue:
 - **Banking details**: Participants can input their bank details (IBAN, BIC, and Bank name) securely in their profile (`account/banking`).
-- **Validation**: Built-in verification helps detect typing errors.
+- **Validation**: IBANs are verified automatically using a built-in `IbanValidator`, and BICs are validated against official SWIFT formats. Spaces are stripped and inputs are capitalized automatically on save.
+- **Pool-based Requirements**: Entering banking details is optional by default, but becomes **mandatory** for participants if they are enrolled in any Subject Pool that is configured with the `requires_banking` attribute (e.g. payout-only pools).
 - **Payout Request Dashboard**: Participants can request payout of their earned rewards through their dashboard.
 - **SEPA Export (Banking / Star Banking)**: Admins can export the payout queue directly as SEPA XML files or specialized banking transfer formats to execute bulk bank transfers.
+
