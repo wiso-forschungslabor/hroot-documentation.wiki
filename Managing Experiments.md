@@ -72,45 +72,44 @@ This option can be used to exclude participants of other experiments either by n
 
 ## Experimenter privileges
 
-The experimenters subsection of options allows assigning experimenters to an experiment. The experimenters conduct the experiment and may need some special rights in hroot. The special rights are explained separately. When clicking "add people", a drop-down menu is presented, where all possible assignable users are listed – these are all experimenters and administrators. Additionally there is a text field to search for the user one wants to assign.
+The experimenters subsection of options allows assigning experimenters to an experiment. The experimenters conduct the experiment and need specific permissions to access or edit experiment details. When clicking "add people", a drop-down menu lists all assignable users (experimenters and administrators).
 
-After adding a user there will be a field to select the access rights for the experimenters. Experimenters need the access right "edit privileges" to access these settings. An experimenter can have more than one access right and more than one experimenter can be assigned to one experiment.
+After adding a user, you can configure their specific access rights. An experimenter can be granted multiple rights, and multiple experimenters can be assigned to the same experiment.
 
-The rights for the experimenters are:
+### Detailed Privilege Breakdown and System Effects
 
--	edit common data
+The system enforces granular access controls based on the following assigned rights:
 
-	The access right "edit common data" allows experimenters revisiting and editing the general data of the experiment. The data submitted when creating the experiment. They can also access the experiment reminder tab and edit the time and text for the automatic reminder as well as deactivate it.
+1. **edit common data (`edit_common_data`)**
+   - **Effect**: Allows the experimenter to edit the experiment's name, description, contact details, tags, and settings. They can also access the "Experiment reminders" configuration to schedule automatic email/SMS reminders or edit their subjects and templates.
 
--	edit privileges
+2. **edit privileges (`edit_privileges`)**
+   - **Effect**: Grants the ability to assign other experimenters to this experiment and edit their privileges (including modifying their own rights).
 
-	The "edit privileges" enables an experimenter to add experimenters and change the privileges for himself and other experimenters in this experiment. 
+3. **manage sessions (`manage_sessions`)**
+   - **Effect**: Allows creating new sessions, duplicating existing sessions, creating location bookings, editing session details (e.g., needed/reserve limits, locations, payouts), and deleting sessions. This right also grants access to export session data (Excel/CSV).
 
--	manage sessions
+4. **manage participants (`manage_participants`)**
+   - **Effect**: Allows researchers to search and assign participants from the subject pool to the experiment, view registration history, and move or remove participants from sessions.
 
-	An Experimenter need the access right "manage sessions" to edit the session options and the session reminders. This right is also necessary for the export of the participants list.
+5. **manage showups / attendance (`manage_showups` / `manage_attendance`)**
+   - **Effect**: Grants permission to edit the participation status on the session sheet (e.g. marking participants as "showed up", "participated", "usable", or "no-show").
 
--	manage participants
+6. **view personal data (`view_personal_data`)**
+   - **Effect**: If this right is **granted**, the experimenter can view real-time personal information of participants (first name, last name, email, matriculation number, and custom fields). If this right is **denied**, all table columns with personal identifiers are masked or removed, showing only the internal participant's unique code to preserve anonymity.
 
-	Experimenters need the access right "manage participants" in order to assign participants, access the assigned participants tab, (re)move participants from sessions and remove them from the experiments. With this right it is also possible to see the History of assigned participants. 
+7. **send session messages (`send_session_messages`)**
+   - **Effect**: Allows sending custom bulk email messages or SMS texts directly to participants registered in a specific session.
 
--	manage showups
+8. **manage invitations (`manage_invitations`)**
+   - **Effect**: Allows managing the invitation emails configuration, triggering manual invitation runs, setting invitation batch size thresholds, and editing the invitation/confirmation email templates.
 
-	Experimenters need the access right "manage showups" to edit the show up status in the sessions participants list.
+9. **manage procedures (`manage_procedures`)**
+   - **Effect**: Allows managing Ablaufpläne (procedures), creating new drafts, uploading procedure assets/images, and publishing procedure versions.
 
--	send session messages
+The very flexible rights management system ensures that on one hand all needed actions can be performed, while on the other hand protecting participant privacy by restricting access to personal identifying data to only authorized experimenters.
 
-	The access right "send session messages” enables the experimenter to send messages to participants registered in a session.
-
--	manage invitations
-
-	To edit the email texts for invitations and confirmation mails and to send invitations experimenters need the access right "manage invitations". With this right it is not possible to access the message history and the public link. 
-
--	receive status mails (This function has been deactivated)
-
-The very flexible right management system allows to give individual rights to ensure that on one hand all needed actions can be performed on the other hand the experimenters have no access to data they do not need to know.
-
-On the [options] page you can set default privileges, which will be set after adding an experimenter to an experiment.
+On the site settings page, administrators can configure **default privileges** that are automatically assigned to any new experimenter added to a project.
 
 ## Reserving locations for an experiment
 
