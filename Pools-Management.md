@@ -19,28 +19,34 @@ When creating or editing a pool, the following configuration settings are availa
 *   **Use Global Privacy Policy:** If enabled, the privacy policy configured in the global settings is used, and any pool-specific privacy text is ignored.
 
 ### 3. Access & Automation
-*   **Allow Self Switch:**
-    *   *Enabled:* Participants can independently choose to join or leave this pool via their profile settings.
-    *   *Disabled:* The pool is not freely selectable by participants; assignments are made exclusively by administrators or automated interfaces.
+*   **Allow Self Selection:**
+    *   *Enabled:* Participants can independently choose to join or leave this pool via their profile settings or during signup.
+    *   *Disabled:* The pool is not freely selectable by participants; assignments are made exclusively by administrators, signup tokens, or automated interfaces.
 *   **Auto-Assign Shibboleth:** If users register or log in via Shibboleth (university SSO), they are automatically added as members of this pool.
 
-### 4. Requirements & Mandatory Fields
+### 4. Transition & Expiry Settings (Alumni Redirects)
+These options control how users can transition between pools (e.g. from a student pool to a citizen pool once they graduate):
+*   **Transition Target Pool:** Specifies the destination pool where a user will be moved if their status or verification in this pool expires.
+*   **Allow Expiry Transition:** If active, when a user's verification expires, they will see an option on their verification page (Option B: "I am no longer a student/member of this group") allowing them to switch directly to the target pool.
+*   **Enforce Secondary Email:** If enabled, the user is required to provide an alternative (private) email address. This is critical for university pools where the primary institutional address will eventually be deactivated, enabling login recovery after graduation.
+
+### 5. Requirements & Mandatory Fields
 *   **Requires Matriculation:** Determines whether members of this pool must upload enrollment verification (e.g., for student-only pools).
 *   **Requires Banking:** Specifies whether members of this pool must provide payout details (IBAN/BIC) to sign up for sessions.
 
-### 5. Verification Mode
+### 6. Verification Mode
 This setting controls how membership eligibility is checked:
 *   **None (`none`):** Any participant can join the pool without further verification.
 *   **Shibboleth Login (`shibboleth`):** Access requires the user to successfully authenticate via Shibboleth, verifying their affiliation with the institution.
 *   **Document Upload (`document_upload`):** The participant must upload a document (e.g., enrollment certificate). Access to the pool is blocked until an administrator reviews and approves the document.
 *   **Shibboleth or Document Upload (`shibboleth_or_document`):** Offers both options. The participant can verify either via Shibboleth login or by uploading a document for manual approval.
 
-### 6. Linked Custom Fields
+### 7. Linked Custom Fields
 Configure which globally defined Custom Fields (e.g., field of study, handedness, vision) are relevant for the members of this pool.
 *   Only the custom fields associated with the pool are displayed in the participant profile.
 *   This prevents participants from having to fill out irrelevant profile questions.
 
-### 7. Allowed Payment Types
+### 8. Allowed Payment Types
 Defines which payout or reimbursement methods (e.g., bank transfer, voucher, cash) are available for participants in this pool. The system filters payment options during session billing accordingly.
 
 ---
