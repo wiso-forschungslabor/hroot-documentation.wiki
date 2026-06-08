@@ -16,11 +16,40 @@ Note: the content and naming of variables in config files might change between v
 
 Since the database usually evolves and adds new columns and tables, you will have to run `rake db:migrate` (or `RAILS_ENV=production rake db:migrate` in case you have multiple environments) to update your database to the latest version. It is crucial to have a backup before running this script in case of problems!
 
-### Updating ruby and gems
+### Updating Ruby and Gems
 
-When installing a new version of hroot, chances are high that you should also install a current version of ruby - as of time of writing, the current ruby version is 2.5.3, please use `rvm` or your preferred method of installation to update your ruby version.
+When upgrading to `hroot` v4.0 (Hamburg Development 2502), you must upgrade Ruby from `3.2.1` to **`3.3.6`**.
 
-Along with an update of ruby, you will have to update the gems necessary to run hroot. This can be done by running `bundle install` in your hroot folder (and if bundler is not installed, run `gem install bundler`).
+#### Option A: If Using Docker (Recommended)
+If you deploy using Docker, **you do not need to manually install Ruby or update Rails on your host machine.** The `Dockerfile` inside the repository is pre-configured with the correct Ruby `3.3.6` image.
+*   Simply rebuild your containers to apply the update:
+    ```bash
+    docker compose down
+    docker compose up --build -d
+    ```
+
+#### Option B: Manual Installation (using RVM)
+If you deploy manually on bare metal or a virtual machine:
+1.  **Install Ruby 3.3.6**:
+    ```bash
+    rvm install 3.3.6
+    rvm use 3.3.6 --default
+    ```
+2.  **Update Bundler and Install Gems**:
+    ```bash
+    gem install bundler
+    bundle install
+    ```
+
+#### Option C: Rails Update
+The Rails framework update (to Rails `8.1`) is defined inside the `Gemfile` and is applied automatically during `bundle install`.
+*   After the bundle installs, verify and apply the new Rails configurations:
+    ```bash
+    bundle exec rails app:update
+    ```
+    *Note: When prompted to overwrite existing files (like `routes.rb` or environment files), be careful and select `d` to view differences. Do not overwrite custom modifications.*
+*   A new file `config/initializers/new_framework_defaults_8_1.rb` will be added to safely toggle Rails 8.x features.
+
 
 
 ### Merging the code updates with your source

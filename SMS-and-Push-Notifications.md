@@ -45,5 +45,55 @@ Participants using modern desktop or mobile browsers can subscribe to Web Push N
 
 ## 4. Gateway Integration & Developer Interception
 
-- **API-based SMS Gateway**: Outbound SMS is handled via direct API call integrations to external providers like `sms-gate.app`.
-- **Interception Mode (Non-Production)**: In development or staging environments, SMS and Push notifications can be set to interception mode. This blocks real outbound messages to prevent spamming testing numbers while printing them in logs for verification.
+## 4. Gateway Integration & Developer Interception
+
+### API-based SMS Gateway (`sms-gate.app`)
+Outbound SMS is handled via direct API integrations to external gateways like [sms-gate.app](https://sms-gate.app).
+
+#### Option A: Docker Deployment (Pre-Configured)
+If deploying via Docker Compose, the `sms-gateway` and `sms-gateway-worker` services are **fully configured out-of-the-box**. 
+1.  In your `.env` file, configure the following variables:
+    *   `SMS_FEATURE_ENABLED=true`
+    *   `SMS_SEND_MODE=api`
+    *   `SMS_GATEWAY_DOMAIN=sms.your-hroot-domain.com` (Subdomain for the gateway)
+    *   `SMS_GATEWAY_API_URL=https://sms.your-hroot-domain.com/api/3rdparty/v1/messages`
+    *   `SMS_GATEWAY_API_PASSWORD=your-secret-gateway-password`
+    *   `SMS_GATEWAY_API_USERNAME=hroot`
+2.  MySQL automatically handles the `sms_gateway` database creation if configured. Run `docker compose up -d` to launch.
+
+#### Option B: Manual / Non-Docker Setup
+If you are hosting the gateway manually, create a `config.yml` configuration file based on the template:
+
+```yaml
+database:
+  host: "localhost"           # Database IP/hostname
+  port: 3306
+  user: "your-db-username"
+  password: "your-db-password"
+  database: "sms_gateway"
+  timezone: "UTC"
+
+gateway:
+  mode: "private"
+  private_token: "your-secret-gateway-password" # Must match SMS_GATEWAY_API_PASSWORD
+
+http:
+  listen: "0.0.0.0:3000"
+  proxies:
+    - "0.0.0.0/0"
+  api:
+    path: "/api"
+
+jwt:
+  secret: "your-custom-jwt-secret-key"
+  access_ttl: "15m"
+  refresh_ttl: "720h"
+```
+
+---
+
+## 5. Developer Interception (Non-Production)
+In development or staging environments, real SMS and Push notifications are intercepted to avoid spamming actual phone numbers:
+*   **SMS Interception**: Configured via `SMS_INTERCEPTOR_NUMBER` in `.env`.
+*   **Push Interception**: Configured via `INTERCEPTOR_EMAIL` in `.env`.
+*   When active, real outbound messages are blocked, and notification payloads are printed directly to the environment logs for verification.
