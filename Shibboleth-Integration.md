@@ -42,14 +42,21 @@ The application reads configurations from the `.env` file. Adjust these settings
 
 When student verification is active, `hroot` restricts students from registering for experiment sessions unless they have valid, unexpired enrollment proof. The system determines verification via two layers: pool-specific rules and legacy global overrides.
 
-### 1. Pool-Specific Verification Modes
+### 1. Connection between "Requires Matriculation" and Shibboleth
+The enrollment verification flow relies on two distinct settings:
+*   **Requires Matriculation (`requires_matriculation`):** Configured per pool, this flag specifies whether members of that pool are required to have a valid matriculation status (tracked via `matrikel_date`). If active, the system checks whether the user's `matrikel_date` is in the future.
+*   **Verification Mode (`verification_mode`):** Determines the method of verifying this matriculation status. Shibboleth functions as an **automatic verification method**.
+    *   *Without Shibboleth (Manual Upload):* The user uploads a file, which requires manual approval from an administrator to extend their `matrikel_date` (usually to the end of the current semester).
+    *   *With Shibboleth (Automatic):* Logging in via Shibboleth instantly extends the user's `matrikel_date` automatically to the end of the current semester (if `shibboleth_matrikel_auto_update` is enabled in configuration), allowing the user to bypass manual admin approval and register immediately.
+
+### 2. Pool-Specific Verification Modes
 If the student belongs to one or more participant pools, the pool's specific configuration determines how they are verified (configured under **Site Settings** -> **Participant Pools** -> Edit Pool -> **Verification Mode**):
 
 *   **`shibboleth`**: The student is required to log in via Shibboleth. If they did not authenticate using SAML, they are blocked from registering and prompted to log in via Shibboleth.
 *   **`document_upload`**: The student must upload a proof of enrollment document (e.g., Certificate of Enrollment / Immatrikulationsbescheinigung).
 *   **`shibboleth_or_document`**: The student can satisfy verification by *either* logging in via Shibboleth OR uploading a verification document.
 
-### 2. What Happens to Students Without a Matriculation Number (Document Upload Flow)
+### 3. What Happens to Students Without a Matriculation Number (Document Upload Flow)
 For students who do not have a verified matriculation status (either because their university doesn't use Shibboleth, they registered manually, or their matriculation proof has expired):
 
 1.  **Redirection to Upload Page:**
