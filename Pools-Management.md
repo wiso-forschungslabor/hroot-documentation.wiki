@@ -43,4 +43,21 @@ Configure which globally defined Custom Fields (e.g., field of study, handedness
 ### 7. Allowed Payment Types
 Defines which payout or reimbursement methods (e.g., bank transfer, voucher, cash) are available for participants in this pool. The system filters payment options during session billing accordingly.
 
+---
+
+## Upgrade Migration & The Default Pool
+When upgrading from older `hroot` versions (prior to the introduction of the Pool System):
+1.  **Initial Pool Setup:** The database migration automatically creates a default pool named **"Standard-Pool"** (German) / **"Standard Pool"** (English).
+2.  **Inherited Options:** The matriculation (`requires_matriculation`) and banking (`requires_banking`) settings for this default pool are inherited from your previous global installation settings.
+3.  **User Association:** All existing participants in the system are automatically associated with this default pool to prevent registration errors and profile conflicts.
+4.  **Registration Dependency:** A pool must always exist in the database; otherwise, the registration form cannot display pool checkboxes and will hide/disable all participant profile fields.
+
+---
+
+## Pool Administration
+Administrators can fully manage pools, including renaming, configuration, and linkage:
+1.  Go to **Site Settings** -> **Participant Pools** (`/options/pools`).
+2.  From here you can create new pools, delete unused ones, or edit the default pool.
+3.  Changes to pool-specific names, requirements, linked custom fields, and allowed payment methods take effect immediately for all associated participants.
+
 
