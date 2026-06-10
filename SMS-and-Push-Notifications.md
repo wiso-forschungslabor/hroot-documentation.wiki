@@ -45,55 +45,91 @@ Participants using modern desktop or mobile browsers can subscribe to Web Push N
 
 ## 4. Gateway Integration & Developer Interception
 
-## 4. Gateway Integration & Developer Interception
+## 4. Gateway Integration & Server Setup (`sms-gate.app`)
 
-### API-based SMS Gateway (`sms-gate.app`)
-Outbound SMS is handled via direct API integrations to external gateways like [sms-gate.app](https://sms-gate.app).
+Outbound SMS is handled via direct API integrations to external gateways like [sms-gate.app](https://sms-gate.app) (private server edition).
 
-#### Option A: Docker Deployment (Pre-Configured)
-If deploying via Docker Compose, the `sms-gateway` and `sms-gateway-worker` services are **fully configured out-of-the-box**. 
-1.  In your `.env` file, configure the following variables:
-    *   `SMS_FEATURE_ENABLED=true`
-    *   `SMS_SEND_MODE=api`
-    *   `SMS_GATEWAY_DOMAIN=sms.your-hroot-domain.com` (Subdomain for the gateway)
-    *   `SMS_GATEWAY_API_URL=https://sms.your-hroot-domain.com/api/3rdparty/v1/messages`
-    *   `SMS_GATEWAY_API_PASSWORD=your-secret-gateway-password`
-    *   `SMS_GATEWAY_API_USERNAME=hroot`
-2.  MySQL automatically handles the `sms_gateway` database creation if configured. Run `docker compose up -d` to launch.
+### Option A: Hosting the Gateway Server on a Subdomain (Recommended)
+This runs the gateway on a clean subdomain (e.g., `sms.your-hroot-domain.com`) to avoid any routing or asset conflicts with the main application.
 
-#### Option B: Manual / Non-Docker Setup
-If you are hosting the gateway manually, create a `config.yml` configuration file based on the template:
+1. Configure your `.env` file:
+   * `SMS_FEATURE_ENABLED=true`
+   * `SMS_SEND_MODE=api`
+   * `SMS_GATEWAY_DOMAIN=sms.your-hroot-domain.com`
+   * `SMS_GATEWAY_API_URL=https://sms.your-hroot-domain.com/api/3rdparty/v1/messages`
+   * `SMS_GATEWAY_API_PASSWORD=your-secret-gateway-password`
+   * `SMS_GATEWAY_API_USERNAME=hroot`
+2. Start the services via `docker compose up -d`.
 
-```yaml
-database:
-  host: "localhost"           # Database IP/hostname
-  port: 3306
-  user: "your-db-username"
-  password: "your-db-password"
-  database: "sms_gateway"
-  timezone: "UTC"
+### Option B: Hosting the Gateway Server on a Custom Port (No Subdomain)
+If you do not want to set up an alias/subdomain, you can expose the gateway on a custom port on your existing domain (e.g., `https://your-hroot-domain.com:8080`).
 
-gateway:
-  mode: "private"
-  private_token: "your-secret-gateway-password" # Must match SMS_GATEWAY_API_PASSWORD
+> [!IMPORTANT]
+> **Firewall requirement:** The custom port (e.g. `8080`) must be explicitly opened in your server's firewall (e.g. `sudo ufw allow 8080/tcp`) and mapped in your docker-compose or reverse-proxy configuration.
 
-http:
-  listen: "0.0.0.0:3000"
-  proxies:
-    - "0.0.0.0/0"
-  api:
-    path: "/api"
+1. **Nginx Proxy Configuration** (for port 8080):
+   ```nginx
+   server {
+       listen 8080 ssl;
+       server_name your-hroot-domain.com;
+       
+       # Use the same SSL certificate files as your main domain
+       ssl_certificate /path/to/cert.pem;
+       ssl_certificate_key /path/to/key.pem;
 
-jwt:
-  secret: "your-custom-jwt-secret-key"
-  access_ttl: "15m"
-  refresh_ttl: "720h"
-```
+       location / {
+           proxy_pass http://sms-gateway:3000;
+           proxy_set_header Host $host;
+           proxy_set_header X-Real-IP $remote_addr;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+           proxy_set_header X-Forwarded-Proto $scheme;
+       }
+   }
+   ```
+2. Configure your `.env` file:
+   * `SMS_FEATURE_ENABLED=true`
+   * `SMS_SEND_MODE=api`
+   * `SMS_GATEWAY_API_URL=https://your-hroot-domain.com:8080/api/3rdparty/v1/messages`
+   * `SMS_GATEWAY_API_PASSWORD=your-secret-gateway-password`
+   * `SMS_GATEWAY_API_USERNAME=hroot`
 
 ---
 
-## 5. Developer Interception (Non-Production)
+## 5. Pairing the Smartphone (Server Mode)
+
+To send SMS messages using either Server Option A or B, you must pair an Android smartphone:
+1. Install the official **Android SMS Gateway** app on your Android device (available via Play Store or APK).
+2. Open the web interface of your gateway server in a browser (e.g. `https://sms.your-hroot-domain.com` or `https://your-hroot-domain.com:8080`).
+3. Scan the displayed **QR Code** using the Android app to register and pair your phone as the active SMS transmitter.
+4. Once paired, the server will forward all incoming requests from `hroot` directly to the phone for transmission.
+
+---
+
+## 6. Option C: Local Server Mode (No Gateway Server Container Needed)
+
+If both your `hroot` server and the Android phone reside on the **same local network/WiFi** (e.g., local developer machine or local university lab network), you can completely bypass hosting a gateway server. The smartphone app itself starts a built-in web server.
+
+1. In the Android SMS Gateway app settings, enable **Local Server** mode.
+2. The app will generate and display:
+   * A local HTTP address (e.g., `http://192.168.1.50:8080`)
+   * A random `Username`
+   * A random `Password`
+3. Configure your `hroot` `.env` file to point directly to the phone:
+   ```ini
+   SMS_FEATURE_ENABLED=true
+   SMS_SEND_MODE=api
+   SMS_GATEWAY_API_URL=http://<YOUR_PHONE_IP>:<PORT>/message  # e.g., http://192.168.1.50:8080/message
+   SMS_GATEWAY_API_USERNAME=<Username_from_app>
+   SMS_GATEWAY_API_PASSWORD=<Password_from_app>
+   ```
+4. `hroot` will now send POST requests directly to the phone's IP address. No background docker container or server setup is required.
+
+---
+
+## 7. Developer Interception (Non-Production)
+
 In development or staging environments, real SMS and Push notifications are intercepted to avoid spamming actual phone numbers:
 *   **SMS Interception**: Configured via `SMS_INTERCEPTOR_NUMBER` in `.env`.
 *   **Push Interception**: Configured via `INTERCEPTOR_EMAIL` in `.env`.
 *   When active, real outbound messages are blocked, and notification payloads are printed directly to the environment logs for verification.
+
