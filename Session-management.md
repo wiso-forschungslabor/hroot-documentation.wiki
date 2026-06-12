@@ -55,22 +55,29 @@ You can change the subject and body of the email to the default reminder text by
 
 ## Documentating participation
 
-The five columns at the end of the list can be used to document the participation in the session. 
+The five columns at the end of the list can be used to document the participation in the session (labeled by their shortcuts, e.g., N, E/S, T/P, V, R):
 
-The three checkboxes are corresponding to each other and belong to the show up concept. The headings mean:
+- **N - No-Show (`noshow`)**: The participant did not show up for the session.
+- **E / S - Show-Up (`showup`)**: The participant showed up for the session (either in person or online), but did not participate (e.g., due to overbooking or being not drawn from the waiting room lobby).
+- **T / P - Participated (`participated`)**: The participant showed up and completed the experiment/session.
+- **V - Usable (`usable`)**: The participant's data is scientifically usable. This can only be checked if the participant showed up and participated.
+- **R - Allow Re-participation (`allow_reparticipate`)**: The participant is allowed to register for another session of this experiment.
 
--	N - Non show
-	The participant has not shown up for the session.
--	S - Show 
-	The participant showed up for the session, but due to overbooking could not participate in the session.
--	P - Participated
-	The participant showed up and participated in the session.
+### Checkbox Interaction Rules
+- Checking **Participated** automatically checks **Show-Up** and unchecks **No-Show**.
+- Checking **No-Show** automatically unchecks **Show-Up**, **Participated**, and **Usable**.
+- Checking **Usable** requires **Participated** to be checked.
 
-Since the participation includes the show up it is automatically checked if the checkbox for participated is checked. While when the "Non show" checkbox is checked, both other checkboxes are unchecked.
+### Show-Up Only Logic
+For automation systems (like the Online Waiting Room and Online Surveys):
+- **Show-Up Only**: If a participant does not get drawn in a waiting room draw, or if they time out, fail an attention check, or are screened out during an online survey, they are marked as **Show-Up Only**:
+  - **Show-Up (`#E` / `showup`)** is **checked**
+  - **Allow Re-participation (`#R` / `allow_reparticipate`)** is **checked**
+  - **Participated (`#T` / `participated`)** is **unchecked**
+  - **No-Show (`#N` / `noshow`)** is **unchecked**
+  - Since they did not actually participate in/see the experiment, allowing re-participation enables them to sign up for subsequent sessions of the same experiment.
 
-The data from these checkboxes is used internaly to calculate the number of "No show"s and the number of participations. Furthermore the participated checkbox is used for the filters regarding other experiments when assigning participants. Therefore this documentation should be made during or soon after a session. 
-
-The text boxes for Number and amount can be used to document the seating number in the lab and the total amount earned. These values are currently not used in hroot, but they can be exported.  In the future they might be used for statistics or to analyse participants over different experiments.
+The text boxes for Number and amount can be used to document the seating number in the lab and the total amount earned. These values are currently not used in hroot, but they can be exported. In the future they might be used for statistics or to analyse participants over different experiments.
 
 ## Move participants to other sessions
 
