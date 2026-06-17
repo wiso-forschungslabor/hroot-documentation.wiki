@@ -46,3 +46,13 @@ For cashless labs, `hroot` provides a secure participant bank transfer queue:
 - **Payout Request Dashboard**: Participants can request payout of their earned rewards through their dashboard.
 - **SEPA Export (Banking / Star Banking)**: Admins can export the payout queue directly as SEPA XML files or specialized banking transfer formats to execute bulk bank transfers.
 
+---
+
+## 5. Course Credits & VP-Stunden (Subject Pools & Cohorts)
+
+For academic labs where students are required to collect research participation credits (VP-Stunden or Course Credits), `hroot` integrates payment types with cohort tracking:
+- **Credit Currencies**: You can define custom currencies/payment types for credits (e.g. symbol "VP", "VP-Stunden" or "Credits").
+- **Individual Goals**: Participants can be assigned a target goal of credits they need to collect (e.g. 4.0 VP-Hours) via user payment type goals.
+- **Cohort Management**: Participants in a subject pool can be grouped into **Cohorts** (e.g., "WS 2026/27 Intro to Economics").
+- **Exporting Cohort Credits**: From the main user management dashboard (`users/index`), admins can filter participants by a specific cohort and export a credit summary. This export lists the total accumulated credits for each student, allowing coordinators to easily check who has completed their requirements.
+

@@ -32,3 +32,28 @@ The Auto-Open system is designed to keep only a specific number of sessions open
 *   **Global Setting**: Set via the feature toggle **Sitzungen automatisch öffnen (Anzahl) / Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queueing (all sessions with the "Auto" state will be open immediately).
 *   **Experiment Override**: Configured per experiment via **Sitzungen automatisch öffnen (Anzahl) / Auto-Open Sessions (count)** in the experiment settings form. This value overrides the global setting for this specific experiment.
 *   **Warteschlange (In queue / Session opening planned)**: Sessions that are set to "Auto" but exceed the limit are marked as "Warteschlange" and will automatically activate once earlier sessions are filled.
+
+---
+
+## Multipart Studies: Mix & Match and Time Gap Validation
+
+For experiments that consist of multiple parts (e.g., Part 1, Part 2, and Part 3), sessions can be grouped together into a **Session Group**. `hroot` supports three modes for grouped sessions:
+1. **All**: The participant must attend all sessions in the group (usually fixed dates/times).
+2. **Randomised**: The participant signs up for the group but is randomly assigned to one of the sessions.
+3. **Mix & Match (Categories)**: Sessions are assigned to categories (representing parts of the study). The participant must pick exactly one session from each category.
+
+### Time Gap Validation (Abstandsvalidierung)
+In **Mix & Match** mode, researchers can enforce specific chronological constraints and time gap limits between the chosen sessions:
+- **Chronological Order**: The system automatically validates that the chosen sessions follow the chronological order of the parts (Part 1 -> Part 2 -> Part 3).
+- **Minimum Gap (Mindestabstand)**: Configurable in hours (e.g. `24` hours). The time difference between consecutive parts must be at least this duration. This is useful to ensure participants have enough time between parts (e.g., overnight sleep, recovery time).
+- **Maximum Gap (Maximalabstand)**: Configurable in hours (e.g. `48` hours). The time difference between consecutive parts must not exceed this duration. This ensures that the study parts are completed within a reasonable timeframe.
+
+These gap limits are enforced both in the **Frontend (JavaScript)** on the confirmation page (where validation errors are displayed in real-time and block the registration button) and in the **Backend (Controller)** when processing the registration to prevent double-bookings or manipulation.
+
+---
+
+## Quota and Visibility Control
+
+To control the demographic composition of participants in an experiment, `hroot` features a strict quota management system:
+- **Experiment and Session Quotas**: Quotas can be defined based on user attributes (such as gender, course of study, or subject pool cohort).
+- **Visibility Impact**: Unlike systems that let participants select a slot and block them at registration, `hroot` dynamically checks quota limits during the list generation phase. If a specific quota (e.g. male participants) is full for an experiment or session, those sessions are **hidden** from the matching participants on their dashboard. This avoids frustration and ensures a clean participant experience.
