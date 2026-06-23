@@ -45,12 +45,26 @@ Project Templates group multiple Task Buckets and Task Templates together.
 
 ---
 
-## 3. Concrete Staff Tasks
+## 3. Concrete Staff Tasks & Dashboards
 
-Concrete tasks (`StaffTask`) represent actual duties assigned to a specific person for an experiment/session.
+Concrete tasks (`StaffTask`) represent actual duties assigned to laboratory personnel for an experiment/session.
+
 - **Task Progression**: Tasks have states: `open`, `in_progress`, `completed`, `cancelled`.
 - **Sequential Processing**: For recurring series, only the oldest open task is shown to keep lists uncluttered.
 - **Auto-completion**: When a child task is marked completed, the system automatically checks off any preceding/overdue virtual tasks in that series.
+- **Multiple Assignees**: The `StaffTaskAssignment` model enables assigning multiple team members to a single task simultaneously.
+
+### Kanban Board
+The staff scheduling dashboard features an interactive **Kanban Board** where team members can manage tasks:
+- **Drag & Drop**: Easily move tasks between status columns (Open, In Progress, Completed, Cancelled).
+- **Assignee & Phase Filters**: Filter the Kanban board by assignees or specific task phases/buckets.
+- **Timeline Row**: An experiment-specific timeline row is embedded directly above the Kanban buckets for easy context mapping.
+
+### Gantt / Timeline View
+A comprehensive **Gantt/Timeline view** is available to visualize project deadlines:
+- Displays experiment session ranges alongside phase deadlines.
+- Highlights overdue tasks with warnings.
+- Features assignee filtering and task completion/deletion quick-actions that reload the dashboard dynamically.
 
 ---
 

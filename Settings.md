@@ -90,8 +90,15 @@ Manage user-interface languages and edit translation keys dynamically.
 ### Tab: Duplicate Accounts (Doubletten-Prüfung)
 *   Identify and manage potential duplicate user accounts using criteria like name similarity and birthdate. For details, see the [[Finding duplicate users]] page.
 
+### Tab: System Check & Audit Logs (Systemüberprüfung)
+*   Provides a system health check and structural validations.
+*   **Global Audit Logs**: Shows system-wide history logs powered by `paper_trail`. It tracks changes made to settings, experiments, assignments, sessions, payout requests, pool memberships, and user details.
+*   **Filters**: Allows filtering version history by **Actor (Whodunnit)** and **Change Type (Item Type)**.
+*   **Collapsible Views**: Allows collapsing/expanding individual version modifications for easier readability.
+
 ### Tab: Feature Switches (Systemmodule aktivieren)
 Checkboxes to toggle application features globally:
+*   **Two-Factor Authentication (2FA):** Enables admin two-factor authentication with 90-day device trust.
 *   **Kimai Integration:** Toggles Kimai time tracking API sync.
 *   **Staff Tasks & Availabilities:** Enables weekly shift/role tracking for lab personnel.
 *   **Usability Status (V-Status):** Enables flagging participations as scientifically usable (separate from attendance).
@@ -100,6 +107,17 @@ Checkboxes to toggle application features globally:
 *   **Banking & Advances:** Enables participant IBAN/BIC fields and payout cash advances tracking.
 *   **Matriculation Verification:** Enables enrollment upload checks.
 *   **Active Languages:** Choose which languages (e.g. English, German, Italian) are available in the public language selector.
+
+---
+
+## Two-Factor Authentication (2FA) for Admins
+
+When administrative 2FA is enabled under the **Feature Switches**:
+*   Administrators are required to configure two-factor authentication (using a TOTP authenticator app like Google Authenticator or Bitwarden) before they can access any administrative or settings pages.
+*   **Device Trust**: When logging in, admins can check a box to trust their current device/browser for **90 days**, during which they will not be prompted for 2FA codes on that browser.
+*   **2FA Reset**: If an admin is locked out, another administrator can reset their 2FA credentials directly from the user administration form (under user details edit view), clearing the setup and allowing them to pair a new device.
+
+---
 
 ### Tab: Kimai Connection (Kimai-Synchronisation)
 *   Configure project mapping and user linking between `hroot` and Kimai. See [[Kimai Integration]] for details.

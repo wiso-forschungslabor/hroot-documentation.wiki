@@ -6,16 +6,9 @@ This page describes how `hroot` integrates with external survey platforms (like 
 
 For online experiments, instead of conducting them in a physical laboratory, participants can click a customized external link to start. To track whether participants actually complete the survey and reward them accordingly, `hroot` uses **Completion Links (Callbacks)**.
 
-## Admission Types
+## Admission Type
 
-hroot supports four unified admission types (`admission_type`) configured at the Experiment or Session level:
-
-1. **Classic / Manual (`classic`)**: Default mode. Participants check in via standard listings. The "Admission" tab is hidden.
-2. **QR-Code Scanner (`qr_code`)**: Offline check-in using QR code scans.
-3. **Online-Warteraum (`waiting_room`)**: Participants check in online in a waiting lobby. A stratified draw (based on treatments or experiment quotas) selects players.
-   - Participants not drawn automatically receive `#E` (showup) and `#R` (allow_reparticipate) flags set to `true`, along with the show-up fee.
-4. **Online-Survey (`survey`)**: Direct or reservation play. Active player dashboard with live timers.
-   - Access to surveys checks both experiment-wide and session-specific quotas dynamically. If a maximum quota target is full, matching participants are blocked early via `can_start_survey?` and hidden from lists.
+To use Online Surveys, your Experiment or Session must have the Admission Type set to **Online-Survey (`survey`)**. For an overview of other admission procedures in `hroot`, see the [[Entrance]] documentation.
 
 ## How it Works
 
@@ -99,4 +92,20 @@ oTree uses a built-in room feature to assign incoming participants.
   In the Gorilla Experiment Tree:
   1. Add a **Redirect** node at the end of your protocol.
   2. Configure the Redirect node URL to point to: `https://hroot-server.de/completion/ABCDEF?status=complete`
+
+---
+
+## Survey Sets & Participant Surveys
+
+`hroot` features an integrated **Survey System** to administer profile, registration, and screening surveys directly inside the application, reducing the need for external platforms for basic participant screening.
+
+### 1. Survey Questions & Sets
+- **Survey Questions**: Admins can define custom survey questions under the admin menu. Questions support various input formats and can be paired with pools.
+- **Survey Sets**: Group questions together into a `SurveySet`. Sets can be configured as administrative views, screening sets, or profile surveys.
+
+### 2. Integration & Flows
+- **Profile Surveys**: Automatically prompted on the user's dashboard or account settings.
+- **Screening Surveys**: Prompted during enrollment to screen eligible participants before allowing them to sign up for specific sessions.
+- **Token Lists & Resolved URLs**: Administrators and experimenters can review the generated survey tokens and resolved redirect URLs within enrollment details and completion views for troubleshooting and auditing.
+- **Active/Inactive Labels**: Displays active or inactive survey labels under the session management dashboard to easily track which sessions require surveys.
 

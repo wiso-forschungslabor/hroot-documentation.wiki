@@ -4,13 +4,13 @@ To install `hroot`, you will need a copy of the source code (typically a fork of
 
 ---
 
-## 🏗️ Choosing Your Deployment Scenario
+## Choosing Your Deployment Scenario
 
 Use the comparative matrix below to decide which deployment path fits your infrastructure, security requirements, and technical expertise.
 
 ### 1. Docker vs. Manual Deployment
 
-| Feature | 🐳 Docker Deployment (Recommended) | ⚙️ Manual Deployment (Legacy) |
+| Feature | Docker Deployment (Recommended) | Manual Deployment (Legacy) |
 | :--- | :--- | :--- |
 | **Setup Speed** | **Fast (minutes)**: Pre-packaged dependencies. | **Medium**: Requires manual installation of Ruby/MySQL. |
 | **Isolation** | **High**: Runs in secure, separate containers. | **None**: Runs directly on host OS libraries. |
@@ -29,7 +29,7 @@ If you choose the Docker deployment method, select one of the following scenario
 
 ---
 
-## 🛠️ Installation Paths
+## Installation Paths
 
 Once you have determined your target scenario, follow the step-by-step instructions:
 
@@ -43,6 +43,6 @@ Once you have determined your target scenario, follow the step-by-step instructi
 
 ---
 
-## ⚙️ Initial Configuration & Maintenance
+## Initial Configuration & Maintenance
 *   **[[Environment Configuration]]**: Secrets, security keys, Web Push keys, and migrating old `production.rb` settings to `.env`.
 *   **[[Backup and Maintenance]]**: Backup workflows, updating the code, and mail relay setup checklists.

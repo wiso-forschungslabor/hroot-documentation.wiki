@@ -10,7 +10,8 @@ This page describes the **Flexible Payment and Finance System** in `hroot`, whic
 ## 1. Currency System & Payment Types (Zahlarten)
 
 `hroot` supports custom **Payment Types (Zahlarten)** that define how participants are compensated:
-- **Multi-Currency Support**: Different payment types can use different currencies and symbols (e.g. €, $, £, or points).
+- **Multi-Currency Support**: Different payment types can use different currencies and symbols (e.g. €, $, £, or points). Budgets and cash registers/cashboxes also support these adjustable currencies, allowing accounting in different currencies across experiments.
+- **Form Fields Tooltips**: Explanatory tooltips have been added to the payment type creation and edit form fields to guide administrators on the impact and purpose of each configuration field.
 - **Donation Payment Type**: Experiments and sessions can configure default donation payment modes. If selected, participants can choose to donate their rewards directly.
 - **Voucher Pools (Gutscheine)**: Payment types can be linked to automation pools that automatically issue voucher codes upon successful participation.
 

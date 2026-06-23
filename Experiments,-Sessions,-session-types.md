@@ -55,5 +55,9 @@ These gap limits are enforced both in the **Frontend (JavaScript)** on the confi
 ## Quota and Visibility Control
 
 To control the demographic composition of participants in an experiment, `hroot` features a strict quota management system:
-- **Experiment and Session Quotas**: Quotas can be defined based on user attributes (such as gender, course of study, or subject pool cohort).
-- **Visibility Impact**: Unlike systems that let participants select a slot and block them at registration, `hroot` dynamically checks quota limits during the list generation phase. If a specific quota (e.g. male participants) is full for an experiment or session, those sessions are **hidden** from the matching participants on their dashboard. This avoids frustration and ensures a clean participant experience.
+- **Experiment and Session Quotas**: Quotas can be defined based on user attributes (such as gender, course of study, age, matriculation status, or subject pool cohort).
+- **Flexible Comparison Operators**: Quotas support comparison operators (`=`, `!=`, `>`, `<`, `>=`, `<=`). This allows matching complex ranges (e.g., age `>= 18` and age `<= 30`, or registration date comparisons).
+- **Administration & Creation**: Quotas are configured via an interactive inline row editor (using a JavaScript row helper) when creating or editing experiments.
+- **Quota Overrides**: In the session report form, experimenters and administrators can temporarily override quotas if manual adjustments are required for a particular session.
+- **Real-Time Status Panel**: The session participants list view features a **Current Quota Status Panel** showing progress bar meters and checks for each active demographic rule to see how many slots are filled vs. remaining.
+- **Validation on Registration**: Quotas are validated dynamically when a participant registers. If a specific quota is full for an experiment or session, those sessions are automatically hidden from the matching participants' dashboard to avoid registration frustration and ensure a clean participant experience. If they try to register via direct links, they will be blocked by the quota verification system.

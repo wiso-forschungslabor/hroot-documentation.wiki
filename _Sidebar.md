@@ -1,7 +1,8 @@
 0. Introduction
    1. [[About the hroot project]]
-   2. [[Some terms and concepts in hroot]]
-   3. [[Software project overview]]
+   2. [[Features]]
+   3. [[Some terms and concepts in hroot]]
+   4. [[Software project overview]]
 
 1. [[Installation]]
    1. [[Docker Deployment]]
@@ -33,12 +34,16 @@
    4. [[Inviting participants]]
    5. [[Session management]]
    6. [[Waiting list]]
-   7. [[Online Surveys and Completion Links]]
-   8. [[Invitations Scheduling and Digests]]
+   7. [[Invitations Scheduling and Digests]]
 
-6. [[Calendar]]
+6. [[Entrance]]
+   1. [[QR Code Admission]]
+   2. [[Online Waiting Room]]
+   3. [[Online Surveys and Completion Links]]
 
-7. [[Sending messages]]
+7. [[Calendar]]
+
+8. [[Sending messages]]
    1. [[Invitation emails]]
    2. [[Confirmation emails]]
    3. [[Session reminder emails]]
@@ -46,12 +51,12 @@
    5. [[SMS and Push Notifications]]
 
 
-8. [[Settings]]
+9. [[Settings]]
    1. [[Shibboleth Integration]]
    2. [[Kimai Integration]]
 
-9. [[Staff Scheduling]]
+10. [[Staff Scheduling]]
 
-10. [[Flexible Payment System and Finances]]
+11. [[Flexible Payment System and Finances]]
 
-11. [[Pools Management]]
+12. [[Pools Management]]
