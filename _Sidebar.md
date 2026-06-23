@@ -57,6 +57,6 @@
 
 10. [[Staff Management]]
 
-11. [[Flexible Payment System and Finances]]
+11. [[Finance]]
 
 12. [[Pools Management]]
