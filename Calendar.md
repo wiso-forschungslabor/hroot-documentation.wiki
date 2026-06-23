@@ -1,4 +1,3 @@
-# Calendar
 
 With the new version of hroot the calendar got a overhaul.
 

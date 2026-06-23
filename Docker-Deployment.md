@@ -1,8 +1,7 @@
-# Docker Deployment Guide (Recommended)
 
 This guide details the setup and configuration of `hroot` using Docker and Docker Compose. This is the recommended approach for version 4.0+ as it isolates dependencies and simplifies updates.
 
-## 🛠 Prerequisites
+##  Prerequisites
 
 Ensure you have Docker and Docker Compose v2 installed on your system:
 
@@ -14,7 +13,7 @@ sudo usermod -aG docker $USER # Log out and back in to apply
 
 ---
 
-## 🏗 Choose Your Compose Mode
+##  Choose Your Compose Mode
 
 Based on your infrastructure needs (identified in the [Decision Matrix](Installation.md#choosing-your-deployment-scenario)), select the appropriate Docker Compose command execution.
 
@@ -47,7 +46,7 @@ docker compose -f docker-compose.yml -f docker/overrides/app-only.yml up -d
 
 ---
 
-## 🚀 Running Initial Setup
+##  Running Initial Setup
 
 After starting the containers for the first time, you must run the automated setup script to run database migrations and create the initial administrator account:
 

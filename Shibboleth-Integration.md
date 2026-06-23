@@ -1,4 +1,3 @@
-# Shibboleth / DFN AAI Integration
 
 This page describes the optional SAML authentication via Shibboleth (DFN-AAI / eduGAIN) using `omniauth-saml`, and how the system handles enrollment/matriculation verification for students.
 

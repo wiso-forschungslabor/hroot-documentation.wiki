@@ -1,4 +1,3 @@
-# Waiting list
 
 The waiting list is designed to gather users who could participate in a session but were not able to get a seat. 
 It can be enabled per experiment by setting a maximum number of waiting list seats in the experiment settings (0 disables it)

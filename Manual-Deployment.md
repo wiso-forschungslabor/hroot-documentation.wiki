@@ -1,4 +1,3 @@
-# Manual Deployment Guide (Legacy / No Docker)
 
 This guide is for administrators installing `hroot` directly on a Linux server without Docker.
 
@@ -7,7 +6,7 @@ This guide is for administrators installing `hroot` directly on a Linux server w
 
 ---
 
-## 🛠 System Requirements
+##  System Requirements
 
 Install the necessary system packages (example for Ubuntu/Debian):
 
@@ -67,7 +66,7 @@ chmod -R 755 storage log tmp uploads
 
 ---
 
-## 🌐 Web Server Setup
+##  Web Server Setup
 
 To serve the Rails application in production without Docker, you will need to configure a web server like NGINX paired with an application server:
 - For step-by-step Passenger integration, see [Production server with Phusion Passenger](Production-server-with-Phusion-Passenger).

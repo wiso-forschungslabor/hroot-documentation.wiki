@@ -1,4 +1,3 @@
-# Invitations Scheduling and Digests
 
 This page describes the **Invitation Scheduling** features, **Digest Invitations**, and **Weekly Digests** in `hroot`.
 

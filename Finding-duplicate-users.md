@@ -1,4 +1,3 @@
-# Finding Duplicate Users
 
 In `hroot`, administrators can identify and manage duplicate participant profiles using built-in duplicate detection rules. This helps prevent participants from creating multiple accounts to bypass recruitment limits or restrictions.
 

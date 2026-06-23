@@ -1,4 +1,3 @@
-# Online Surveys and Completion Links
 
 This page describes how `hroot` integrates with external survey platforms (like Qualtrics, oTree, LimeSurvey, SoSci Survey, etc.) using tracking tokens, completion links, and automatic slot management.
 

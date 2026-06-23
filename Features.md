@@ -1,4 +1,3 @@
-# Features
 
 This page provides an overview of the main features in `hroot`, comparing legacy workflows with the new system capabilities, and highlights the major features introduced recently.
 

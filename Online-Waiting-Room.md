@@ -1,4 +1,3 @@
-# Online Waiting Room
 
 The **Online Waiting Room (`waiting_room`)** is a virtual lounge system specifically designed for synchronous online experiments (such as multiplayer oTree or z-Tree/clir experiments) where participant show-up rates fluctuate, but a precise number of active players is required to start a session.
 

@@ -4,7 +4,6 @@ Each configuration file has the following structure:
 
     Hroot::Application.configure do
 
-      # configure values using config variable here
       config.some_configurable_variable = "some string value"
       config.some_other_configurable_variable = 12 # int values
  

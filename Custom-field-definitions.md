@@ -57,7 +57,6 @@ For developers, custom fields can still be defined manually in `config/environme
 
 ```ruby
 config.customfields = [
-  # A custom mandatory text field
   { type: :text, name: :student_id },
 
   # A custom gender field with selection options

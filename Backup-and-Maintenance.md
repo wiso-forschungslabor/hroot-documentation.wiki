@@ -1,10 +1,9 @@
-# Backup, Maintenance & Updates
 
 This page covers routine administrative tasks, maintenance routines, and update procedures for `hroot`.
 
 ---
 
-## 💾 Database Backup & Restoration (Docker)
+##  Database Backup & Restoration (Docker)
 
 ### Backup Database
 Execute this command on the host server to export a compressed SQL dump of the database:
@@ -22,7 +21,7 @@ cat backup.sql | docker compose exec -T db mysql -u hroot -p hroot_production
 
 ---
 
-## 🔄 Update Procedures
+##  Update Procedures
 
 Follow these steps to update an existing `hroot` installation to the latest version:
 
@@ -61,7 +60,7 @@ Follow these steps to update an existing `hroot` installation to the latest vers
 
 ---
 
-## 🛡️ IT Administration Checklist
+## ️ IT Administration Checklist
 
 If `hroot` is configured to send emails using a university address space (e.g., `@uni-hamburg.de`), the university IT department must configure:
 

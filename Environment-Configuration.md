@@ -1,4 +1,3 @@
-# Environment Configuration & Variables
 
 Starting with version 4.0, `hroot` uses a unified environment-based configuration system. All site configurations, database settings, secrets, and third-party integrations are defined in a `.env` file at the root of the project.
 
@@ -6,7 +5,7 @@ A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example
 
 ---
 
-## 🔑 Infrastructure & App Settings
+##  Infrastructure & App Settings
 
 | Variable | Default / Example | Description |
 | :--- | :--- | :--- |
@@ -21,7 +20,7 @@ A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example
 
 ---
 
-## 📧 Email & SMTP Settings
+##  Email & SMTP Settings
 
 `hroot` needs outbound mail working to send confirmations, reminders, and staff updates.
 
@@ -44,7 +43,7 @@ A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example
 
 ---
 
-## 🗄️ Database Credentials
+## ️ Database Credentials
 
 `hroot` requires MySQL (or MariaDB). In production, an external database server is recommended.
 
@@ -60,7 +59,7 @@ A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example
 
 ---
 
-## 🔐 Secrets & Keys
+##  Secrets & Keys
 
 Keep these variables secret and do not share them.
 
@@ -73,7 +72,7 @@ Keep these variables secret and do not share them.
 
 ---
 
-## 🤖 Security & Bot Protection (hCaptcha)
+##  Security & Bot Protection (hCaptcha)
 
 Prevent spam registrations on public sign-up pages using hCaptcha.
 
@@ -85,7 +84,7 @@ Prevent spam registrations on public sign-up pages using hCaptcha.
 
 ---
 
-## 🎓 Shibboleth (SAML SSO) & Verification
+##  Shibboleth (SAML SSO) & Verification
 
 Integrates university-wide Single Sign-On and auto-verification.
 
@@ -104,7 +103,7 @@ Integrates university-wide Single Sign-On and auto-verification.
 
 ---
 
-## 🕒 Kimai Integration
+##  Kimai Integration
 
 Supports synchronizing experiments and tracking session durations/budgets with the Kimai time tracker.
 
@@ -115,7 +114,7 @@ Supports synchronizing experiments and tracking session durations/budgets with t
 
 ---
 
-## 📱 SMS Reminders & Gateway
+##  SMS Reminders & Gateway
 
 Send automated text message reminders to participants prior to experiment sessions.
 

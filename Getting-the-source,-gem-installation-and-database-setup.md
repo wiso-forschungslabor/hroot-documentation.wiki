@@ -36,7 +36,6 @@ To create the empty databases, run
 
     rails db:create
 
-    # or for production server
 
     RAILS_ENV=production rails db:create
 

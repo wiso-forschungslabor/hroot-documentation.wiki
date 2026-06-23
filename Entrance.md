@@ -1,4 +1,3 @@
-# Entrance & Admission Procedures
 
 In `hroot`, you can configure how participants are admitted and checked into experiment sessions. This behavior is defined at the experiment or session level using the **Admission Type (`admission_type`)** setting.
 

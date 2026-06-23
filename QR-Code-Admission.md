@@ -1,4 +1,3 @@
-# QR Code Admission
 
 The **QR-Code Admission (`qr_code`)** system is designed to streamline and automate participant check-ins at the physical laboratory door, reducing queue times and manual entry errors.
 

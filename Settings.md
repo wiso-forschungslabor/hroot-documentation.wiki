@@ -1,4 +1,3 @@
-# Settings & System Configuration
 
 This page describes all available settings and configurations in `hroot` for both administrators (via the web interface under the **Site Settings / Website-Einstellungen** menu) and developers/sysadmins (via configuration files).
 

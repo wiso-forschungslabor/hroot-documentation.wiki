@@ -1,4 +1,3 @@
-# Inviting participants
 
 Once you have setup your sessions and assigned pool members to an experiment, you probably want them to sign up for sessions. To tell pool members about upcoming session there is the invitation feature. Nevertheless a participant which is assigned to an experiment can register for its sessions once registration is active, whether they got an invitation or not.
 

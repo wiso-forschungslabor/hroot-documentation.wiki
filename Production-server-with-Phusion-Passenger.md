@@ -17,7 +17,6 @@ Once you have successfully installed Phusion Passenger, you can change the apach
     <VirtualHost your_server_address:80 >
       ServerName "www.your-server-name.org"
 
-      # be sure to point DocumentRoot to the 'public' folder of you hroot installation
       DocumentRoot /path/to/your/installation/of/hroot/public
 
       <Directory /path/to/your/installation/of/hroot/public>

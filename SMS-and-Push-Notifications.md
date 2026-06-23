@@ -1,4 +1,3 @@
-# SMS Reminders, SMS Messages and Push Notifications
 
 This page describes the **SMS Reminders**, **Custom SMS Messages**, and **Web Push Notifications** systems in `hroot` version 4.0.
 

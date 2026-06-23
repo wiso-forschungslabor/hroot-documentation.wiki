@@ -1,4 +1,3 @@
-# Installation and Deployment Overview
 
 To install `hroot`, you will need a copy of the source code (typically a fork of the main repository, allowing you to track upstream updates). This page helps you choose the correct deployment path for your laboratory and redirects you to the detailed configuration steps.
 

@@ -1,4 +1,3 @@
-# Pools Management
 
 In `hroot`, participants can be divided into different **User Pools**. This allows for clean separation and targeted recruitment of subjects (e.g., by campus, department, or specific criteria).
 

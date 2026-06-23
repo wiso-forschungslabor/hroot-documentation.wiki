@@ -1,4 +1,3 @@
-# Kimai Time Tracking Integration
 
 This page describes how to integrate `hroot` with **Kimai** (an open-source time-tracking platform) to automate tracking lab usage, staff labor hours, and session costs.
 
