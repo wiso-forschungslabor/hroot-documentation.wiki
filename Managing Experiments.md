@@ -1,5 +1,3 @@
-# Managing Experiment
-
 ## Using the experiment list
 
 The experiment list is accessible over the menu entry "Experiments". It delivers a complete list of all experiments sorted in two groups. The first group are active experiments with a blue title and the second one are the "closed" experiments with a grey title. The active experiments are sorted by the time of their creation, while the closed experiments are grouped behind them and are sorted by the date of their last session.
@@ -143,10 +141,13 @@ Experimenters can define **Procedures (Ablaufpläne)** detailing exact steps or 
 
 ---
 
-## 3. Task Buckets & Experiment Füllungsstatus
+## 3. Projektschritte (Phasen & Aufgaben)
 
-Under the **Laufende Experimente (Running Experiments)** dashboard, researchers can track task progression and the recruitment status:
-- **Task Buckets & Project Templates**: Selecting a project template filters the visible task buckets to only show relevant phases (e.g. preparation vs. post-processing). If a template is changed, the system ensures that buckets containing active tasks remain visible.
+Under the **Laufende Experimente (Running Experiments)** dashboard and the experiment's planning tab, researchers can define structured project steps:
+- **Phasen (Phases)**: High-level stages of the experiment (e.g. preparation, execution, post-processing).
+- **Aufgaben (Tasks / Task Templates)**: Standardized task definitions assigned to phases. These can be defined globally as templates or created specifically for a single experiment.
+- **Sessionspezifische Aufgaben (Session-specific Tasks)**: Sub-tasks linked directly to a single experimental session, ensuring that all session-specific preparation or cleanup duties are performed and tracked.
+- **Task Buckets & Project Templates**: Selecting a project template filters the visible task buckets to only show relevant phases. If a template is changed, the system ensures that buckets containing active tasks remain visible.
 - **Füllungsstatus (Recruitment Progress)**: Displays real-time metrics showing the number of enrolled subjects versus the target capacity, the number of future sessions, and completed sessions.
 
 ---
@@ -157,6 +158,7 @@ The **Laborbericht (Labreport)** tab aggregates key scientific and execution met
 - **Session Metrics**: Tracks session duration, delays, and remarks.
 - **Field Observations**: Allows logging technical problems, payout increases, early payouts, vandalism (Schmierereien), and meeting points.
 - **Team Roles & Verification**: Logs which experimenters were responsible for executing the session (`paid_by`/`counted_by` and `attended_started`), requiring explicit verification.
+- **Email Dispatch**: The laboratory report is **not** sent automatically. Instead, experimenters or administrators must manually trigger the dispatch by clicking the **Send Email** button. The report is then compiled and sent directly to the email address of the triggering administrator/experimenter (confirming the payout details, cash transactions, and logged tasks).
 - **Usability Status (Verwertbar / Usable - "V")**:
   *   Experimenters can mark individual participant data as scientifically **usable (verwertbar)**. This is represented by a checkbox on the session participants list.
   *   *Rules*: A participation can only be marked as usable if the user actually showed up and participated (cannot be usable if marked as no-show).
