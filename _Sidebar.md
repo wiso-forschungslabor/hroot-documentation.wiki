@@ -55,7 +55,7 @@
    1. [[Shibboleth Integration]]
    2. [[Kimai Integration]]
 
-10. [[Staff Scheduling]]
+10. [[Staff Management]]
 
 11. [[Flexible Payment System and Finances]]
 
