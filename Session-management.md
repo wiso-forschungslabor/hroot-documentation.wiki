@@ -1,5 +1,3 @@
-# Session management
-
 ## List of participants
 
 There are several ways to access the list of participants of a session. In the session overview is the number of participants linked to the list. From the Options tab of a session you can switch to the Session participants. Other links are in the Dashboard, in the calendar and in the detail view of an participant.
@@ -89,4 +87,7 @@ When you have selected at least one participant, by checking the box at the fron
 
 ## Self removal of participants
 
-Participants can deregister from a session while it is still 24 hours before the start of the session.
+Participants can deregister from a session while it is still 24 hours before the start of the session. 
+
+*   **Configuring the Time Window**: This time window (cancellation deadline) is not fixed. Administrators and experimenters can customize it on a per-experiment basis. In the experiment's settings under **Participant Management (Teilnehmer-Verwaltung)**, adjust the **Abmeldefrist (in Stunden) / cancellation hours** field. By default, it is set to `24` hours.
+*   **Disabling Self-Deregistration**: If you want to prevent participants from cancelling their registrations themselves, you can set the **cancellation hours / Abmeldefrist** to a very large number (for example, `9999` hours). This sets the deadline far in the future, effectively disabling the deregistration option for participants, so only administrators/experimenters can remove them manually.
