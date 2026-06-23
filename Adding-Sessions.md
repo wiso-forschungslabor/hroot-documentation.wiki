@@ -1,4 +1,17 @@
-# Adding Sessions
+*   [Session overview](#session-overview)
+*   [General settings for sessions](#general-settings-for-sessions)
+*   [Grouped sessions](#grouped-sessions)
+    *   [Creating Groups](#creating-groups)
+    *   [Grouped session modes](#grouped-session-modes)
+    *   [Removing groups](#removing-groups)
+*   [Session reminders](#session-reminders)
+*   [Deleting sessions](#deleting-sessions)
+*   [CSV / Batch Session Management](#csv--batch-session-management)
+    *   [Batch Session Creation](#1-batch-session-creation-batch-sessions-anlegen)
+    *   [Bulk Updates in Session Lists](#2-bulk-updates-in-session-lists)
+    *   [Bulk Deleting](#3-bulk-deleting)
+
+---
 
 ## Session overview
 
@@ -84,21 +97,20 @@ If there are at least tow sessions with no participants signed up in an experime
 
 ### Grouped session modes
 
-Once you have at least one session group, two mode buttons appear above the session list. The two modes are "Randomised" and "All". These modes apply to all grouped sessions of the experiment.
+Once you have at least one session group, mode buttons appear above the session list. The modes apply to all grouped sessions of the experiment:
 
--	Randomised
+-   **Randomised (Zufallszuordnung)**:
+    *   **Description**: Users are randomly placed within a session in a selected group.
+    *   **Workflow**: When signing up for a session group, the user agrees to participate in any session of the group. The system automatically assigns them to a session with open capacity, aiming to distribute participants evenly across all sessions of the group. They receive a confirmation and reminders only for their assigned session.
+    *   *Note*: Since participants can deregister, they could theoretically cancel and sign up again to attempt to get their preferred slot.
 
-	Users are randomly placed within a session in a selected group.
+-   **All (Kopplung)**:
+    *   **Description**: Users are registered for all sessions within the group.
+    *   **Workflow**: This is used for multi-part studies where the same participants must attend all session parts. When registering, the participant is automatically registered for every session in the group and receives a confirmation listing all parts, as well as reminders for each.
 
-	Meaning that a user signing up to any session group confirms that, he can participate in any of the session. He will then be assigned to any of the sessions. If all sessions have the same number of participants the user is randomly assigned to any of the sessions. If there is one session with fewer participants than any other session the user will be assigned to this session. If there are sessions tied for fewest participants the user will be assigned randomly to any of these session. They will get a confirmation for the single session they are assigned to. If reminders are activated they will get a reminder email only for this session, as well.
-
-	This method ensures same session sizes while greatly enhancing the randomisation during sign up. *Since a user can deregister from a session, they can retry the randomised sign up to get their preferred session.*
-
--	All
-
-	Users attend all sessions within a group.
-
-	Meaning that a user signing up to any session group confirms that, he can participate in any of the session. The user then has to participate in all the sessions. They will get a confirmation listing all the sessions and a reminder for each session if activated.
+-   **Mix & Match (Kategorien)**:
+    *   **Description**: Users choose exactly one session from each category within the group.
+    *   **Workflow**: Sessions within the group are categorized (using the `category` attribute, e.g., "Part 1", "Part 2"). The participant must pick one slot that suits their schedule from each of the available categories to complete their signup.
 
 Once there is a participant in any session of a group it is not possible to change the mode.
 
