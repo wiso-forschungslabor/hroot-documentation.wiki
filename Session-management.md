@@ -29,19 +29,25 @@ The export to file option will result in a file containing more information than
 
 ## Icons and crossed users
 
-The icons in the first column can be
+The first column of the participant list displays information and warning icons indicating the status of the user's account or verification:
 
--	text bubble
-
-	Stating there is a note attachted to this user. When hovering with the mouse above the icon, the note is displayed.
-
--	envelope
-	
-	The envelope signals that this user has received an invitation. *Since the information is removed when using the "Invite all users" method. It is possible that the user got an invitation but the icon is missing.
-
--	crossed circle
-
-	This icon means, that the user was not activated after import. Therefore it can only appear if users were imported from an old database and the activate function was used. Usually you shall not see this icon in the participants list, since not activated users should not be able to sign up for a session, but it can happen when users are assigned to the session manually. The corresponding users will be shown in grey.
+*   **Comment Bubble (Sprechblase)**: Indicates that a comment or note is attached to this user profile. Hovering over the icon displays the text.
+*   **Envelope (Briefumschlag)**: Signals that this user has been sent an invitation email. *(Note: This status might be cleared when using "Invite all users" bulk functions, so the icon may sometimes be missing even if invited).*
+*   **Flag (Flagge)**: Indicates that a reminder email has been sent to the user.
+*   **Exclamation Mark (Ausrufezeichen / Warnung)**: Represents a potential duplicate account:
+    *   **Duplicate name check**: Triggered when another user in the pool has the same first and last name.
+    *   **Duplicate birthday check**: Triggered when another user has the same birthday.
+*   **Euro Sign (Euro-Symbol)**: Indicates a duplicate IBAN check (another user account has registered the identical bank account details).
+*   **Question Mark (Fragezeichen)**: Indicates that the user has not set a password yet (common for newly imported/created users).
+*   **Volume Off (Stumm-Symbol)**: Indicates that the user has opted out of receiving invitation emails.
+*   **Link (Kettenglied)**: Indicates that the student status has been successfully verified via **Shibboleth** login.
+*   **Hourglass (Sanduhr)**: Indicates that the user has uploaded enrollment documents, and a **manual verification** by an administrator is pending.
+*   **Calendar (Kalender)**: Indicates that there is no proof of a valid matriculation date (matriculation date is null).
+*   **Globe (Weltkugel)**: Indicates that the user registered using a public registration link.
+*   **Clock (Uhrzeit-Symbol)**: Indicates that the user has not signed in for more than one year (inactivity warning).
+*   **Lock (Schloss-Symbol)**: Indicates that the user account is currently blocked (e.g. due to too many no-shows).
+*   **Trash Can (Mülleimer-Symbol)**: Indicates that the user is permanently deleted (personal data removed, but record kept for statistics/accounting).
+*   **Crossed Circle (durchgestrichener Kreis)**: Indicates that the user was imported from a legacy system but has not been activated yet. They are shown in grey.
 
 Crossed out users will also be shown in grey. These users have been marked as deleted, but are kept in the database for documentation purposes.
 
