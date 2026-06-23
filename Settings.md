@@ -1,5 +1,33 @@
-
 This page describes all available settings and configurations in `hroot` for both administrators (via the web interface under the **Site Settings / Website-Einstellungen** menu) and developers/sysadmins (via configuration files).
+
+*   [1. Where to Configure: UI vs. Config Files](#1-where-to-configure-ui-vs-config-files)
+*   [2. UI-Based Configuration Pages](#2-ui-based-configuration-pages)
+    *   [2.1. General / Options (Optionen)](#21-general--options-optionen)
+    *   [2.2. Locations & Buildings (Räume & Gebäude)](#22-locations--buildings-raeume--gebaeude)
+    *   [2.3. Subject of Study / Courses (Studienfächer)](#23-subject-of-study--courses-studienfaecher)
+    *   [2.4. Custom Field Definitions (Eigene Profilfelder)](#24-custom-field-definitions-eigene-profilfelder)
+    *   [2.5. Participant Pools (Teilnehmerpools)](#25-participant-pools-teilnehmerpools)
+    *   [2.6. Payment Types (Auszahlungsarten)](#26-payment-types-auszahlungsarten)
+    *   [2.7. Payout Requests (Auszahlungsanträge)](#27-payout-requests-auszahlungsantraege)
+    *   [2.8. Blacklist (Schwarze Liste)](#28-blacklist-schwarze-liste)
+    *   [2.9. Default Email Texts (E-Mail-Vorlagen)](#29-default-email-texts-e-mail-vorlagen)
+    *   [2.10. Public Texts & Agreements (Texte)](#210-public-texts--agreements-texte)
+    *   [2.11. Privacy Policy (Datenschutzerklärung)](#211-privacy-policy-datenschutzerklaerung)
+    *   [2.12. Translations & Languages (Sprachen & Übersetzungen)](#212-translations--languages-sprachen--uebersetzungen)
+    *   [2.13. Duplicate Accounts (Doubletten-Prüfung)](#213-duplicate-accounts-doubletten-pruefung)
+    *   [2.14. System Check & Audit Logs (Systemüberprüfung)](#214-system-check--audit-logs-systemueberpruefung)
+    *   [2.15. Feature Switches (Systemmodule aktivieren)](#215-feature-switches-systemmodule-aktivieren)
+    *   [2.16. Two-Factor Authentication (2FA) for Admins](#216-two-factor-authentication-2fa-for-admins)
+    *   [2.17. Kimai Connection (Kimai-Synchronisation)](#217-kimai-connection-kimai-synchronisation)
+    *   [2.18. Finance Settings (Finanzen-Optionen)](#218-finance-settings-finanzen-optionen)
+    *   [2.19. Procedure Templates (Ablaufvorlagen)](#219-procedure-templates-ablaufvorlagen)
+    *   [2.20. Export Profiles (Exportprofile)](#220-export-profiles-exportprofile)
+    *   [2.21. Calendar ICS Templates (Kalendervorlagen)](#221-calendar-ics-templates-kalendervorlagen)
+    *   [2.22. Project Templates (Projektschablonen)](#222-project-templates-projektschablonen)
+    *   [2.23. Shift Plan (Schichtplan-Optionen)](#223-shift-plan-schichtplan-optionen)
+*   [3. Server Configuration: .env vs. production.rb](#3-server-configuration-env-vs-productionrb)
+    *   [3.1. Environment Variables (.env file)](#31-environment-variables-env-file)
+    *   [3.2. Ruby Environment Configuration (production.rb)](#32-ruby-environment-configuration-productionrb)
 
 ---
 
@@ -15,141 +43,141 @@ This page describes all available settings and configurations in `hroot` for bot
 
 Administrators with `admin` or `banking_admin` roles can access the settings tabs at `/options` (or via the **Site Settings** link in the side navigation menu).
 
-### Tab: General / Options (Optionen)
-Located at the root of the site settings:
-*   **Status of Cron Jobs:** Shows visual health indicators (Green/Red) for:
-    *   *Invitation Mailing:* Sends queued experiment invitations.
-    *   *Mail Queue:* Sends outbound messages from user lists.
-    *   *Session Reminders:* Sends upcoming session notifications.
-    *   *Status logic:* Status is green if the job executed in the last 10 minutes, regardless of whether mails were actually sent.
-*   **Default Privileges (Standardrechte für Experimentatoren):**
-    *   Set checkbox privileges (e.g., edit experiments, view participant list, download reports, contact participants) that are automatically assigned to any new experimenter added to an experiment. Can be overridden on a per-experimenter basis.
+### 2.1. General / Options (Optionen)
+This is the root tab of the configuration interface. It houses essential operational indicators and default rules:
+- **Status of Cron Jobs**: Displays the health status of system background runners.
+  - *Invitation Mailing*: Sends queued experiment invitations to participants.
+  - *Mail Queue*: Dispatches outbound newsletter/bulk messages.
+  - *Session Reminders*: Dispatches automatic reminders before sessions start.
+  - *Health Logic*: If a job has run within the last 10 minutes, its indicator lights up green. If not, it turns red, signaling a failure in the server's crontab scheduling.
+- **Default Privileges (Standardrechte für Experimentatoren)**: Allows setting default access levels for newly created experimenter accounts. Whenever a new researcher is added to an experiment, they are automatically granted the selected checkbox rights (such as editing experiments, viewing participant lists, downloading reports, or contacting participants). These defaults can be overridden individually per experiment.
 
-### Tab: Locations & Buildings (Räume & Gebäude)
-*   **Buildings (Gebäude):** Add and group rooms under physical addresses.
-    *   *Settings:* Name and Street/ZIP/City. Used in email templates via the `#location_building` placeholder.
-*   **Locations (Räume/Standorte):**
-    *   *Settings:* Short Name, Building Association (dropdown), Description (directions/instructions), and Active/Inactive checkbox.
-    *   *Note:* Inactive locations cannot be selected for new sessions but remain in the database for historical logs.
+### 2.2. Locations & Buildings (Räume & Gebäude)
+Manages the physical laboratories and buildings where sessions are conducted:
+- **Buildings (Gebäude)**: Group rooms under physical addresses. Fields include *Name* and full address (*Street, ZIP, City*). This data is injected into email placeholders like `#location_building`.
+- **Locations (Räume/Standorte)**: Represents specific rooms. Configuration fields:
+  - *Short Name*: Displayed in calendar views and session summaries.
+  - *Building Association*: Links the room to a address.
+  - *Description*: Directions or laboratory rules (shown to participants during registration).
+  - *Active checkbox*: Inactive rooms cannot be chosen for new sessions but remain in the database for historical statistics.
 
-### Tab: Subject of Study / Courses (Studienfächer)
-*   Manage the list of study subjects/courses (e.g., Economics, Psychology, Medicine) available for participants to select from during registration. These help in filtering target audiences for experiments.
+### 2.3. Subject of Study / Courses (Studienfächer)
+Maintains the database list of eligible academic majors and study subjects:
+- **Management**: Admins can add, rename, or delete entries (e.g., Economics, Psychology, Medicine).
+- **Behavior**: These entries appear in a dropdown during the participant self-registration. They are critical for filtering target demographics during experiment recruitment (e.g., selecting only students studying business administration).
 
-### Tab: Custom Field Definitions (Eigene Profilfelder)
-*   Define custom fields to collect additional details from participants during registration (e.g., handedness, native language, vision requirements).
-*   Supports different field types like text inputs, text areas, checkboxes, and select lists.
+### 2.4. Custom Field Definitions (Eigene Profilfelder)
+Extends the participant profile database with custom, lab-specific questions:
+- **Fields**: Define handwritten parameters such as handedness, native language, vision impairments, or smoking habits.
+- **Types**: Supports text inputs, checkboxes, text areas, and select/dropdown lists.
+- **Rules**: You can mark fields as mandatory (required to register) or optional. Custom fields are automatically integrated into the participant filter dashboard.
 
-### Tab: Participant Pools (Teilnehmerpools)
-*   Create and manage separate participant pools and cohort rules. For details, see the [[Pools Management]] page.
+### 2.5. Participant Pools (Teilnehmerpools)
+Manages separate databases (subject pools) within the same hroot installation:
+- **Management**: Allows segmenting cohorts (e.g., student pool, general public pool, online survey pool).
+- **Verification Modes**: Determines if a pool requires automated matriculation checks, manual document verification, or Shibboleth authentication. Detailed settings can be found in the [[Pools Management]] documentation page.
 
-### Tab: Payment Types (Auszahlungsarten)
-*   Define custom payment categories (e.g., Cash, Bank Transfer, Voucher, PayPal) and their specific properties (e.g., units like `€` or `$`).
+### 2.6. Payment Types (Auszahlungsarten)
+Configures compensation methods for study participation:
+- **Currencies**: Map symbols (e.g. €, $, £, or VP-credits) to compensation workflows.
+- **Properties**: Set rounding parameters, tax identifiers, and determine if bank account information is required for the payment type.
+- **Voucher Pools**: Connects payment types to automated codes (like Amazon vouchers) that are auto-assigned to participants.
 
-### Tab: Payout Requests (Auszahlungsanträge)
-*   Review and process payment requests submitted by participants if bank transfer or online payouts are enabled.
+### 2.7. Payout Requests (Auszahlungsanträge)
+Manages cashless transactions:
+- **Overview**: A ledger listing all participant payout requests submitted from their dashboards.
+- **Actions**: Admins can approve, reject, or mark requests as paid, and export bulk files for execution.
 
-### Tab: Blacklist (Schwarze Liste)
-*   Manage system-wide blacklisting rules. You can automatically ban or flag registrations originating from specific IP ranges, email domains, or block individual spam accounts.
+### 2.8. Blacklist (Schwarze Liste)
+Defines spam prevention and security rules:
+- **IP Filters**: Block registrations originating from specific IP subnets.
+- **Email Domain Bans**: Ban temporary or trash email providers.
+- **Direct Block**: Block specific user accounts manually from registering.
 
-### Tab: Default Email Texts (E-Mail-Vorlagen)
-Define pre-filled template texts for newly created experiments. Modifying these templates does not affect already active experiments. Supported templates:
-*   **Invitation Email (Einladungsvorlage):** Pre-fills the experiment invitations.
-*   **Confirmation Email (Bestätigungsvorlage):** Sent automatically upon signup.
-*   **Reminder Email (Erinnerungsvorlage):** Sent a configured number of days/hours before the session.
-*   **Lab Report / Documentation Reminder:** Sent to experimenters if they forget to input participation metrics.
-*   **Waiting List Notification:** Notifies waitlist signups when a slot opens.
+### 2.9. Default Email Texts (E-Mail-Vorlagen)
+Maintains system-wide boilerplate templates. Newly created experiments copy these templates on startup:
+- **Available Templates**:
+  - *Invitation Email*: Standard template for inviting pool members.
+  - *Confirmation Email*: Sent immediately after session registration.
+  - *Reminder Email*: Dispatched prior to session start.
+  - *Documentation Reminder*: Alerts researchers if session participation is not logged.
+  - *Waiting List Promotion*: Notifies waitlist users when they receive a regular seat.
 
-### Tab: Public Texts & Agreements (Texte)
-Localized (German/English) markdown/HTML templates for user-facing pages:
-*   **Terms and Conditions (Teilnahmebedingungen):** Displayed during registration; must be accepted to create an account.
-*   **Welcome Text (Willkommenstext):** Shown on the user dashboard upon logging in.
-*   **Site Credits & Contact (Impressum):** Custom text shown above the system credits page.
-*   **Start Page Text (Startseitentext):** Main text displayed in the landing page container. Use HTML buttons like:
-    `<a class="btn btn-primary btn-large" href="/register">Register now</a>`
+### 2.10. Public Texts & Agreements (Texte)
+Stores markdown and HTML templates for public and user-facing landing pages:
+- **Terms and Conditions**: Legal agreement displayed during signup.
+- **Welcome Text**: Message shown on the participant's dashboard home.
+- **Start Page Text**: The main landing page description. You can embed call-to-action buttons like:
+  `<a class="btn btn-primary btn-large" href="/register">Register now</a>`
 
-### Tab: Privacy Policy (Datenschutzerklärung)
-*   Configure the localized text for the site's privacy policy, linked in the registration form and site footer.
+### 2.11. Privacy Policy (Datenschutzerklärung)
+Configures the legal privacy statements. Must be localized in German and English, and is linked in both the registration form and the public footer.
 
-### Tab: Translations & Languages (Sprachen & Übersetzungen)
-Manage user-interface languages and edit translation keys dynamically.
+### 2.12. Translations & Languages (Sprachen & Übersetzungen)
+Manages interface localization dynamically:
+- **Live-Edit Mode**: Turning this on displays edit icons (pencils) throughout the UI. Clicking a pencil opens a modal where you can edit the translation key. Saves can be stored as *Database Overrides* (instant effect, no file change) or written directly to the codebase's `.yml` files.
+- **Languages List**: Toggle which languages are active in the language switcher.
+- **Add Language**: Define a new locale code (e.g., `it`) and select a base language to copy all keys from.
 
-*   **Live-Edit Mode:** 
-    *   When activated via the **Activate Live-Edit** button, `hroot` places a small edit icon (pencil) next to translatable text blocks throughout the UI.
-    *   Clicking the pencil opens an interactive modal to edit the translation string in real-time.
-    *   You can choose to save changes as a **Database Override** (which takes immediate precedence and requires no files to be modified) or write them directly into the underlying **YAML file** (which persists the changes directly in the codebase's `config/locales/` directory).
-*   **Managing Active Languages:**
-    *   A list of all detected languages with checkboxes to activate or deactivate them. Only active languages are visible in the public language selector.
-    *   *System defaults:* Core languages (`de` and `en`) are protected and cannot be deleted.
-    *   *Custom languages:* Can be renamed or deleted. Deleting a language removes its corresponding `.yml` file from the disk.
-*   **Adding a New Language:**
-    *   Enables creating new locale packages directly from the UI.
-    *   Provide a new locale code (e.g., `fr`), a native name (e.g., `Français`), and select an existing template locale (e.g., `en`) to copy all translation keys from.
-    *   The system creates the new `config/locales/<code>.yml` file and reloads the translation backend automatically.
+### 2.13. Duplicate Accounts (Doubletten-Prüfung)
+Runs scanning algorithms to identify potential multi-accounting users. See [[Finding duplicate users]] for detail.
 
-### Tab: Duplicate Accounts (Doubletten-Prüfung)
-*   Identify and manage potential duplicate user accounts using criteria like name similarity and birthdate. For details, see the [[Finding duplicate users]] page.
+### 2.14. System Check & Audit Logs (Systemüberprüfung)
+System health and security audit tab:
+- **Health Check**: Validates directory permissions, database migrations, and mail delivery status.
+- **Audit Logs**: A global revision tracker (powered by `paper_trail`). Tracks changes made to experiments, user profiles, payments, settings, and sessions. Logs include the timestamp, the actor (who made the change), the action type (create, update, destroy), and a detailed diff of changes.
 
-### Tab: System Check & Audit Logs (Systemüberprüfung)
-*   Provides a system health check and structural validations.
-*   **Global Audit Logs**: Shows system-wide history logs powered by `paper_trail`. It tracks changes made to settings, experiments, assignments, sessions, payout requests, pool memberships, and user details.
-*   **Filters**: Allows filtering version history by **Actor (Whodunnit)** and **Change Type (Item Type)**.
-*   **Collapsible Views**: Allows collapsing/expanding individual version modifications for easier readability.
+### 2.15. Feature Switches (Systemmodule aktivieren)
+Global switches to toggle features on or off system-wide:
+- *Two-Factor Authentication (2FA)*: Enables administrative multi-factor login.
+- *Kimai Integration*: Enables syncing timesheets and expenses.
+- *Staff Tasks & Availabilities*: Activates internal scheduling.
+- *Usability Status (V-Status)*: Enables marking participant data scientific usability.
+- *Cash Registers*: Enables petty cash modules.
+- *Banking & Advances*: Activates SEPA exports and cash advance logs.
+- *Matriculation Verification*: Enables student enrollment document uploads.
 
-### Tab: Feature Switches (Systemmodule aktivieren)
-Checkboxes to toggle application features globally:
-*   **Two-Factor Authentication (2FA):** Enables admin two-factor authentication with 90-day device trust.
-*   **Kimai Integration:** Toggles Kimai time tracking API sync.
-*   **Staff Tasks & Availabilities:** Enables weekly shift/role tracking for lab personnel.
-*   **Usability Status (V-Status):** Enables flagging participations as scientifically usable (separate from attendance).
-*   **Push Notifications:** Toggles Web Push notifications.
-*   **Cash Registers (Finances):** Toggles laboratory cash boxes and accounting features.
-*   **Banking & Advances:** Enables participant IBAN/BIC fields and payout cash advances tracking.
-*   **Matriculation Verification:** Enables enrollment upload checks.
-*   **Active Languages:** Choose which languages (e.g. English, German, Italian) are available in the public language selector.
+### 2.16. Two-Factor Authentication (2FA) for Admins
+When administrative 2FA is active:
+- All users with admin/staff roles must set up a TOTP authenticator (Google Authenticator, Bitwarden) before accessing settings.
+- **Device Trust**: Admins can check "Trust this device" during login to bypass 2FA prompts on that specific browser for **90 days**.
+- **Reset**: Administrators can clear the 2FA secret of locked-out users via the user details form.
+
+### 2.17. Kimai Connection (Kimai-Synchronisation)
+Configures host credentials and connection variables for the Kimai time-tracking system. Detailed routing can be found in the [[Kimai Integration]] page.
+
+### 2.18. Finance Settings (Finanzen-Optionen)
+Defines variables for financial calculations:
+- Configure default cash register currency symbols.
+- Define petty cash denominations (counts for specific bills, coins, and rolls).
+- Set transaction baseline dates.
+
+### 2.19. Procedure Templates (Ablaufvorlagen)
+Create and manage workflow templates. These templates contain step-by-step checklists for experimental procedures that can be attached to experiments.
+
+### 2.20. Export Profiles (Exportprofile)
+Allows creating customized participant data export structures. Administrators choose which columns (e.g. Email, IBAN, Custom Fields) should be included when downloading CSV/Excel lists.
+
+### 2.21. Calendar ICS Templates (Kalendervorlagen)
+Define templates for the ICS calendar feeds. You can customize the title, location, and description formats using placeholders like `#experiment_name`, `#session_time`, or `#assigned_helpers`.
+
+### 2.22. Project Templates (Projektschablonen)
+Configure templates grouping task buckets and milestones together. When starting a new experiment project, selecting a template automatically instantiates its timeline checklists.
+
+### 2.23. Shift Plan (Schichtplan-Optionen)
+Draft templates and default mail subjects for dispatching shift schedules to the lab staff.
 
 ---
 
-## Two-Factor Authentication (2FA) for Admins
-
-When administrative 2FA is enabled under the **Feature Switches**:
-*   Administrators are required to configure two-factor authentication (using a TOTP authenticator app like Google Authenticator or Bitwarden) before they can access any administrative or settings pages.
-*   **Device Trust**: When logging in, admins can check a box to trust their current device/browser for **90 days**, during which they will not be prompted for 2FA codes on that browser.
-*   **2FA Reset**: If an admin is locked out, another administrator can reset their 2FA credentials directly from the user administration form (under user details edit view), clearing the setup and allowing them to pair a new device.
-
----
-
-### Tab: Kimai Connection (Kimai-Synchronisation)
-*   Configure project mapping and user linking between `hroot` and Kimai. See [[Kimai Integration]] for details.
-
-### Tab: Finance Settings (Finanzen-Optionen)
-*   Configure the cash registers currency symbol, cash denominations (bills, coins, and rolls), and set the transaction start dates for advance checks and payout verification.
-
-### Tab: Procedure Templates (Ablaufvorlagen)
-*   Create reusable templates for experiment session workflows, detailing durations and sequence stages.
-
-### Tab: Export Profiles (Exportprofile)
-*   Define custom profiles specifying which database fields (e.g., ID, matriculation number, study course) should be exported when running participant reports.
-
-### Tab: Calendar ICS Templates (Kalendervorlagen)
-*   Define ICS template placeholders to configure how calendar subscription feeds generate event descriptions, titles, and locations.
-
-### Tab: Project Templates (Projektschablonen)
-*   Configure templates containing predefined task lists and milestones to quickly instantiate staff schedules for new experiments.
-
-### Tab: Shift Plan (Schichtplan-Optionen)
-*   Define templates and default email text for weekly shift schedules sent to laboratory staff.
-
----
-
-## 3. Server Configuration: `.env` vs. `production.rb`
+## 3. Server Configuration: .env vs. production.rb
 
 `hroot` uses the `dotenv` pattern. Almost all deployment-specific and sensitive variables are configured in a local `.env` file (copied from `.env.example` during installation). These values are then parsed and mapped inside `config/environments/production.rb`.
 
-### A. Environment Variables (`.env` file)
+### 3.1. Environment Variables (.env file)
 
 Always store secrets, paths, domains, and specific connection configurations in `.env`. The file is split into the following categories:
 
-#### 1. Infrastructure & Domain Settings
+#### 3.1.1. Infrastructure & Domain Settings
 *   `RAILS_ENV`: Set to `production` for production environments.
 *   `APP_PORT`: The internal port the application listens on (default: `3000`).
 *   `APP_DOMAIN`: The domain name without protocol (e.g. `hroot.example.com`).
@@ -157,7 +185,7 @@ Always store secrets, paths, domains, and specific connection configurations in 
 *   `APP_PROTOCOL`: Protocol used, usually `https`.
 *   `PROXY_HTTP_PORT` / `PROXY_HTTPS_PORT`: Ports exposed by the Nginx proxy container.
 
-#### 2. E-Mail & SMTP Configuration
+#### 3.1.2. E-Mail & SMTP Configuration
 *   `CONTACT_EMAIL`: The support address shown to participants.
 *   `SENDER_EMAIL`: The outbound sender address (From header).
 *   `LOG_EMAIL` / `EXCEPTION_RECIPIENTS`: Addresses where admin logs and system error reports are sent.
@@ -167,32 +195,32 @@ Always store secrets, paths, domains, and specific connection configurations in 
 *   `SMTP_AUTHENTICATION` / `SMTP_ENABLE_STARTTLS_AUTO`: Security policies for the SMTP server.
 *   `INTERCEPTOR_EMAIL`: In non-production environments, all emails are redirected to this address to avoid sending real messages to users during testing.
 
-#### 3. Secrets & Encryption Keys
+#### 3.1.3. Secrets & Encryption Keys
 *   `RAILS_MASTER_KEY`: Decrypts `config/credentials.yml.enc`.
 *   `SECRET_KEY_BASE`: Used for signing and encrypting session cookies.
 *   `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY`: Keys used to sign Web Push notifications (generate via `bundle exec rails runner "puts WebPush.generate_key"`).
 
-#### 4. Database Connection
+#### 3.1.4. Database Connection
 *   `DATABASE_HOST`: Set to `db` when using Docker, or `localhost` / remote IP for bare-metal servers.
 *   `DATABASE_USERNAME` / `DATABASE_PASSWORD`: Credentials for the MySQL database.
 *   `DATABASE_NAME` / `PRODUCTION_DATABASE_NAME`: Database names (defaults to `hroot_production`).
 
-#### 5. hCaptcha Spam Protection
+#### 3.1.5. hCaptcha Spam Protection
 *   `HCAPTCHA_ENABLED`: Set to `true` to enable captcha checks on registration.
 *   `HCAPTCHA_SITE_KEY` / `HCAPTCHA_SECRET_KEY`: Keys retrieved from hcaptcha.com.
 
-#### 6. Shibboleth SSO Integration
+#### 3.1.6. Shibboleth SSO Integration
 *   `SHIBBOLETH_ENABLED`: Enable Single Sign-On.
 *   `SHIBBOLETH_USE_DISCOVERY_SERVICE`: Toggle discovery service usage.
 *   `SHIBBOLETH_SP_ENTITY_ID` / `SHIBBOLETH_IDP_ENTITY_ID` / `SHIBBOLETH_IDP_SSO_TARGET_URL`: SAML Entity IDs and endpoint URLs.
 *   `SHIBBOLETH_CERT_PATH` / `SHIBBOLETH_KEY_PATH`: Absolute paths to the Service Provider SSL certificates.
 *   `OMNIAUTH_FULL_HOST`: OmniAuth callback target URL.
 
-#### 7. Kimai Time-Tracking Integration
+#### 3.1.7. Kimai Time-Tracking Integration
 *   `KIMAI_BASE_URL`: URL to your Kimai instance.
 *   `KIMAI_API_TOKEN`: The API access token for authentication.
 
-#### 8. SMS Gateway Configuration
+#### 3.1.8. SMS Gateway Configuration
 *   `SMS_FEATURE_ENABLED`: Enable SMS notifications for sessions.
 *   `SMS_SEND_MODE`: Mode of delivery (`api` for direct gateway requests, or `email` for email-to-SMS).
 *   `SMS_GATEWAY_API_URL` / `SMS_GATEWAY_API_USERNAME` / `SMS_GATEWAY_API_PASSWORD`: Direct API settings (usually for `sms-gate.app`).
@@ -200,7 +228,7 @@ Always store secrets, paths, domains, and specific connection configurations in 
 
 ---
 
-### B. Ruby Environment Configuration (`config/environments/production.rb`)
+### 3.2. Ruby Environment Configuration (`config/environments/production.rb`)
 
 While the `.env` file provides the variables, the Ruby configuration file defines *how* Rails loads them, handles asset compilation, caching, and sets server-wide rules that do not change between server restarts.
 
