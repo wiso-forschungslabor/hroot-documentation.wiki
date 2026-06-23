@@ -97,3 +97,37 @@ Participants can deregister from a session while it is still 24 hours before the
 
 *   **Configuring the Time Window**: This time window (cancellation deadline) is not fixed. Administrators and experimenters can customize it on a per-experiment basis. In the experiment's settings under **Participant Management (Teilnehmer-Verwaltung)**, adjust the **Abmeldefrist (in Stunden) / cancellation hours** field. By default, it is set to `24` hours.
 *   **Disabling Self-Deregistration**: If you want to prevent participants from cancelling their registrations themselves, you can set the **cancellation hours / Abmeldefrist** to a very large number (for example, `9999` hours). This sets the deadline far in the future, effectively disabling the deregistration option for participants, so only administrators/experimenters can remove them manually.
+
+---
+
+## Bulk Participant Status & Payout Import (CSV-Status-Import)
+
+For experiments with many participants, manually checking boxes for show-ups, payouts, and seat numbers on the session sheet can be tedious. hroot provides a bulk import feature to update participant variables via CSV upload or direct text pasting:
+
+### 1. Accessing the Import Interface
+- Navigate to the experiment dashboard and click on the **Participants (Teilnehmer)** tab.
+- Click the **Batch set status (Status stapeln)** button. This interface is accessible to administrators and experimenters who possess the `manage_showups` (Teilnahme-Dokumentation) privilege.
+
+### 2. CSV Structure & Formats
+The import requires a structured CSV format. The parser automatically detects delimiters (comma, semicolon, tab, or pipe) and decimal formats.
+- **Mandatory Identifiers**: Each row must contain a column to identify the participant. The system looks for and matches against:
+  - **Code**: The unique 6-character participant code (preferred for anonymity).
+  - **Email**: The email address of the participant.
+  - **ID**: The user's database ID.
+- **Supported Variable Columns**:
+  - **Status / Participation**: Can set the status to `noshow` (N), `showup` (S), or `participated` (P/T). The importer respects the same checkbox validation rules as the manual form.
+  - **Usable (V)**: Indicates if the session data is scientifically usable (values: `true`, `1`, `y`, or `yes`).
+  - **Payout (Auszahlung)**: Sets the payout amount earned in the session. The parser automatically handles numeric variables and local decimal separators.
+  - **Seat Number (Sitzplatz)**: Sets the assigned cubicle or seat code.
+  - **Allow Re-participation (R)**: Toggles whether the participant is permitted to sign up for another session within this experiment.
+
+### 3. Step-by-Step Import Workflow
+1.  **Prepare the Data**: Create an Excel or CSV sheet with the participant codes, payout values, and participation statuses.
+2.  **Upload or Paste**:
+    - **Upload File**: Select and upload the `.csv` file.
+    - **Paste Text**: Copy the rows from your spreadsheet and paste them directly into the large text field.
+3.  **Preview and Verify**:
+    - The system parses the CSV data and displays a preview grid.
+    - It highlights matched participants and shows the proposed updates side-by-side with their current status.
+    - Any invalid codes, format errors, or duplicates are flagged as warnings.
+4.  **Confirm and Commit**: Verify the preview lists and click **Commit Batch Status** to write the updates to the database in bulk. A summary screen displays the number of updated records.
