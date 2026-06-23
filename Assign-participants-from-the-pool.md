@@ -1,3 +1,10 @@
+*   [Assign participants](#assign-participants)
+*   [Assigned participants](#assigned-participants)
+*   [History of participant assignment](#history-of-participant-assignment)
+*   [7. Automatch (Auto-Assignment) & Filter Templates](#7-automatch-auto-assignment--filter-templates)
+
+---
+
 ## Assign participants
 
 The tab "Participants" serves as user management for the whole experiment.

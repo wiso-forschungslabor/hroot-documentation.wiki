@@ -1,3 +1,18 @@
+*   [Using the experiment list](#using-the-experiment-list)
+*   [General settings on Experiments](#general-settings-on-experiments)
+*   [Experimenter privileges](#experimenter-privileges)
+*   [Reserving locations for an experiment](#reserving-locations-for-an-experiment)
+*   [1. Experiment-Level Settings & Inheritance](#1-experiment-level-settings--inheritance)
+*   [2. Ablaufpläne (Procedures & Versions)](#2-ablaufplaene-procedures--versions)
+*   [3. Projektschritte (Phasen & Aufgaben)](#3-projektschritte-phasen--aufgaben)
+*   [4. Laborbericht (Labreport / Experiment Reporting)](#4-laborbericht-labreport--experiment-reporting)
+*   [5. Team Assignment (Sitzungs-Experimentatoren)](#5-team-assignment-sitzungs-experimentatoren)
+*   [6. Treatment-Management & Reporting](#6-treatment-management--reporting)
+*   [7. Auto-Assignment (Automatch) & Saved Filters](#7-auto-assignment-automatch--saved-filters)
+*   [8. Grouped and Coupled Sessions (Sitzungsgruppen)](#8-grouped-and-coupled-sessions-sitzungsgruppen)
+
+---
+
 ## Using the experiment list
 
 The experiment list is accessible over the menu entry "Experiments". It delivers a complete list of all experiments sorted in two groups. The first group are active experiments with a blue title and the second one are the "closed" experiments with a grey title. The active experiments are sorted by the time of their creation, while the closed experiments are grouped behind them and are sorted by the date of their last session.

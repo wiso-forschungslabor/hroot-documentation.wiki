@@ -1,3 +1,14 @@
+*   [List of participants](#list-of-participants)
+*   [Icons and crossed users](#icons-and-crossed-users)
+*   [Sending mails to participants](#sending-mails-to-participants)
+*   [Documentating participation](#documentating-participation)
+*   [Move participants to other sessions](#move-participants-to-other-sessions)
+*   [Remove participants from sessions](#remove-participants-to-other-sessions)
+*   [Self removal of participants](#self-removal-of-participants)
+*   [Bulk Participant Status & Payout Import (CSV-Status-Import)](#bulk-participant-status--payout-import-csv-status-import)
+
+---
+
 ## List of participants
 
 There are several ways to access the list of participants of a session. In the session overview is the number of participants linked to the list. From the Options tab of a session you can switch to the Session participants. Other links are in the Dashboard, in the calendar and in the detail view of an participant.
