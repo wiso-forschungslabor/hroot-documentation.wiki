@@ -22,16 +22,24 @@ When you manually create a user, you also have to specify a password for that us
 
 ### CSV User Import (Mass-Import)
 
-For importing a large number of users at once (for example, migrating from a legacy system or registering a specific cohort), administrators can use the **CSV Import** feature.
+For importing a large number of users at once (for example, migrating from a legacy system or registering a specific cohort), administrators can use the **CSV Import** feature:
 
-1. Navigate to the **Users** management section.
-2. Click **Import Users** (under `admin/users/import`).
-3. Upload your CSV file or paste the CSV data directly.
-4. **Column Mapping**: Match the columns of your CSV file to hroot user attributes (e.g., Email, First Name, Last Name, Gender, Matriculation Number).
-5. **Options**:
-   - **Send Invitation**: Toggle whether imported users should immediately receive an email invitation to set their password.
-   - **Generation of Activation Tokens**: The system automatically generates unique activation tokens for each imported user, which can be shared via email to let them securely claim and activate their account.
-6. **Preview**: Verify the mapped columns and imported data in the preview table before finalizing the import.
-7. Click **Commit** to create the user accounts in bulk.
+1.  **Access the Import Tool**: Navigate to the **Users** management section in the admin menu and click the **Import Users** button.
+2.  **File Format**: 
+    *   Upload a standard CSV file (supported delimiters: comma `,` or semicolon `;`).
+    *   The file should ideally contain a header row defining the column names.
+3.  **Column Mapping**: After uploading, you will be presented with a mapping interface. You must map the CSV columns to the corresponding hroot user attributes:
+    *   *Mandatory fields*: Email, First Name, Last Name (or as defined in your site configuration).
+    *   *Optional fields*: Gender, Matriculation number, Phone number, and any defined custom profile fields.
+4.  **Duplicates & Conflict Handling**:
+    *   The system uses the email address as a unique identifier.
+    *   If a CSV row contains an email address that already exists in hroot, the import will flag a conflict and skip the duplicate, keeping the existing database record intact.
+5.  **Import Options**:
+    *   **Send Invitation/Activation Email**: You can toggle whether imported users should automatically receive an email prompting them to set their password.
+    *   **Activation Tokens**: The system generates a unique activation token for each imported user. If email invitations are disabled, administrators can export these tokens to distribute them manually.
+6.  **Preview & Validation**: 
+    *   Before committing, review the preview grid displaying the first few rows of the parsed data.
+    *   Any validation errors (e.g. invalid email format) will be displayed as warnings.
+7.  **Execution**: Click **Commit Import** to write the records to the database. Once done, a summary report showing the number of successfully imported users, warnings, and skipped duplicates will be displayed.
 
 
