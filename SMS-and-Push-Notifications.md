@@ -97,10 +97,25 @@ If you do not want to set up an alias/subdomain, you can expose the gateway on a
 ## 5. Pairing the Smartphone (Server Mode)
 
 To send SMS messages using either Server Option A or B, you must pair an Android smartphone:
-1. Install the official **Android SMS Gateway** app on your Android device (available via Play Store or APK).
-2. Open the web interface of your gateway server in a browser (e.g. `https://sms.your-hroot-domain.com` or `https://your-hroot-domain.com:8080`).
-3. Scan the displayed **QR Code** using the Android app to register and pair your phone as the active SMS transmitter.
-4. Once paired, the server will forward all incoming requests from `hroot` directly to the phone for transmission.
+1. **Install App**: Install the official **Android SMS Gateway** app on your Android device (available via Play Store or https://sms-gate.app/).
+2. **Kopplung über Private Token**:
+   * Der Kopplungstoken wird in der `.env`-Datei als `SMS_GATEWAY_PRIVATE_TOKEN` definiert (z. B. `SMS_GATEWAY_PRIVATE_TOKEN=jonas`). Er dient ausschließlich der Authentifizierung des Smartphones beim Gateway.
+   * Das eigentliche API-Passwort für den Versand von hroot aus wird separat über `SMS_GATEWAY_API_PASSWORD` konfiguriert.
+3. **Lokale Entwicklung & Tunneling (falls nötig)**:
+   * Wenn der Server lokal läuft (`http://localhost:3001`), kann das Smartphone nicht direkt darauf zugreifen.
+   * Erstelle einen temporären SSH-Tunnel, um den Port `3001` öffentlich per HTTPS erreichbar zu machen:
+     ```bash
+     ssh -o StrictHostKeyChecking=no -R 80:127.0.0.1:3001 nokey@localhost.run
+     ```
+   * Kopiere die generierte HTTPS-Tunnel-URL (z. B. `https://xxxxxx.lhr.life`).
+4. **App einrichten**:
+   * Öffne die App auf dem Android-Gerät, navigiere zu *Settings* -> *Cloud server*.
+   * Trage als **API URL** die (Tunnel-)HTTPS-Adresse des Gateway-Servers ein.
+   * Trage als **Private Token** den in deiner `.env` definierten `SMS_GATEWAY_PRIVATE_TOKEN` ein.
+5. **Verbindungsstatus prüfen**:
+   * Gehe im hroot-Admin-Bereich auf **Optionen > Kommunikation**.
+   * Direkt über dem Test-SMS-Formular wird dir der aktuelle Live-Verbindungsstatus des Smartphones (Online/Offline, Gerätename und Zeitpunkt der letzten Aktivität) angezeigt.
+
 
 ---
 
