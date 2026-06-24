@@ -98,24 +98,17 @@ If you do not want to set up an alias/subdomain, you can expose the gateway on a
 
 To send SMS messages using either Server Option A or B, you must pair an Android smartphone:
 1. **Install App**: Install the official **Android SMS Gateway** app on your Android device (available via Play Store or https://sms-gate.app/).
-2. **Kopplung über Private Token**:
-   * Der Kopplungstoken wird in der `.env`-Datei als `SMS_GATEWAY_PRIVATE_TOKEN` definiert (z. B. `SMS_GATEWAY_PRIVATE_TOKEN=jonas`). Er dient ausschließlich der Authentifizierung des Smartphones beim Gateway.
-   * Das eigentliche API-Passwort für den Versand von hroot aus wird separat über `SMS_GATEWAY_API_PASSWORD` konfiguriert.
-3. **Lokale Entwicklung & Tunneling (falls nötig)**:
-   * Wenn der Server lokal läuft (`http://localhost:3001`), kann das Smartphone nicht direkt darauf zugreifen.
-   * Erstelle einen temporären SSH-Tunnel, um den Port `3001` öffentlich per HTTPS erreichbar zu machen:
-     ```bash
-     ssh -o StrictHostKeyChecking=no -R 80:127.0.0.1:3001 nokey@localhost.run
-     ```
-   * Kopiere die generierte HTTPS-Tunnel-URL (z. B. `https://xxxxxx.lhr.life`).
-4. **App einrichten**:
+2. **Kopplung vorbereiten**:
+   * Definiere in der `.env`-Datei die `SMS_GATEWAY_API_URL` (die URL deines Gateway-Servers) und den `SMS_GATEWAY_PRIVATE_TOKEN` (ein selbst gewähltes, sicheres Kennwort zur Kopplung).
+3. **App einrichten**:
    * Öffne die App auf dem Android-Gerät, navigiere zu *Settings* -> *Cloud server*.
-   * Trage als **API URL** die (Tunnel-)HTTPS-Adresse des Gateway-Servers ein.
-   * Trage als **Private Token** den in deiner `.env` definierten `SMS_GATEWAY_PRIVATE_TOKEN` ein.
+   * Trage dort dieselbe **API URL** und den **Private Token** ein, die du in der `.env` definiert hast.
+4. **API-Zugangsdaten in hroot eintragen**:
+   * Nach der erfolgreichen Verbindung der App generiert das System Zugangsdaten für den API-Versand.
+   * Trage diesen Benutzernamen und das Passwort in deine `.env`-Datei als `SMS_GATEWAY_API_USERNAME` und `SMS_GATEWAY_API_PASSWORD` ein.
 5. **Verbindungsstatus prüfen**:
    * Gehe im hroot-Admin-Bereich auf **Optionen > Kommunikation**.
    * Direkt über dem Test-SMS-Formular wird dir der aktuelle Live-Verbindungsstatus des Smartphones (Online/Offline, Gerätename und Zeitpunkt der letzten Aktivität) angezeigt.
-
 
 ---
 
