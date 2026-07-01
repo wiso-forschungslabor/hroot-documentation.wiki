@@ -39,6 +39,10 @@ When participants are paid in cash immediately after a laboratory session, exper
 ### 2.2. Configuration
 - Enable the **Advances Feature** globally in **Finance Settings** under Site Settings.
 - When configuring an experiment session, set the payment type to a cash category and request an advance for the estimated total payout.
+
+> [!NOTE]
+> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+
 - Once approved, the advance is logged as "issued".
 - After the session has concluded, the experimenter goes to the session report to input the actual cash payouts and settles the remaining balance.
 - **Unprocessed Sessions Widget**: If an advance is issued but the session report has not been finalized and balanced, the session is flagged as "unprocessed" on the central administrator dashboard.
@@ -62,6 +66,10 @@ For compliance and fraud prevention, labs must balance cash registers daily. The
 ### 3.2. Configuration
 - Enable **Cash Registers** in the Site Settings under Finance options.
 - Configure the allowed **Denominations (Stückelung)** list (e.g., specifying counts for 50€, 20€, 10€, 5€ bills, and various coin values).
+
+> [!NOTE]
+> This feature requires the **Cash Registers** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+
 - Set up one or more cash registers (e.g., "Lab Room 1 Register", "Lab Room 2 Register").
 - When starting a laboratory day, the experimenter must open the cash register by entering the count of all bills and coins (starting balance).
 - At the end of the sessions, they count the physical cash drawer again to close the register (ending balance).
@@ -86,6 +94,10 @@ To prevent duplicate data entry, hroot can sync project budgets and actual sessi
 ### 4.2. Configuration
 - Enable the **Kimai Integration** in the Site Settings.
 - Input the Kimai API URL and an administrative API token.
+
+> [!NOTE]
+> This feature requires the **Kimai Integration** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+
 - Map hroot experiments to Kimai Projects and hroot payment types to Kimai Activities.
 - **Budget Syncing**: In the experiment's budget settings, check "Sync with Kimai". The system will update the project budget inside Kimai whenever budget limits are altered in hroot.
 - **Expense Syncing**: In the session report view, clicking the **Sync with Kimai** button pushes the finalized participant payout totals and research assistant hours directly into Kimai as project expenses.
@@ -108,6 +120,10 @@ For security and convenience, many laboratories do not keep physical cash. Inste
 ### 5.2. Configuration
 - Go to Site Settings and enable **Bank Data Collection**.
 - Administrators can configure options to:
+
+> [!NOTE]
+> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+
   - Mask bank details for non-admin experimenters to protect participant privacy.
   - Require bank details to be entered before registering for sessions in specific pools (e.g. payout pools).
 - Configure the export format (e.g., SEPA ISO 20022 XML format).

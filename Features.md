@@ -65,3 +65,16 @@ Streamlining online studies and participant profiling:
 - **Flexible Comparison Operators**: Quotas can now use comparison operators (`=`, `!=`, `>`, `<`, `>=`, `<=`) rather than simple equality checks, enabling complex demographic rules.
 - **Quota Panel & Overrides**: Includes inline javascript quota row editors, quota overrides in reports, and a live quota status panel on the participant listing view.
 - **Multi-Currency**: Central budgets and cashiers now support adjusting and defining distinct currency symbols (e.g. €, $, £) per payment type.
+
+### G. Feature Switches (Systemmodule aktivieren)
+To keep the administration panel clean and avoid confusion, `hroot` allows toggling system features globally via the **Systemmodule aktivieren (Feature Switches)** settings tab under *System & Plugins*:
+- **Staff Tasks & Availabilities**: Activates the internal shift planning, helper availability registration, and task assignment boards.
+- **Kimai Integration**: Enables syncing project budgets and laboratory assistant timesheets with Kimai.
+- **Usability Status (V-Status)**: Adds scientific usability flags to participants' session records.
+- **Cash Registers**: Enables physical cash boxes, denominations counting, and daily close deviation checks.
+- **Banking & Advances**: Activates SEPA XML exporting and cash advances tracking.
+- **Matriculation Verification**: Enables student enrollment document uploads and verification workflows.
+- **Two-Factor Authentication (2FA)**: Enforces TOTP-based multi-factor authentication for administrators and banking admins.
+
+Disabling any of these switches automatically hides their associated navigation links, tabs, and widgets across the entire system.
+
