@@ -31,18 +31,18 @@ To protect sensitive administration panels and participant databases, `hroot` fe
 
 ### B. Comprehensive Audit Logging & Action History
 Powered by the `paper_trail` system, `hroot` tracks all structural and configuration changes:
-- **Global Audit Trail**: Accessible under **System Check (Systemüberprüfung)** at `/options/check`, letting administrators review changes made across the system, filtered by **Actor (Whodunnit)** and **Change Type (Item Type)**.
+- **Global Audit Trail**: Accessible under **System Check** at `/options/check`, letting administrators review changes made across the system, filtered by **Actor (Whodunnit)** and **Change Type (Item Type)**.
 - **User Detail Logs**: An "Audit Log" tab is embedded in the user details page to audit participant profile edits.
 - **Unified Action History**: The experiment message history has been expanded into the **Message and Action History** to record both communication logs (Email, SMS, Push) and system events.
 
-### C. Advanced Entrance Procedures (Einlassverfahren)
+### C. Advanced Entrance Procedures
 To accommodate different laboratory protocols, `hroot` provides unified admission methods:
 1. **QR-Code Admission (Check-In)**:
    - Participants receive QR check-in instructions.
    - Admission scanner interface handles automated check-ins and seat assignments.
    - Collects and confirms **Privacy Consent** at the door.
    - Automatic Push/SMS reminders are sent to participants prior to session start.
-2. **Online Waiting Room & Lounge (Online-Warteraum)**:
+2. **Online Waiting Room & Lounge**:
    - Specifically built for online experiments to prevent over-recruitment issues.
    - Participants join a virtual lounge before the session starts, verify their phone/matriculation details, and confirm consent.
    - At session start, the system executes an automated, randomized draw (incorporating quota rules if enabled) to select active players.
@@ -66,8 +66,8 @@ Streamlining online studies and participant profiling:
 - **Quota Panel & Overrides**: Includes inline javascript quota row editors, quota overrides in reports, and a live quota status panel on the participant listing view.
 - **Multi-Currency**: Central budgets and cashiers now support adjusting and defining distinct currency symbols (e.g. €, $, £) per payment type.
 
-### G. Feature Switches (Systemmodule aktivieren)
-To keep the administration panel clean and avoid confusion, `hroot` allows toggling system features globally via the **Systemmodule aktivieren (Feature Switches)** settings tab under *System & Plugins*:
+### G. Feature Switches
+To keep the administration panel clean and avoid confusion, `hroot` allows toggling system features globally via the **Feature Switches** settings tab under *System & Plugins*:
 - **Staff Tasks & Availabilities**: Activates the internal shift planning, helper availability registration, and task assignment boards.
 - **Kimai Integration**: Enables syncing project budgets and laboratory assistant timesheets with Kimai.
 - **Usability Status (V-Status)**: Adds scientific usability flags to participants' session records.

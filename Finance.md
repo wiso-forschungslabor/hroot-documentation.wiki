@@ -41,7 +41,7 @@ When participants are paid in cash immediately after a laboratory session, exper
 - When configuring an experiment session, set the payment type to a cash category and request an advance for the estimated total payout.
 
 > [!NOTE]
-> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
 
 - Once approved, the advance is logged as "issued".
 - After the session has concluded, the experimenter goes to the session report to input the actual cash payouts and settles the remaining balance.
@@ -56,7 +56,7 @@ An experimenter is scheduled to run a session on Monday with 10 participants, ea
 
 ---
 
-## 3. Cash Registers & Petty Cash (Barkasse)
+## 3. Cash Registers & Petty Cash
 
 This feature allows detailed auditing and denomination tracking for physical cash drawers kept in the laboratory.
 
@@ -65,10 +65,10 @@ For compliance and fraud prevention, labs must balance cash registers daily. The
 
 ### 3.2. Configuration
 - Enable **Cash Registers** in the Site Settings under Finance options.
-- Configure the allowed **Denominations (Stückelung)** list (e.g., specifying counts for 50€, 20€, 10€, 5€ bills, and various coin values).
+- Configure the allowed **Denominations** list (e.g., specifying counts for 50€, 20€, 10€, 5€ bills, and various coin values).
 
 > [!NOTE]
-> This feature requires the **Cash Registers** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+> This feature requires the **Cash Registers** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
 
 - Set up one or more cash registers (e.g., "Lab Room 1 Register", "Lab Room 2 Register").
 - When starting a laboratory day, the experimenter must open the cash register by entering the count of all bills and coins (starting balance).
@@ -84,7 +84,7 @@ An institute operates two computer labs. Each lab has its own lockable cash box.
 
 ---
 
-## 4. Kimai Financial Integration (Kimai-Finanzintegration)
+## 4. Kimai Financial Integration
 
 This feature automates the synchronization of financial projections and actual expenditures with the external time-tracking and invoicing system Kimai.
 
@@ -96,7 +96,7 @@ To prevent duplicate data entry, hroot can sync project budgets and actual sessi
 - Input the Kimai API URL and an administrative API token.
 
 > [!NOTE]
-> This feature requires the **Kimai Integration** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+> This feature requires the **Kimai Integration** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
 
 - Map hroot experiments to Kimai Projects and hroot payment types to Kimai Activities.
 - **Budget Syncing**: In the experiment's budget settings, check "Sync with Kimai". The system will update the project budget inside Kimai whenever budget limits are altered in hroot.
@@ -110,7 +110,7 @@ A department receives a 50,000 EUR third-party grant for a psychology study, whi
 
 ---
 
-## 5. Banking & Payout Workflows (Bankdaten & Auszahlungs-Workflows)
+## 5. Banking & Payout Workflows
 
 This feature handles cashless payouts via bank transfers, collecting participant bank details securely and exporting bulk payment files.
 
@@ -122,7 +122,7 @@ For security and convenience, many laboratories do not keep physical cash. Inste
 - Administrators can configure options to:
 
 > [!NOTE]
-> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches (Systemmodule aktivieren)** settings tab under *System & Plugins*.
+> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
 
   - Mask bank details for non-admin experimenters to protect participant privacy.
   - Require bank details to be entered before registering for sessions in specific pools (e.g. payout pools).

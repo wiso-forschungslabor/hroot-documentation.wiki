@@ -1,12 +1,12 @@
-This page describes all available settings and configurations in `hroot` for both administrators (via the web interface under the **Site Settings / Website-Einstellungen** menu) and developers/sysadmins (via configuration files).
+This page describes all available settings and configurations in `hroot` for both administrators (via the web interface under the **Site Settings** menu) and developers/sysadmins (via configuration files).
 
 *   [1. Where to Configure: UI vs. Config Files](#1-where-to-configure-ui-vs-config-files)
 *   [2. UI-Based Configuration Pages](#2-ui-based-configuration-pages)
-    *   [2.1. Teilnehmer & Stammdaten (Participants & Master Data)](#21-teilnehmer--stammdaten-participants--master-data)
+    *   [2.1. Participants & Master Data](#21-participants--master-data)
     *   [2.2. Experiment](#22-experiment)
-    *   [2.3. Personal & Rechte (Staff & Permissions)](#23-personal--rechte-staff--permissions)
-    *   [2.4. Finanzen (Finance)](#24-finanzen-finance)
-    *   [2.5. Kommunikation & Texte (Communication & Texts)](#25-kommunikation--texte-communication--texts)
+    *   [2.3. Staff & Permissions](#23-staff--permissions)
+    *   [2.4. Finance](#24-finance)
+    *   [2.5. Communication & Texts](#25-communication--texts)
     *   [2.6. System & Plugins](#26-system--plugins)
 *   [3. Server Configuration: .env vs. production.rb](#3-server-configuration-env-vs-productionrb)
     *   [3.1. Environment Variables (.env file)](#31-environment-variables-env-file)
@@ -18,7 +18,7 @@ This page describes all available settings and configurations in `hroot` for bot
 
 `hroot` splits settings into two categories:
 *   **System/Infrastructure Configs:** Located in environment configuration files (e.g., `config/environments/production.rb` or `.env` file). These require a server restart to take effect.
-*   **Operational & Site Settings:** Configured directly via the web UI under **Site Settings (Website-Einstellungen)** in the admin menu. These take effect immediately.
+*   **Operational & Site Settings:** Configured directly via the web UI under **Site Settings** in the admin menu. These take effect immediately.
 
 ---
 
@@ -26,86 +26,86 @@ This page describes all available settings and configurations in `hroot` for bot
 
 Administrators with `admin` or `banking_admin` roles can access the settings tabs at `/options` (or via the **Site Settings** link in the side navigation menu). The options are grouped into six main sections:
 
-### 2.1. Teilnehmer & Stammdaten (Participants & Master Data)
+### 2.1. Participants & Master Data
 
 This section contains settings for participant pool segmentation, profile parameters, surveys, registration rules, and blacklist settings.
 
-*   **Participant Pools (Teilnehmerpools)**:
+*   **Participant Pools**:
     Allows segmenting subjects into distinct databases (e.g., student pool, general public pool, online survey pool). Detailed settings can be found in the [[Pools Management]] page.
-*   **Custom Field Definitions (Eigene Profilfelder)**:
+*   **Custom Field Definitions**:
     Extends the participant profile database with custom, lab-specific questions (e.g., handedness, native language, vision impairments, or smoking habits) using text inputs, checkboxes, text areas, or dropdown lists. Custom fields are automatically integrated into the recruitment filter dashboard.
-*   **Profil- & Screening-Umfragen (Survey Questions & Survey Sets)**:
+*   **Profile & Screening Surveys**:
     Defines administrative groups of survey questions associated with specific pools. These are seamlessly integrated into user accounts, enrollment flows, and completion views. Tokens and resolved redirect URLs can be reviewed directly in enrollment/completion reports.
-*   **Subject of Study / Courses (Studienfächer)**:
+*   **Courses of Study**:
     Maintains the list of academic majors (e.g., Economics, Psychology, Medicine) appearing in a dropdown during participant self-registration. They are critical for filtering target demographics during recruitment.
-*   **Blacklist (Schwarze Liste)**:
+*   **Blacklist**:
     Defines spam prevention and security rules, including IP filters, email domain bans, and manual user account blocks.
 
 ### 2.2. Experiment
 
 This section governs the physical laboratory configuration, procedural flows, templates, and reporting structures for conducting experiments.
 
-*   **Locations & Buildings (Räume & Gebäude)**:
+*   **Locations & Buildings**:
     Manages physical laboratories (**Locations**) and addresses (**Buildings**) where sessions are conducted. Short names are used in calendars, and building details are injected into email placeholders like `#location_building`.
-*   **Experimenteinstellungen (Experiment Settings)**:
+*   **Experiment Settings**:
     Sets global rules and defaults specifically related to experiment conduction, recruitment policies, and participant status.
-*   **Projektschritte (Project Steps / Templates)**:
+*   **Project Steps**:
     If Staff Tasks are enabled, allows defining project templates grouping task buckets and milestones together. Selecting a template automatically instantiates its timeline checklists when starting a new experiment project.
-*   **Ablaufvorlagen (Procedure Templates)**:
+*   **Procedure Templates**:
     Create and manage workflow templates containing step-by-step checklists for experimental procedures that can be attached to experiments.
-*   **Exportprofile (Export Profiles)**:
+*   **Export Profiles**:
     Allows creating customized participant data export structures, letting administrators choose which columns (e.g. Email, IBAN, Custom Fields) should be included when downloading CSV/Excel lists.
-*   **Kalendervorlagen (Calendar ICS Templates)**:
+*   **Calendar ICS Templates**:
     Define templates for the ICS calendar feeds. Customize the title, location, and description formats using placeholders like `#experiment_name`, `#session_time`, or `#assigned_helpers`.
 *   **Lab Report Template**:
     Allows customizing the structure and layout of the finalized session reports generated by researchers after concluding an experiment.
 
-### 2.3. Personal & Rechte (Staff & Permissions)
+### 2.3. Staff & Permissions
 
 Configure staff roles, global permissions, staff-facing texts, and scheduling/availability options.
 
-*   **Experimentatoreinstellungen (General / Options)**:
+*   **Experimenter Settings**:
     The root settings page. Houses default access levels for newly created experimenter accounts (e.g., editing sessions, viewing participant lists, downloading reports, or contacting participants) which can be overridden per experiment. Also displays the health status of system background runners (cron jobs: invitation mailing, mail queue, session reminders).
-*   **Mitarbeiter- & Admin-Texte (Staff Texts)**:
+*   **Staff & Admin Emails**:
     Defines default system-wide boilerplate email templates for communicating with research helpers, coordinators, and administrators.
-*   **Schichtplan (Shift Plan Options)**:
+*   **Shift Plan**:
     If Staff Tasks are enabled, configures templates and default mail subjects for dispatching shift schedules to the lab staff.
 
-### 2.4. Finanzen (Finance)
+### 2.4. Finance
 
 This section configures currencies, payment options, and syncing endpoints with accounting systems.
 
-*   **Finanzeinstellungen (Finance Settings)**:
+*   **Finance Settings**:
     Defines variables for financial calculations, default cash register currency symbols, transaction baseline dates, and petty cash denominations (counts for specific bills, coins, and rolls).
-*   **Auszahlungsarten (Payment Types)**:
+*   **Payment Types**:
     Configures compensation methods (e.g., standard payout or credit points), currency symbols, rounding parameters, tax identifiers, and connects payment types to automated voucher pools (e.g., Amazon vouchers).
-*   **Auszahlungsanträge (Payout Requests)**:
+*   **Payout Requests**:
     A ledger listing all participant payout requests submitted from their dashboards. Admins can approve, reject, or mark requests as paid, and export bulk files.
-*   **Kimai-Synchronisation (Kimai Synchronization)**:
+*   **Kimai Synchronization**:
     If Kimai Integration is enabled, configures host credentials and connection variables for the external time-tracking system. Detailed routing can be found in the [[Kimai Integration]] page.
 
-### 2.5. Kommunikation & Texte (Communication & Texts)
+### 2.5. Communication & Texts
 
 Manage email templates, terms of use, privacy policies, languages, and translation overrides.
 
-*   **Kommunikationsmatrix (Communication Matrix)**:
+*   **Communication Matrix**:
     Manages which automated notifications (Email, SMS, Web Push) are active for each transaction type or system event.
-*   **Teilnehmer-Texte (Default Email Texts)**:
+*   **Participant Texts**:
     Maintains system-wide boilerplate templates (e.g., invitation, confirmation, reminder, waiting list promotion) that are copied into new experiments on startup.
-*   **Datenschutzerklärung (Privacy Policy)**:
+*   **Privacy Policy**:
     Configures the legal privacy statements localized in German and English, linked in the registration form and public footer.
-*   **Sprachen & Übersetzungen (Translations & Languages)**:
+*   **Translations & Languages**:
     Manages interface localization dynamically. Supports a live-edit mode (pencil icons in the UI) to edit translation keys directly as database overrides or write them to YAML files.
-*   **Texte (Public Texts & Agreements)**:
+*   **Public Texts & Agreements**:
     Stores markdown and HTML templates for public and user-facing landing pages, such as Terms & Conditions, the welcome text, or the start page.
 
 ### 2.6. System & Plugins
 
 Exposes low-level health checks, global module switches, and layout builders.
 
-*   **Systemüberprüfung (System Check & Audit Logs)**:
+*   **System Check**:
     Validates directory permissions, database migrations, mail delivery status, and exposes the global security Audit Trail (powered by `paper_trail`) listing all model additions, updates, and deletes by actor.
-*   **Systemmodule aktivieren (Feature Switches)**:
+*   **Plugins / Features**:
     Global switches to toggle optional modules on or off system-wide:
     - *Two-Factor Authentication (2FA)*: Enables administrative multi-factor login. All users with admin/staff roles must set up a TOTP authenticator (Google Authenticator, Bitwarden) before accessing settings. Admins can check "Trust this device" during login to bypass 2FA prompts on that specific browser for **90 days**. Administrators can clear the 2FA secret of locked-out users via the user details form.
     - *Kimai Integration*: Enables syncing timesheets and expenses.
@@ -116,7 +116,7 @@ Exposes low-level health checks, global module switches, and layout builders.
     - *Matriculation Verification*: Enables student enrollment document uploads.
     
     *Note: Disabling any of these switches automatically hides their associated navigation links, tabs, and widgets.*
-*   **Dashboard-Layout (Dashboard Layout)**:
+*   **Dashboard Layout**:
     Customizes the layout grid of widgets on the administrative home dashboard for different user roles (Admins, Users, Experimenters) or individual personal views.
 
 ---

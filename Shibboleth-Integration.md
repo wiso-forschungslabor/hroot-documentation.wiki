@@ -15,8 +15,8 @@ You can enable or disable Shibboleth dynamically or through deployment environme
     *   Set `SHIBBOLETH_ENABLED=true` to turn it on (or `false` to turn it off).
     *   Set `ENROLLMENT_VERIFICATION_ENABLED=true` to turn student verification requirements on or off globally.
 2.  **Toggle via the UI:**
-    *   Go to **Site Settings (Website-Einstellungen)** -> **Feature Switches (Systemmodule aktivieren)**.
-    *   Toggle the **Matriculation Verification (Immatrikulationsnachweis prüfen)** checkbox.
+    *   Go to **Site Settings** -> **Feature Switches**.
+    *   Toggle the **Matriculation Verification** checkbox.
     *   *Note:* The actual Shibboleth authentication backend registration (loading the OmniAuth SAML strategy) must be enabled in the `.env` file, as it requires a server reboot.
 
 ---
