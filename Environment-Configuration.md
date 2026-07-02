@@ -9,7 +9,7 @@ A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example
 
 | Variable | Default / Example | Description |
 | :--- | :--- | :--- |
-| `RAILS_ENV` | `production` | Set to `production` for live deployments, `development` for local testing. |
+| `RAILS_ENV` | `production` | Set to `production` for live deployments, `development` for local testing or `staging` for the production experiment, but without actual mails/SMS being sent out to participants.  |
 | `APP_PORT` | `3000` | The port the internal Rails server binds to. |
 | `APP_DOMAIN` | `localhost` | The hostname of your hroot instance (e.g., `hroot.example.com`). **Do not include http:// or trailing slashes.** |
 | `APP_SUBPATH` | *(empty)* | If hroot is served from a subdirectory (e.g., `/hroot`), enter it here. |
