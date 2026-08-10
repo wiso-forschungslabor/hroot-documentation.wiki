@@ -73,7 +73,23 @@ For students who do not have a verified matriculation status (either because the
 
 ## Attribute Mapping
 
-The attributes returned by your IdP may vary. The default mapping in `User.from_omniauth` handles standard attributes (such as `info.email`, `info.first_name`, and `info.last_name`). If your IdP uses custom field names (for example, `mail`, `givenName`, `sn`, or `eduPersonPrincipalName`), you can adjust the attribute mapping to match your university's Identity Provider schema.
+The attributes returned by your IdP may vary. The app supports dynamic attribute mapping from environment variables (`.env`):
+- `SHIBBOLETH_MAP_FIRSTNAME` - map first name attribute (e.g. `urn:oid:2.5.4.42` or `givenName`)
+- `SHIBBOLETH_MAP_LASTNAME` - map last name attribute (e.g. `urn:oid:2.5.4.4` or `sn`)
+- `SHIBBOLETH_MAP_EMAIL` - map email attribute (e.g. `urn:oid:0.9.2342.19200300.100.1.3` or `mail`)
+- `SHIBBOLETH_MAP_CUSTOM_MATRIKEL` - map matriculation number (e.g. `urn:oid:1.3.6.1.4.1.25178.1.2.14` or `schacPersonalUniqueCode`)
+- `SHIBBOLETH_MAP_CUSTOM_COURSE_OF_STUDIES` - map subject/course (e.g. `urn:oid:1.3.6.1.4.1.22177.400.1.1.3.5` or `dfnEduPersonFieldOfStudyString`)
+- `SHIBBOLETH_MAP_AFFILIATION` - map affiliation attribute (defaults to `urn:oid:1.3.6.1.4.1.5923.1.1.1.1` or `eduPersonAffiliation`)
+- `SHIBBOLETH_AFFILIATIONS_VERIFIED` - comma-separated list of affiliations considered verified/valid (defaults to `student`)
+
+## Metadata and Setup Workflow
+
+1. **Providing SP Metadata XML**: Host metadata XML under a public HTTPS URL (`https://<domain>/users/auth/saml/metadata`) or deliver XML directly to IdP admins.
+2. **Metadata Requirements**:
+   - **EntityID**: Unique identifier of your SP (e.g. `https://hroot.example.org/shibboleth`)
+   - **ACS URL**: E.g., `https://<host>/users/auth/saml/callback` (HTTP-POST)
+   - **KeyDescriptor**: Public certificate of your SP for signature verification.
+   - **AttributeConsumingService**: List of requested attributes.
 
 ## User Linking Flow
 
