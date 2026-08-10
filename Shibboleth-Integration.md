@@ -32,6 +32,7 @@ The application reads configurations from the `.env` file. Adjust these settings
 *   `SHIBBOLETH_SP_ENTITY_ID` - Your Service Provider (SP) entity ID (e.g. `https://hroot.your-uni.edu/shibboleth`).
 *   `SHIBBOLETH_IDP_ENTITY_ID` - The Identity Provider (IdP) entity ID of your university.
 *   `SHIBBOLETH_IDP_SSO_TARGET_URL` - Target redirection URL of your IdP SSO endpoint.
+*   `SHIBBOLETH_IDP_SLO_TARGET_URL` - Target redirection URL of your IdP Single Logout (SLO) endpoint (optional).
 *   `SHIBBOLETH_CERT_PATH` / `SHIBBOLETH_KEY_PATH` - Paths to the Service Provider certificates used for request encryption.
 *   `OMNIAUTH_FULL_HOST` - The full domain URL (including protocol) matching your metadata.
 
