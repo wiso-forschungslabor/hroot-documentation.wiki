@@ -49,7 +49,20 @@ Ensure `RAILS_MASTER_KEY` and the database variables are set in `.env`, then run
 bin/rails db:migrate
 ```
 
-### 4. Assets & Background Jobs
+### 4. Initial Administrator Account
+Create the initial superuser account interactively using the Rails setup command:
+
+```bash
+bin/rails hroot:create_admin
+```
+
+Follow the interactive prompts to set the administrator's name, email, and password.
+
+> [!TIP]
+> If you need to remove an admin user from the command line later, you can run:
+> `bin/rails "hroot:remove_admin[email@domain.net]"`
+
+### 5. Assets & Background Jobs
 Precompile assets for production and configure the cron schedule for background email/digest queues using the `whenever` gem:
 
 ```bash
@@ -57,7 +70,7 @@ bin/rails assets:precompile
 whenever -w
 ```
 
-### 5. Directory Permissions
+### 6. Directory Permissions
 Set proper read/write permissions for directories where logs, uploads, and active storage items are saved:
 
 ```bash
