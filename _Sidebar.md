@@ -1,3 +1,5 @@
+* [[Home]]
+
 0. Introduction
    1. [[About the hroot project]]
    2. [[Features]]
@@ -7,6 +9,11 @@
 1. [[Installation]]
    1. [[Docker Deployment]]
    2. [[Manual Deployment]]
+      * [[Ruby and the RVM]]
+      * [[MySQL]]
+      * [[Git]]
+      * [[Production server with Phusion Passenger]]
+      * [[Cronjob for background task]]
    3. [[Environment Configuration]]
    4. [[Backup and Maintenance]]
    5. [[Starting a local server and running automated tests]]
@@ -25,7 +32,8 @@
    2. [[Exporting data]]
    3. [[Adding users]]
    4. [[Deleting users]]
-   5. [[More user management]]
+   5. [[Finding duplicate users]]
+   6. [[More user management]]
 
 5. Experiment management
    1. [[Managing Experiments]]
@@ -49,7 +57,6 @@
    3. [[Session reminder emails]]
    4. [[Default locale and date formats]]
    5. [[SMS and Push Notifications]]
-
 
 9. [[Settings]]
    1. [[Shibboleth Integration]]
