@@ -51,22 +51,95 @@ The creation/edit form has a dedicated translation section for all active site l
 
 ---
 
-## 4. Legacy Configuration (File-based)
+## 4. File-based Configuration (`config.customfields`)
 
-For developers, custom fields can still be defined manually in `config/environments/production.rb` if needed:
+Custom fields can also be defined statically in `config/environments/production.rb` (or `development.rb` / `test.rb`) using `config.customfields`:
+
+### Complete Configuration Options
+
+Each custom field definition hash supports the following properties:
+
+- **`name`** (`Symbol` / `String`, required): The internal field identifier (e.g. `:student_id`, `:birthday`). The corresponding database column will be named `custom_<name>`.
+- **`type`** / **`field_type`** (`Symbol` / `String`, required): Field type. Supported values:
+  - `:text` - Free text entry.
+  - `:selection` - Dropdown list where the user picks from defined values.
+  - `:date` - Calendar date selector.
+  - `:boolean`, `:bool`, `:yesno` - Yes/No radio button selection.
+  - `:checkbox`, `:approval` - Single checkbox.
+- **`required`** (`Boolean`, default: `true`): Mandatory during registration. *(Note: hidden fields cannot be required)*.
+- **`hidden`** (`Boolean`, default: `false`): Hidden from participant-facing forms; only visible to admins and experimenters. *(Note: hidden fields cannot be required)*.
+- **`mutable`** (`Boolean`, default: `false` if `required: true`, otherwise controlled by `Settings.users_can_edit_optional_data`): Determines if participants can edit this field in account settings after registration.
+- **`translate`** (`Boolean`, default: `true`): Enables I18n translation lookup for field options and values.
+- **`hint`** (`Boolean`, default: `false`): Renders a localized hint message under the input field (read from I18n key `hints.<name>`).
+- **`show_in_registration`** (`Boolean`, default: `true`): Controls whether the field is rendered on the public registration form.
+- **`fulltext`** (`Boolean`, default: `false`): Enables indexing and full-text search capability for this column in admin user search.
+- **`db_values`** (`Array`, default: `[]`): For `:selection` fields, the list of allowed values stored in the database (integers or strings/symbols).
+- **`store_multiple`** (`Boolean`, default: `false`): For `:selection` fields, enables multiple choice selection (stored as a serialized array). *(Cannot be combined with `other_option`)*.
+- **`other_option`** (`Boolean`, default: `false`): For `:selection` fields, adds a "Sonstiges" / "Other" choice with a free-text input field (`custom_<name>_other`). *(Cannot be combined with `store_multiple`)*.
+- **`regex`** (`String` / `Regexp`, default: `''`): For `:text` fields, validates input string format during registration using regular expression matching (`validates_format_of`).
+- **`on_delete`** (`Symbol`, default: `:keep`): Defines the action taken on custom field data when a participant account is deleted or anonymized:
+  - `:keep` - Keeps the existing value in the database.
+  - `:clear` - Clears (nullifies) the value upon account deletion.
+  - `:clear_and_block` - Clears the value and adds it to the system blacklist (`Blacklist`) to prevent future re-registration with the same value (e.g. for student IDs / matriculation numbers).
+- **`restrict_to_months`** (`Boolean`, default: `false`): For `:date` fields, restricts the datepicker to month + year selection (`YYYY-MM`).
+- **`restrict_to_years`** (`Boolean`, default: `false`): For `:date` fields, restricts the datepicker to year-only selection (`YYYY`).
+- **`filter_search_multiple`** (`Boolean`, default: `false`): For `:selection` fields, allows multi-select filtering in admin participant search filters.
+- **`mode`** (`Symbol`, default: `:default`): Specifies UI/filter rendering mode (e.g., `:dropdown`).
+- **`allow_change_on_reconfirm`** (`Boolean`): Controls whether changing this field is permitted during account re-confirmation.
+- **`nonpublic_value`**: Hidden default value passed during registration when a specific key condition is met.
+- **`active`** / **`archived`** (`Boolean`): Setting `active: false` or `archived: true` disables/archives a static field definition without needing to remove the hash entry from `production.rb`.
+
+### Constraints & Incompatibilities
+
+> [!IMPORTANT]
+> - **`store_multiple` and `other_option` cannot be combined:** Enabling both on a single `:selection` field will raise a runtime error on application boot.
+> - **`hidden` and `required` cannot be combined:** A field cannot be hidden from participants and simultaneously marked as required.
+
+### Example Configuration
 
 ```ruby
 config.customfields = [
-  { type: :text, name: :student_id },
+  # Required text field with regex validation and blacklist on user deletion
+  { 
+    type: :text, 
+    name: :student_id, 
+    required: true, 
+    regex: /\A[0-9]{6,8}\z/,
+    on_delete: :clear_and_block, # :keep, :clear, or :clear_and_block
+    fulltext: true,
+    hint: true
+  },
 
-  # A custom gender field with selection options
-  { type: :selection, name: :gender, db_values: [1, 2, 3] },
+  # Selection field with "Other" free-text input option
+  { 
+    type: :selection, 
+    name: :gender, 
+    db_values: %w[m f o], 
+    other_option: true, # Cannot be combined with store_multiple!
+    translate: true
+  },
 
-  # An optional date field
-  { type: :date, name: :birthday, required: false }
+  # Optional date field restricted to month & year
+  { 
+    type: :date, 
+    name: :begin_of_studies, 
+    required: false, 
+    restrict_to_months: true,
+    mutable: true
+  },
+
+  # Hidden field for admin/experimenter use only
+  { 
+    type: :text, 
+    name: :admin_notes, 
+    hidden: true, 
+    required: false # Hidden fields must never be required!
+  }
 ]
 ```
-To sync the database for file-defined fields, run:
+
+To sync the database schema for file-defined fields, run:
 ```bash
 RAILS_ENV=production bundle exec rake hroot:create_db_fields_for_custom_fields
 ```
+
