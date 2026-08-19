@@ -27,14 +27,55 @@ The application reads configurations from the `.env` file. Adjust these settings
 
 *   `SHIBBOLETH_ENABLED=false` - Enable SAML/Shibboleth login and strategy on boot.
 *   `ENROLLMENT_VERIFICATION_ENABLED=true` - Global switch requiring students to have a valid matriculation proof.
-*   `SHIBBOLETH_USE_DISCOVERY_SERVICE=false` - Set to `true` if you want users to pick their specific home institution from a discovery service (WAYF) list rather than logging into a single fixed university IdP.
-*   `SHIBBOLETH_DS_URL` - Discovery service URL (e.g., `https://wayf.example.com/DFN-AAI/wayf`).
+*   `SHIBBOLETH_DISCOVERY_MODE=embedded` - Discovery mode (`direct`, `embedded`, or `redirect`). See details below.
+*   `SHIBBOLETH_DS_URL` - Discovery service URL (used when `SHIBBOLETH_DISCOVERY_MODE=redirect`).
 *   `SHIBBOLETH_SP_ENTITY_ID` - Your Service Provider (SP) entity ID (e.g. `https://hroot.your-uni.edu/shibboleth`).
-*   `SHIBBOLETH_IDP_ENTITY_ID` - The Identity Provider (IdP) entity ID of your university.
+*   `SHIBBOLETH_IDP_ENTITY_ID` - The Identity Provider (IdP) entity ID of your home university.
+*   `SHIBBOLETH_PREFERRED_IDP_NAME` - Display name of your primary institution (e.g., `Universität Hamburg`).
 *   `SHIBBOLETH_IDP_SSO_TARGET_URL` - Target redirection URL of your IdP SSO endpoint.
 *   `SHIBBOLETH_IDP_SLO_TARGET_URL` - Target redirection URL of your IdP Single Logout (SLO) endpoint (optional).
-*   `SHIBBOLETH_CERT_PATH` / `SHIBBOLETH_KEY_PATH` - Paths to the Service Provider certificates used for request encryption.
-*   `OMNIAUTH_FULL_HOST` - The full domain URL (including protocol) matching your metadata.
+*   `SHIBBOLETH_CERT_PATH` / `SHIBBOLETH_KEY_PATH` - Paths to the Service Provider certificates used for request signing and decryption.
+*   `SHIBBOLETH_IDP_CERT_PATH` / `SHIBBOLETH_IDP_METADATA_URL` - Certificate or metadata XML URL for verifying the IdP.
+*   `OMNIAUTH_FULL_HOST` - The full domain URL (including protocol) matching your registered SP metadata.
+
+---
+
+## Discovery Service Modes (`SHIBBOLETH_DISCOVERY_MODE`)
+
+Hroot supports three discovery service modes to control how users choose their Identity Provider (IdP):
+
+### 1. `direct` — Single Institution / Dedicated IdP
+* **Use Case:** Your hroot instance is strictly dedicated to a single university or organisation.
+* **Behavior:** No institution selection step. Clicking **"Login via Shibboleth"** immediately redirects to the configured `SHIBBOLETH_IDP_SSO_TARGET_URL`.
+* **Required Configuration:**
+  ```bash
+  SHIBBOLETH_DISCOVERY_MODE=direct
+  SHIBBOLETH_IDP_ENTITY_ID=https://idp.example.com/shibboleth
+  SHIBBOLETH_IDP_SSO_TARGET_URL=https://idp.example.com/idp/profile/SAML2/Redirect/SSO
+  SHIBBOLETH_IDP_CERT_PATH=/rails/certs/idp-cert.pem # or SHIBBOLETH_IDP_METADATA_URL
+  ```
+
+### 2. `embedded` — SeamlessAccess / In-Page Search (Default)
+* **Use Case:** Your institution participates in DFN-AAI or eduGAIN, and you want participants from other partner universities to be able to log in without leaving the page.
+* **Behavior:** Embeds an interactive institution search widget directly on the hroot login page. Users can search and select any university in the federation. Your configured home institution is prominently displayed at the top for one-click access.
+* **Required Configuration:**
+  ```bash
+  SHIBBOLETH_DISCOVERY_MODE=embedded
+  SHIBBOLETH_IDP_ENTITY_ID=https://login.uni-hamburg.de/idp/shibboleth
+  SHIBBOLETH_PREFERRED_IDP_NAME=Universität Hamburg
+  ```
+
+### 3. `redirect` — Central Federation WAYF (e.g. DFN-AAI Discovery Service)
+* **Use Case:** Classic federation setup delegating the institution selection to a centralized discovery service.
+* **Behavior:** The user is redirected to the central federation discovery page (WAYF), selects their university, and is then forwarded to their IdP.
+* **Required Configuration:**
+  ```bash
+  SHIBBOLETH_DISCOVERY_MODE=redirect
+  # DFN Production Federation:
+  SHIBBOLETH_DS_URL=https://wayf.aai.dfn.de/DFN-AAI/wayf
+  # Or DFN Test Federation:
+  # SHIBBOLETH_DS_URL=https://wayf.aai.dfn.de/DFN-AAI-Test/wayf
+  ```
 
 ---
 

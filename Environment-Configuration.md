@@ -86,19 +86,22 @@ Prevent spam registrations on public sign-up pages using hCaptcha.
 
 ##  Shibboleth (SAML SSO) & Verification
 
-Integrates university-wide Single Sign-On and auto-verification.
+Integrates university-wide Single Sign-On and auto-verification. For an in-depth guide on the discovery modes and attribute mappings, see [Shibboleth-Integration](Shibboleth-Integration.md).
 
 | Variable | Default / Example | Description |
 | :--- | :--- | :--- |
 | `SHIBBOLETH_ENABLED` | `false` | Set to `true` to enable Shibboleth integration. |
 | `ENROLLMENT_VERIFICATION_ENABLED`| `true` | Requires participants to be verified (via Shibboleth or upload) before registering. |
-| `SHIBBOLETH_USE_DISCOVERY_SERVICE`| `false` | Use a discovery service (WAYF) for multiple home institutions. |
-| `SHIBBOLETH_DS_URL` | *(empty)* | Discovery service URL. |
+| `SHIBBOLETH_DISCOVERY_MODE` | `embedded` | Discovery mode: `direct` (single IdP), `embedded` (in-page search), `redirect` (WAYF). |
+| `SHIBBOLETH_DS_URL` | *(empty)* | Discovery service URL (used when `SHIBBOLETH_DISCOVERY_MODE=redirect`). |
 | `SHIBBOLETH_SP_ENTITY_ID`| *(URL)* | Your Service Provider Entity ID. |
-| `SHIBBOLETH_IDP_ENTITY_ID`| *(URL)* | Your Identity Provider Entity ID. |
+| `SHIBBOLETH_IDP_ENTITY_ID`| *(URL)* | Your Identity Provider Entity ID (primary/default institution). |
+| `SHIBBOLETH_PREFERRED_IDP_NAME` | `Universität Hamburg` | Preferred institution display name in embedded discovery. |
 | `SHIBBOLETH_IDP_SSO_TARGET_URL`| *(URL)* | Redirection endpoint for SAML authentication request. |
-| `SHIBBOLETH_CERT_PATH` | `/certs/sp-cert.pem` | Absolute path to the SP certificate file. |
-| `SHIBBOLETH_KEY_PATH` | `/certs/sp-key.pem` | Absolute path to the SP private key file. |
+| `SHIBBOLETH_IDP_SLO_TARGET_URL`| *(URL)* | Single Logout (SLO) endpoint of the IdP (optional). |
+| `SHIBBOLETH_CERT_PATH` | `/rails/certs/sp-cert.pem` | Absolute path to the SP certificate file. |
+| `SHIBBOLETH_KEY_PATH` | `/rails/certs/sp-key.pem` | Absolute path to the SP private key file. |
+| `SHIBBOLETH_IDP_CERT_PATH` | `/rails/certs/idp-cert.pem` | Absolute path to the IdP certificate file (optional). |
 | `OMNIAUTH_FULL_HOST` | *(URL)* | Callback base URL (usually matches APP_PROTOCOL + APP_DOMAIN). |
 
 ---
