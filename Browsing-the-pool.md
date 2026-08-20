@@ -26,7 +26,7 @@ However, most of the time you will search for a specific set of users which can 
 - _Role_: Allows you to select only users of a specific role (poolmember, experimenter, admin)
 - _No show count_: Select users with a No-Show-count larger (or smaller) than a given value
 -  _Participation count_: Select users with a participation count larger or smaller than a given value.
--  _Deleted users_: Show or hide users marked as deleted (see todo link for more information about deleting users). Deleted users are hidden by default.
+-  _Deleted users_: Show or hide users marked as deleted (see [[Deleting users]] for more information about deleting users). Deleted users are hidden by default.
 -  _Tags_: Find users, who have participated in experiments with a given tag (example: find all users who have participated in a public good game in the past)
 -  _Experiments_: You can find users based on their association with some specific experiments.
 -  _Import_: This filter applies only to installations where the user data was imported from an orsee system - in this case you can find users, who were imported but didn't finish the activation step, which is necessary after importing users.
