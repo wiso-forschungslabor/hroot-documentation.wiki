@@ -39,7 +39,7 @@ However, most of the time you will search for a specific set of users which can 
 - _Experience_: When signing up, users are asked if they have previous experience with economic experiments. You can use this filter to select users who ansered yes/no to this question. This filter does not take into account any experiment participation data stored in hroot (so even if the user answered _No_ on signup, he now might have gained experiment experience).
 - _Languages_: Select users by language experience.
 - _Course of studies_: Select user by course of studies
-- _Degree_: Select users by todo angestrebtem degree
+- _Degree_: Select users by targeted degree
 
 You will find many of these filters again on the "Assign participants" page, where you can select users for an experiment. When you change the filter settings, make sure you click on the blue button "Search and update result" to apply the new filter settings.
 Next to the button you can see the size of the subset of users selected by your filter settings. To disable a filter, click on the little cross on the upper left of a filter box and update the result.
