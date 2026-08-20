@@ -40,7 +40,7 @@ Many of the emails in hroot can be configured (invitation emails, reminder email
 
 In the current version of hroot, we have included a mechanism to extend the database with your own field. We currently support text fields, selection fields (1 of n / n of m value selection) and date fields. The use of the custom fields requires quite a bit of configuration mainly due to internationalization. Currently this feature is not very sophisticated, but it's a start, and we will improve it over time.
 
-Many of the fields which are included in the base version of hroot are already using this mechansmm, so it is also easy to remove fields you don't need. We have chosen the current field set, as it is the field set which orsee used.
+Many of the fields which are included in the base version of hroot are already using this mechanism, so it is also easy to remove fields you don't need. We have chosen the current field set, as it is the field set which orsee used.
 
 ### File uploads
 
