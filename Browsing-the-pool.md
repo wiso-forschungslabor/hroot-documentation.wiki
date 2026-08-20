@@ -7,9 +7,6 @@ In a typical installation you will see the following columns of the user list:
 - Full name
 - role (user=pool member, experimenter, admin)
 - email address
-- course of studies
-- gender
-- begin of studies
 - date of creation
 - number of times the user didn't show up to a session
 - number of successful participations. 
