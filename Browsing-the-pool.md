@@ -7,9 +7,6 @@ In a typical installation you will see the following columns of the user list:
 - Full name
 - role (user=pool member, experimenter, admin)
 - email address
-- course of studies
-- gender
-- begin of studies
 - date of creation
 - number of times the user didn't show up to a session
 - number of successful participations. 
@@ -20,7 +17,7 @@ To sort by a specific column, click on the column header. Click twice to reverse
 
 ### Filters
 
-However, most of the time you will search for a specific set of users which can be selected using the search filters on top. Click on one of the blue links to aktivate a specific filter. Here is a list of filter options:
+However, most of the time you will search for a specific set of users which can be selected using the search filters on top. Click on one of the blue links to aktivate a specific filter. Here is a list of filter options. Note that all custom fields you create will flexibly be available to use for filtering:
 
 - _Full text_: Allows you to search full text in first name, last name or email address
 - _Role_: Allows you to select only users of a specific role (poolmember, experimenter, admin)
