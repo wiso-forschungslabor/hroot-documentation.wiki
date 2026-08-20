@@ -1,4 +1,4 @@
-It is time to explain some concepts to give you a broad view of different parts of the system. This page aims at giving you an overview of where to look and what to expect. You can find more detailed information to some of the topics in later chapters. It might be convenient to have a local copy of the code to navigate through it, see [[Getting the source, Gem installation and database setup]] to learn how to clone your github fork.
+It is time to explain some concepts to give you a broad view of different parts of the system. This page aims at giving you an overview of where to look and what to expect. You can find more detailed information to some of the topics in later chapters. It might be convenient to have a local copy of the code to navigate through it, see [[Manual Deployment]] to learn how to set up your environment.
 
 ## Rails concepts
 

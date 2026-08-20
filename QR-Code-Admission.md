@@ -24,9 +24,9 @@ To utilize QR-Code Admission, configure the following settings in your Experimen
 
 *   **Admission Type**: Set to `qr_code`.
 *   **Notification Reminders**:
-    *   Under experiment settings, enable **QR-Einlass-Hinweise für Teilnehmer** (QR check-in notices).
-    *   Configure **QR-Einlass-Erinnerung via Push und/oder SMS** to automatically dispatch the QR codes via push notifications or SMS gateway a set duration before the session begins.
+    *   Under experiment settings, enable **QR Check-in Notices for Participants**.
+    *   Configure **QR Admission Reminder via Push/SMS** to automatically dispatch the QR codes via push notifications or SMS gateway a set duration before the session begins.
 *   **Location Seat Layout**:
-    *   Ensure the assigned **Location (Raum/Standort)** in Site Settings has a list of active seat numbers or seat ranges defined, so the dynamic seat allocator can assign seats sequentially without duplicates.
+    *   Ensure the assigned **Location** in Site Settings has a list of active seat numbers or seat ranges defined, so the dynamic seat allocator can assign seats sequentially without duplicates.
 *   **Permissions**:
     *   The scanner page requires camera access permissions in the browser of the tablet or mobile device being used at the door.

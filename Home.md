@@ -9,17 +9,24 @@ Welcome to the documentation for **hroot** (Hamburg Registration and Organizatio
 
 0. Introduction
    1. [[About the hroot project]]
-   2. [[Some terms and concepts in hroot]]
-   3. [[Software project overview]]
+   2. [[Features]]
+   3. [[Some terms and concepts in hroot]]
+   4. [[Software project overview]]
 
 1. [[Installation]]
-   1. [[Getting the source, Gem installation and database setup]]
-   2. [[Starting a local server and running automated tests]]
-   3. [[Basic configuration]]
-   4. [[Language configuration and timezone]]
-   5. [[Production server with Phusion Passenger]]
-   6. [[Cronjob for background task]]
-   7. [[Custom field definitions]]
+   1. [[Docker Deployment]]
+   2. [[Manual Deployment]]
+      * [[Ruby and the RVM]]
+      * [[MySQL]]
+      * [[Git]]
+      * [[Production server with Phusion Passenger]]
+      * [[Cronjob for background task]]
+   3. [[Environment Configuration]]
+   4. [[Backup and Maintenance]]
+   5. [[Starting a local server and running automated tests]]
+   6. [[Basic configuration]]
+   7. [[Language configuration and timezone]]
+   8. [[Custom field definitions]]
 
 2. [[Updating an existing installation]]
 
@@ -32,7 +39,8 @@ Welcome to the documentation for **hroot** (Hamburg Registration and Organizatio
    2. [[Exporting data]]
    3. [[Adding users]]
    4. [[Deleting users]]
-   5. [[More user management]]
+   5. [[Finding duplicate users]]
+   6. [[More user management]]
 
 5. Experiment management
    1. [[Managing Experiments]]
@@ -41,24 +49,28 @@ Welcome to the documentation for **hroot** (Hamburg Registration and Organizatio
    4. [[Inviting participants]]
    5. [[Session management]]
    6. [[Waiting list]]
-   7. [[Online Surveys and Completion Links]]
-   8. [[Invitations Scheduling and Digests]]
+   7. [[Invitations Scheduling and Digests]]
 
-6. [[Calendar]]
+6. [[Entrance]]
+   1. [[QR Code Admission]]
+   2. [[Online Waiting Room]]
+   3. [[Online Surveys and Completion Links]]
 
-7. [[Sending messages]]
+7. [[Calendar]]
+
+8. [[Sending messages]]
    1. [[Invitation emails]]
    2. [[Confirmation emails]]
    3. [[Session reminder emails]]
    4. [[Default locale and date formats]]
    5. [[SMS and Push Notifications]]
 
-8. [[Settings]]
+9. [[Settings]]
    1. [[Shibboleth Integration]]
    2. [[Kimai Integration]]
 
-9. [[Staff Scheduling]]
+10. [[Staff Management]]
 
-10. [[Flexible Payment System and Finances]]
+11. [[Finance]]
 
-11. [[Pools Management]]
+12. [[Pools Management]]

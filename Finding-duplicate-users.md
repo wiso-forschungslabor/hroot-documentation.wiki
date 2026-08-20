@@ -6,8 +6,8 @@ In `hroot`, administrators can identify and manage duplicate participant profile
 ## 1. Where to Access Duplicate Search
 
 There are two primary locations in `hroot` to manage duplicates:
-1.  **Duplicate Accounts Tab:** Navigate to **Site Settings > Duplicate Accounts (Doubletten-Prüfung)** in the administration menu. This displays a list of active accounts matching the primary duplicate parameters.
-2.  **User Search Filters:** Go to **User Management (Teilnehmerverwaltung)**. In the filter sidebar under the **Duplicates (Doubletten)** section, check the respective options to filter the user list directly.
+1.  **Duplicate Accounts Tab:** Navigate to **Site Settings > Duplicate Accounts** in the administration menu. This displays a list of active accounts matching the primary duplicate parameters.
+2.  **User Search Filters:** Go to **User Management**. In the filter sidebar under the **Duplicates** section, check the respective options to filter the user list directly.
 
 ---
 

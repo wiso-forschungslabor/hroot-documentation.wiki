@@ -142,28 +142,28 @@ Sessions can be deleted only when there are no participants signed up for it and
 
 Starting with version 4.0, `hroot` allows creating and managing multiple sessions in bulk using the **Batch Session** features.
 
-### 1. Batch Session Creation (Batch-Sessions anlegen)
+### 1. Batch Session Creation
 
-Experimenters can quickly instantiate and configure multiple sessions at once by navigating to the experiment's sessions tab and clicking **Batch-Sessions anlegen / Batch New Session** (`sessions/batch_new`).
+Experimenters can quickly instantiate and configure multiple sessions at once by navigating to the experiment's sessions tab and clicking **Batch New Session** (`sessions/batch_new`).
 
 #### Interactive Input Grid
 The interface provides a dynamic grid/table where rows representing individual sessions can be added or manipulated:
-*   **Session hinzufügen**: Adds a new session row to the table.
+*   **Add Session**: Adds a new session row to the table.
 *   **Fields per Row**:
-    *   **Datum / Date**: The date of the session.
-    *   **Uhrzeit / Time**: The start time of the session.
+    *   **Date**: The date of the session.
+    *   **Time**: The start time of the session.
     *   **Treatment**: Lists all treatments configured for the experiment. Each treatment has a checkbox to enable it for this session and a number input for the target participant count. If multiple treatments are checked, the system automatically distributes the total needed participants among them (adjustable manually).
-    *   **Kategorie / Category**: Only relevant for **Mix & Match** group sign-up mode (participants must register for exactly one session from each category).
-    *   **Token-Quelle / Token source**: Choose the participant token source. If set to **upload**, a file upload input appears to attach the token file directly to that row.
+    *   **Category**: Only relevant for **Mix & Match** group sign-up mode (participants must register for exactly one session from each category).
+    *   **Token Source**: Choose the participant token source. If set to **upload**, a file upload input appears to attach the token file directly to that row.
 
 #### Selection and Grouping
 Sessions in the grid can be grouped together using the checkboxes on the left:
-*   **Markierte gruppieren / Group Selected**: Groups the checked sessions into a `SessionGroup` (assigned a distinct background color and group badge like *Gruppe 1*, *Gruppe 2*, etc.).
-*   **Gruppierung aufheben / Ungroup Selected**: Removes the grouping mapping for the checked sessions.
-*   **Markierte löschen / Delete Selected**: Removes the selected rows from the batch creation list.
+*   **Group Selected**: Groups the checked sessions into a `SessionGroup` (assigned a distinct background color and group badge like *Group 1*, *Group 2*, etc.).
+*   **Ungroup Selected**: Removes the grouping mapping for the checked sessions.
+*   **Delete Selected**: Removes the selected rows from the batch creation list.
 
-#### Bulk Edit Modal (Werte anpassen)
-To quickly apply identical settings to multiple sessions in the grid, check the sessions and click **Werte anpassen (Bulk Edit)**. This opens a modal to specify:
+#### Bulk Edit Modal
+To quickly apply identical settings to multiple sessions in the grid, check the sessions and click **Bulk Edit**. This opens a modal to specify:
 *   **Location**: Predefined venue/room for the selected sessions.
 *   **Duration**: Length of the sessions in minutes.
 *   **Needed & Reserve**: Total target and reserve participant counts.
@@ -171,7 +171,7 @@ To quickly apply identical settings to multiple sessions in the grid, check the 
 *   **Setup/Teardown Times**: Pre-session and post-session staff prep times.
 *   **Bulk Treatment Allocation**: Enable specific treatments and distribute count splits across the selected sessions simultaneously.
 
-Once finalized, clicking **Batch speichern** verifies all sessions, checks for room collisions, and creates the sessions in bulk.
+Once finalized, clicking **Save Batch** verifies all sessions, checks for room collisions, and creates the sessions in bulk.
 
 ### 2. Bulk Updates in Session Lists
 

@@ -1,20 +1,21 @@
-*   [Task Management (Aufgabenverwaltung)](#1-task-management-aufgabenverwaltung)
-    *   [Global Task Templates](#11-global-task-templates)
-    *   [Experiment-specific Tasks](#12-experiment-specific-tasks)
-    *   [Tasks on the Dashboard](#13-tasks-on-the-dashboard)
-*   [Staff Availabilities (Einsatzverfügbarkeit)](#2-staff-availabilities-einsatzverfuegbarkeit)
-    *   [Recurring & One-Time Availabilities](#21-recurring--one-time-availabilities)
-    *   [Calendar Integration](#22-calendar-integration)
-*   [Two-Factor Authentication (2FA)](#3-two-factor-authentication-2fa)
-    *   [Enabling 2FA](#31-enabling-2fa)
-    *   [Resetting 2FA Tokens](#32-resetting-2fa-tokens)
-*   [Kimai Absence & Vacation Synchronization](#4-kimai-absence--vacation-synchronization)
-    *   [Absence Sync Workflow](#41-absence-sync-workflow)
-    *   [Calendar Display](#42-calendar-display)
+*   [1. Task Management](#1-task-management)
+    *   [1.1. Global Task Templates](#11-global-task-templates)
+    *   [1.2. Experiment-specific Tasks](#12-experiment-specific-tasks)
+    *   [1.3. Tasks on the Dashboard](#13-tasks-on-the-dashboard)
+    *   [1.4. Permissions & Delegation](#14-permissions--delegation)
+*   [2. Staff Availabilities](#2-staff-availabilities)
+    *   [2.1. Recurring & One-Time Availabilities](#21-recurring--one-time-availabilities)
+    *   [2.2. Calendar Integration](#22-calendar-integration)
+*   [3. Two-Factor Authentication (2FA)](#3-two-factor-authentication-2fa)
+    *   [3.1. Enabling 2FA](#31-enabling-2fa)
+    *   [3.2. Resetting 2FA Tokens](#32-resetting-2fa-tokens)
+*   [4. Kimai Absence & Vacation Synchronization](#4-kimai-absence--vacation-synchronization)
+    *   [4.1. Absence Sync Workflow](#41-absence-sync-workflow)
+    *   [4.2. Calendar Display](#42-calendar-display)
 
 ---
 
-## 1. Task Management (Aufgabenverwaltung)
+## 1. Task Management
 
 hroot provides a powerful task management workflow to automate checklists and track responsibilities before, during, and after experiments.
 
@@ -37,9 +38,14 @@ Assigned tasks are dynamically integrated into the administrator/staff dashboard
 - **Gantt / Timeline View**: Visualizes session timelines alongside task deadlines. Highlights overdue tasks with warnings.
 - **Quick Actions**: Allows completing or editing tasks directly from the dashboard views.
 
+### 1.4. Permissions & Delegation
+* **Creating & Delegating**: Any standard Administrator can create tasks and delegate them to any active team member.
+* **Editing Scope**: Standard Administrators can view all tasks across the system, and can edit, update status, or delete tasks that they created (`created_by`) or that are assigned to them (`assigned_to`).
+* **Full Task Governance**: Banking-Administrators have full administrative authority to edit, reassign, or delete any task in the system, even if created by and assigned to other team members.
+
 ---
 
-## 2. Staff Availabilities (Einsatzverfügbarkeit)
+## 2. Staff Availabilities
 
 To coordinate session scheduling with staff members (experimenters, observers, supervisors), hroot tracks individual availability.
 
@@ -48,6 +54,7 @@ Staff members can manage their availability directly in their profile settings:
 - **Recurring Slots**: Weekly repeating times when they are generally available (e.g. every Wednesday 10:00 - 14:00).
 - **One-Time Slots**: Specific date-and-time overrides for individual weeks.
 - **Confirmation Flow**: Staff must confirm their availability week-by-week. If required weeks are unconfirmed, a warning indicator is shown.
+- **Permissions**: Standard Administrators can view and edit only their **own** working times. Banking-Administrators have full access to view, edit, and configure availabilities and exception dates for **all** staff members.
 
 ### 2.2. Calendar Integration
 - **Availabilities Overlay**: Administrators can toggle "Show availabilities" in the calendar view. Available staff members are listed directly next to scheduled sessions, allowing simple drag-and-drop shift assignment.

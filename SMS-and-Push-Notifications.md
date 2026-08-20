@@ -98,17 +98,17 @@ If you do not want to set up an alias/subdomain, you can expose the gateway on a
 
 To send SMS messages using either Server Option A or B, you must pair an Android smartphone:
 1. **Install App**: Install the official **Android SMS Gateway** app on your Android device (available via Play Store or https://sms-gate.app/).
-2. **Kopplung vorbereiten**:
-   * Definiere in der `.env`-Datei die `SMS_GATEWAY_API_URL` (die URL deines Gateway-Servers) und den `SMS_GATEWAY_PRIVATE_TOKEN` (ein selbst gewähltes, sicheres Kennwort zur Kopplung).
-3. **App einrichten**:
-   * Öffne die App auf dem Android-Gerät, navigiere zu *Settings* -> *Cloud server*.
-   * Trage dort dieselbe **API URL** und den **Private Token** ein, die du in der `.env` definiert hast.
-4. **API-Zugangsdaten in hroot eintragen**:
-   * Nach der erfolgreichen Verbindung der App generiert das System Zugangsdaten für den API-Versand.
-   * Trage diesen Benutzernamen und das Passwort in deine `.env`-Datei als `SMS_GATEWAY_API_USERNAME` und `SMS_GATEWAY_API_PASSWORD` ein.
-5. **Verbindungsstatus prüfen**:
-   * Gehe im hroot-Admin-Bereich auf **Optionen > Kommunikation**.
-   * Direkt über dem Test-SMS-Formular wird dir der aktuelle Live-Verbindungsstatus des Smartphones (Online/Offline, Gerätename und Zeitpunkt der letzten Aktivität) angezeigt.
+2. **Prepare Pairing**:
+   * Define `SMS_GATEWAY_API_URL` (the URL of your gateway server) and `SMS_GATEWAY_PRIVATE_TOKEN` (a secure secret token of your choice used for pairing) in your `.env` file.
+3. **Configure App**:
+   * Open the app on your Android device, navigate to *Settings* -> *Cloud server*.
+   * Enter the exact same **API URL** and **Private Token** that you configured in `.env`.
+4. **Enter API Credentials in hroot**:
+   * Once the app connects successfully, the system generates API credentials for message dispatch.
+   * Add this username and password to your `.env` file as `SMS_GATEWAY_API_USERNAME` and `SMS_GATEWAY_API_PASSWORD`.
+5. **Check Connection Status**:
+   * In the `hroot` administration panel, go to **Site Settings > Communication** (`/options/communication`).
+   * Directly above the test SMS form, you will see the live connection status of your smartphone (Online/Offline, device name, and last seen timestamp).
 
 ---
 

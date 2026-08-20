@@ -3,13 +3,13 @@
 *   [Experimenter privileges](#experimenter-privileges)
 *   [Reserving locations for an experiment](#reserving-locations-for-an-experiment)
 *   [1. Experiment-Level Settings & Inheritance](#1-experiment-level-settings--inheritance)
-*   [2. Ablaufpläne (Procedures & Versions)](#2-ablaufplaene-procedures--versions)
-*   [3. Projektschritte (Phasen & Aufgaben)](#3-projektschritte-phasen--aufgaben)
-*   [4. Laborbericht (Labreport / Experiment Reporting)](#4-laborbericht-labreport--experiment-reporting)
-*   [5. Team Assignment (Sitzungs-Experimentatoren)](#5-team-assignment-sitzungs-experimentatoren)
+*   [2. Procedures & Versions](#2-procedures--versions)
+*   [3. Project Steps (Phases & Tasks)](#3-project-steps-phases--tasks)
+*   [4. Lab Reports & Reporting](#4-lab-reports--reporting)
+*   [5. Session Team Assignment](#5-session-team-assignment)
 *   [6. Treatment-Management & Reporting](#6-treatment-management--reporting)
 *   [7. Auto-Assignment (Automatch) & Saved Filters](#7-auto-assignment-automatch--saved-filters)
-*   [8. Grouped and Coupled Sessions (Sitzungsgruppen)](#8-grouped-and-coupled-sessions-sitzungsgruppen)
+*   [8. Grouped and Coupled Sessions](#8-grouped-and-coupled-sessions)
 
 ---
 
@@ -118,7 +118,7 @@ The system enforces granular access controls based on the following assigned rig
    - **Effect**: Allows managing the invitation emails configuration, triggering manual invitation runs, setting invitation batch size thresholds, and editing the invitation/confirmation email templates.
 
 9. **manage procedures (`manage_procedures`)**
-   - **Effect**: Allows managing Ablaufpläne (procedures), creating new drafts, uploading procedure assets/images, and publishing procedure versions.
+   - **Effect**: Allows managing procedures, creating new drafts, uploading procedure assets/images, and publishing procedure versions.
 
 The very flexible rights management system ensures that on one hand all needed actions can be performed, while on the other hand protecting participant privacy by restricting access to personal identifying data to only authorized experimenters.
 
@@ -142,40 +142,40 @@ Settings defined at the **Experiment level** act as default configurations that 
 
 ### Experiment Auto-Close
 Experimenters can automate the closing of experiment registrations:
-*   **Enable Auto-Close (Experimentanmeldung automatisch schließen)**: Toggle option in experiment settings.
+*   **Enable Auto-Close**: Toggle option in experiment settings.
 *   **Threshold (%)**: Specify a threshold percentage. The system will automatically close registrations for all sessions (marking them closed and turning off auto-open queues) once the number of registered/confirmed participants exceeds the required treatment target by the specified threshold percent (e.g. 10% more than needed).
 
 ---
 
-## 2. Ablaufpläne (Procedures & Versions)
+## 2. Procedures & Versions
 
-Experimenters can define **Procedures (Ablaufpläne)** detailing exact steps or protocols to follow during session execution.
+Experimenters can define **Procedures** detailing exact steps or protocols to follow during session execution.
 - **Procedure Versions**: Every publish action creates a new immutable version of the procedure.
 - **Diff Comparison**: Experimenters can view a line-by-line diff comparison between different procedure versions to track changes.
 - **Session Cloning**: Procedures can be cloned/copied to specific sessions and reset if needed.
 
 ---
 
-## 3. Projektschritte (Phasen & Aufgaben)
+## 3. Project Steps (Phases & Tasks)
 
-Under the **Laufende Experimente (Running Experiments)** dashboard and the experiment's planning tab, researchers can define structured project steps:
-- **Phasen (Phases)**: High-level stages of the experiment (e.g. preparation, execution, post-processing).
-- **Aufgaben (Tasks / Task Templates)**: Standardized task definitions assigned to phases. These can be defined globally as templates or created specifically for a single experiment.
-- **Sessionspezifische Aufgaben (Session-specific Tasks)**: Sub-tasks linked directly to a single experimental session, ensuring that all session-specific preparation or cleanup duties are performed and tracked.
+Under the **Running Experiments** dashboard and the experiment's planning tab, researchers can define structured project steps:
+- **Phases**: High-level stages of the experiment (e.g. preparation, execution, post-processing).
+- **Tasks & Task Templates**: Standardized task definitions assigned to phases. These can be defined globally as templates or created specifically for a single experiment.
+- **Session-specific Tasks**: Sub-tasks linked directly to a single experimental session, ensuring that all session-specific preparation or cleanup duties are performed and tracked.
 - **Task Buckets & Project Templates**: Selecting a project template filters the visible task buckets to only show relevant phases. If a template is changed, the system ensures that buckets containing active tasks remain visible.
-- **Füllungsstatus (Recruitment Progress)**: Displays real-time metrics showing the number of enrolled subjects versus the target capacity, the number of future sessions, and completed sessions.
+- **Recruitment Progress**: Displays real-time metrics showing the number of enrolled subjects versus the target capacity, the number of future sessions, and completed sessions.
 
 ---
 
-## 4. Laborbericht (Labreport / Experiment Reporting)
+## 4. Lab Reports & Reporting
 
-The **Laborbericht (Labreport)** tab aggregates key scientific and execution metrics after a session or experiment is complete.
+The **Lab Report** tab aggregates key scientific and execution metrics after a session or experiment is complete.
 - **Session Metrics**: Tracks session duration, delays, and remarks.
-- **Field Observations**: Allows logging technical problems, payout increases, early payouts, vandalism (Schmierereien), and meeting points.
+- **Field Observations**: Allows logging technical problems, payout increases, early payouts, vandalism/graffiti, and meeting points.
 - **Team Roles & Verification**: Logs which experimenters were responsible for executing the session (`paid_by`/`counted_by` and `attended_started`), requiring explicit verification.
 - **Email Dispatch**: The laboratory report is **not** sent automatically. Instead, experimenters or administrators must manually trigger the dispatch by clicking the **Send Email** button. The report is then compiled and sent directly to the email address of the triggering administrator/experimenter (confirming the payout details, cash transactions, and logged tasks).
-- **Usability Status (Verwertbar / Usable - "V")**:
-  *   Experimenters can mark individual participant data as scientifically **usable (verwertbar)**. This is represented by a checkbox on the session participants list.
+- **Usability Status (Usable - "V")**:
+  *   Experimenters can mark individual participant data as scientifically **usable**. This is represented by a checkbox on the session participants list.
   *   *Rules*: A participation can only be marked as usable if the user actually showed up and participated (cannot be usable if marked as no-show).
   *   *Metrics*: The user's total count of usable participations is tracked on their profile (`usable_count`).
   *   *Warnings*: If the total number of participated subjects differs from the number of usable subjects, the report displays a warning note indicating the mismatch.
@@ -185,7 +185,7 @@ The **Laborbericht (Labreport)** tab aggregates key scientific and execution met
 
 ---
 
-## 5. Team Assignment (Sitzungs-Experimentatoren)
+## 5. Session Team Assignment
 
 In addition to global experiment privileges, researchers can assign specific roles to team members on a per-session basis via the **Team Assignment** popup:
 - **Roles**: Administrator, Supervisor, Logic Controller, Observer, or custom roles.
@@ -211,9 +211,9 @@ To automate participant recruitment, researchers can use **Automatch**:
 
 ---
 
-## 8. Grouped and Coupled Sessions (Sitzungsgruppen)
+## 8. Grouped and Coupled Sessions
 
 When multiple sessions are grouped together (`SessionGroup`), administrators can set one of three signup modes:
-1. **Randomized (Zufallszuordnung)**: The participant signs up for the group and is randomized to exactly one session that has open slots.
-2. **All (Kopplung / Gekoppelte Sitzungen)**: The participant registering for the group must attend all sessions within the group (useful for multi-part studies).
+1. **Randomized**: The participant signs up for the group and is randomized to exactly one session that has open slots.
+2. **Coupled / All Sessions**: The participant registering for the group must attend all sessions within the group (useful for multi-part studies).
 3. **Choose One Per Category (Mix & Match)**: The sessions in the group are split into categories (defined by the `category` attribute on sessions, e.g. "Part 1", "Part 2"). The participant selects exactly one session from each category within the group.

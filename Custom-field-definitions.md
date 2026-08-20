@@ -38,7 +38,7 @@ When adding or editing a custom field (`options/custom_fields/new`), you can con
 - **Translate Values**: Activates multi-language translation lookup for labels, headers, and option values.
 - **Blacklist on User Deletion**: When a user account is deleted/anonymized, clears the field value and adds it to the system `Blacklist` table to prevent future re-registration with the same value (useful for matriculation numbers).
 
-#### Conditional Display & Requirement Rules (Bedingte Sichtbarkeit)
+#### Conditional Display & Requirement Rules
 Admins can define dynamic display and requirement conditions so a field is only shown/required when another user field satisfies a rule:
 - **Condition Field** (`condition_field`): Pick any user field to depend on — including **standard fields** (`email`, `firstname`, `lastname`, `phone`, `secondary_email`, `shibboleth_id`) or **custom fields** (`institution`, `matrikel`, `gender`, `degree`, etc.).
 - **Condition Operator** (`condition_operator`):

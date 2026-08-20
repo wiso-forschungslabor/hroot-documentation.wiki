@@ -42,23 +42,23 @@ The export to file option will result in a file containing more information than
 
 The first column of the participant list displays information and warning icons indicating the status of the user's account or verification:
 
-*   💬 **Comment Bubble (Sprechblase)**: Indicates that a comment or note is attached to this user profile. Hovering over the icon displays the text.
-*   ✉️ **Envelope (Briefumschlag)**: Signals that this user has been sent an invitation email. *(Note: This status might be cleared when using "Invite all users" bulk functions, so the icon may sometimes be missing even if invited).*
-*   🚩 **Flag (Flagge)**: Indicates that a reminder email has been sent to the user.
-*   ⚠️ **Exclamation Mark (Ausrufezeichen / Warnung)**: Represents a potential duplicate account:
+*   💬 **Comment Bubble**: Indicates that a comment or note is attached to this user profile. Hovering over the icon displays the text.
+*   ✉️ **Envelope**: Signals that this user has been sent an invitation email. *(Note: This status might be cleared when using "Invite all users" bulk functions, so the icon may sometimes be missing even if invited).*
+*   🚩 **Flag**: Indicates that a reminder email has been sent to the user.
+*   ⚠️ **Exclamation Mark**: Represents a potential duplicate account:
     *   **Duplicate name check**: Triggered when another user in the pool has the same first and last name.
     *   **Duplicate birthday check**: Triggered when another user has the same birthday.
-*   💶 **Euro Sign (Euro-Symbol)**: Indicates a duplicate IBAN check (another user account has registered the identical bank account details).
-*   ❓ **Question Mark (Fragezeichen)**: Indicates that the user has not set a password yet (common for newly imported/created users).
-*   🔇 **Volume Off (Stumm-Symbol)**: Indicates that the user has opted out of receiving invitation emails.
-*   🔗 **Link (Kettenglied)**: Indicates that the student status has been successfully verified via **Shibboleth** login.
-*   ⏳ **Hourglass (Sanduhr)**: Indicates that the user has uploaded enrollment documents, and a **manual verification** by an administrator is pending.
-*   📅 **Calendar (Kalender)**: Indicates that there is no proof of a valid matriculation date (matriculation date is null).
-*   🌐 **Globe (Weltkugel)**: Indicates that the user registered using a public registration link.
-*   🕒 **Clock (Uhrzeit-Symbol)**: Indicates that the user has not signed in for more than one year (inactivity warning).
-*   🔒 **Lock (Schloss-Symbol)**: Indicates that the user account is currently blocked (e.g. due to too many no-shows).
-*   🗑️ **Trash Can (Mülleimer-Symbol)**: Indicates that the user is permanently deleted (personal data removed, but record kept for statistics/accounting).
-*   🚫 **Crossed Circle (durchgestrichener Kreis)**: Indicates that the user was imported from a legacy system but has not been activated yet. They are shown in grey.
+*   💶 **Euro Sign**: Indicates a duplicate IBAN check (another user account has registered the identical bank account details).
+*   ❓ **Question Mark**: Indicates that the user has not set a password yet (common for newly imported/created users).
+*   🔇 **Volume Off**: Indicates that the user has opted out of receiving invitation emails.
+*   🔗 **Link Icon**: Indicates that the student status has been successfully verified via **Shibboleth** login.
+*   ⏳ **Hourglass**: Indicates that the user has uploaded enrollment documents, and a **manual verification** by an administrator is pending.
+*   📅 **Calendar**: Indicates that there is no proof of a valid matriculation date (matriculation date is null).
+*   🌐 **Globe**: Indicates that the user registered using a public registration link.
+*   🕒 **Clock**: Indicates that the user has not signed in for more than one year (inactivity warning).
+*   🔒 **Lock**: Indicates that the user account is currently blocked (e.g. due to too many no-shows).
+*   🗑️ **Trash Can Icon**: Indicates that the user is permanently deleted (personal data removed, but record kept for statistics/accounting).
+*   🚫 **Crossed Circle**: Indicates that the user was imported from a legacy system but has not been activated yet. They are shown in grey.
 
 Crossed out users will also be shown in grey. These users have been marked as deleted, but are kept in the database for documentation purposes.
 
@@ -106,18 +106,18 @@ When you have selected at least one participant, by checking the box at the fron
 
 Participants can deregister from a session while it is still 24 hours before the start of the session. 
 
-*   **Configuring the Time Window**: This time window (cancellation deadline) is not fixed. Administrators and experimenters can customize it on a per-experiment basis. In the experiment's settings under **Participant Management (Teilnehmer-Verwaltung)**, adjust the **Abmeldefrist (in Stunden) / cancellation hours** field. By default, it is set to `24` hours.
-*   **Disabling Self-Deregistration**: If you want to prevent participants from cancelling their registrations themselves, you can set the **cancellation hours / Abmeldefrist** to a very large number (for example, `9999` hours). This sets the deadline far in the future, effectively disabling the deregistration option for participants, so only administrators/experimenters can remove them manually.
+*   **Configuring the Time Window**: This time window (cancellation deadline) is not fixed. Administrators and experimenters can customize it on a per-experiment basis. In the experiment's settings under **Participant Management**, adjust the **Cancellation Deadline (hours)** field. By default, it is set to `24` hours.
+*   **Disabling Self-Deregistration**: If you want to prevent participants from cancelling their registrations themselves, you can set the **Cancellation Deadline (hours)** to a very large number (for example, `9999` hours). This sets the deadline far in the future, effectively disabling the deregistration option for participants, so only administrators/experimenters can remove them manually.
 
 ---
 
-## Bulk Participant Status & Payout Import (CSV-Status-Import)
+## Bulk Participant Status & Payout Import
 
 For experiments with many participants, manually checking boxes for show-ups, payouts, and seat numbers on the session sheet can be tedious. hroot provides a bulk import feature to update participant variables via CSV upload or direct text pasting:
 
 ### 1. Accessing the Import Interface
-- Navigate to the experiment dashboard and click on the **Participants (Teilnehmer)** tab.
-- Click the **Batch set status (Status stapeln)** button. This interface is accessible to administrators and experimenters who possess the `manage_showups` (Teilnahme-Dokumentation) privilege.
+- Navigate to the experiment dashboard and click on the **Participants** tab.
+- Click the **Batch Set Status** button. This interface is accessible to administrators and experimenters who possess the `manage_showups` (Participation Documentation) privilege.
 
 ### 2. CSV Structure & Formats
 The import requires a structured CSV format. The parser automatically detects delimiters (comma, semicolon, tab, or pipe) and decimal formats.

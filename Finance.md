@@ -1,24 +1,24 @@
-*   [Currency System & Payment Types (Währungen & Zahlarten)](#1-currency-system--payment-types-waehrungen--zahlarten)
-*   [Cash Advances (Vorschüsse)](#2-cash-advances-vorschuesse)
-*   [Cash Registers & Petty Cash (Barkasse)](#3-cash-registers--petty-cash-barkasse)
-*   [Kimai Financial Integration (Kimai-Finanzintegration)](#4-kimai-financial-integration-kimai-finanzintegration)
-*   [Banking & Payout Workflows (Bankdaten & Auszahlungs-Workflows)](#5-banking--payout-workflows-bankdaten--auszahlungs-workflows)
-*   [Course Credits & VP-Stunden (Subject Pools & Cohorts)](#6-course-credits--vp-stunden-subject-pools--cohorts)
+*   [1. Currency System & Payment Types](#1-currency-system--payment-types)
+*   [2. Cash Advances](#2-cash-advances)
+*   [3. Cash Registers & Petty Cash](#3-cash-registers--petty-cash)
+*   [4. Kimai Financial Integration](#4-kimai-financial-integration)
+*   [5. Banking & Payout Workflows](#5-banking--payout-workflows)
+*   [6. Course Credits & Subject Pools](#6-course-credits--subject-pools)
 
 ---
 
-## 1. Currency System & Payment Types (Währungen & Zahlarten)
+## 1. Currency System & Payment Types
 
 This feature allows compensating participants using different currencies, credit types, or points, depending on the study requirements.
 
 ### 1.1. Description
-hroot supports defining custom **Payment Types (Zahlarten)**. Each payment type is linked to a specific currency code and symbol. System budgets and session layouts adapt dynamically to the selected currency.
+hroot supports defining custom **Payment Types**. Each payment type is linked to a specific currency code and symbol. System budgets and session layouts adapt dynamically to the selected currency.
 
 ### 1.2. Configuration
-- Go to the admin settings under **Payment Types (Zahlarten)**.
+- Go to the admin settings under **Payment Types**.
 - Create a new payment type and configure:
   - **Name**: e.g., "Standard Payout" or "Credit Points".
-  - **Symbol / Currency**: e.g., `€`, `$`, or `VP` (Versuchspersonenstunden).
+  - **Symbol / Currency**: e.g., `€`, `$`, or `VP` (Subject participation credit hours).
   - **Rounding rules**: Define decimal precision or if amounts should be rounded up (e.g. to the next full Euro).
   - **Category**: Set whether it is a cash-based payment, banking-based, or credit-based.
 
@@ -29,7 +29,7 @@ A research institute conducts two types of studies:
 
 ---
 
-## 2. Cash Advances (Vorschüsse)
+## 2. Cash Advances
 
 This feature manages the temporary provision of cash to experimenters conducting laboratory experiments.
 
@@ -138,7 +138,7 @@ A university lab operates cashless.
 
 ---
 
-## 6. Course Credits & VP-Stunden (Subject Pools & Cohorts)
+## 6. Course Credits & Subject Pools
 
 This feature tracks academic participation credits required by university curricula.
 

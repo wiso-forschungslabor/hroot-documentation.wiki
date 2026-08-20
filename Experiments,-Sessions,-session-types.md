@@ -22,16 +22,16 @@ When an experiment has multiple sessions, administrators can manage participant 
 
 ### 1. Releasing Individual Sessions for Registration
 In the sessions list of an experiment, each session has a color-coded registration status button. Clicking this button cycles through three states:
-*   **Offen / Open (Green, Unlock Icon)**: Registration is active. Participants can register directly. Auto-opening logic is inactive for this session.
-*   **Auto (Blue, Magic/Wand Icon)**: Registration is active and the session is subject to the **Auto-Open** system. If the session is within the auto-open limit, participants can register. Otherwise, it is placed in the auto-open queue (status: **Warteschlange / In queue**).
-*   **Geschlossen / Closed (Red, Lock Icon)**: Registration is inactive. No sign-ups are allowed.
+*   **Open (Green, Unlock Icon)**: Registration is active. Participants can register directly. Auto-opening logic is inactive for this session.
+*   **Auto (Blue, Magic/Wand Icon)**: Registration is active and the session is subject to the **Auto-Open** system. If the session is within the auto-open limit, participants can register. Otherwise, it is placed in the auto-open queue (status: **In queue**).
+*   **Closed (Red, Lock Icon)**: Registration is inactive. No sign-ups are allowed.
 
 ### 2. Auto-Opening Sessions for Registration
 The Auto-Open system is designed to keep only a specific number of sessions open for registration at any given time. As soon as the currently open sessions fill up (or are completed/closed), the system automatically unlocks and opens the next chronological session in the queue.
 
 *   **Global Setting**: Set via the feature toggle **Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queueing (all sessions with the "Auto" state will be open immediately).
-*   **Experiment Override**: Configured per experiment via **Sitzungen automatisch öffnen (Anzahl) / Auto-Open Sessions (count)** in the experiment settings form. This value overrides the global setting for this specific experiment.
-*   **Warteschlange (In queue / Session opening planned)**: Sessions that are set to "Auto" but exceed the limit are marked as "Warteschlange" and will automatically activate once earlier sessions are filled.
+*   **Experiment Override**: Configured per experiment via **Auto-Open Sessions (count)** in the experiment settings form. This value overrides the global setting for this specific experiment.
+*   **In queue (Session opening planned)**: Sessions that are set to "Auto" but exceed the limit are marked as "In queue" and will automatically activate once earlier sessions are filled.
 
 ---
 
@@ -42,11 +42,11 @@ For experiments that consist of multiple parts (e.g., Part 1, Part 2, and Part 3
 2. **Randomised**: The participant signs up for the group but is randomly assigned to one of the sessions.
 3. **Mix & Match (Categories)**: Sessions are assigned to categories (representing parts of the study). The participant must pick exactly one session from each category.
 
-### Time Gap Validation (Abstandsvalidierung)
+### Time Gap Validation
 In **Mix & Match** mode, researchers can enforce specific chronological constraints and time gap limits between the chosen sessions:
 - **Chronological Order**: The system automatically validates that the chosen sessions follow the chronological order of the parts (Part 1 -> Part 2 -> Part 3).
-- **Minimum Gap (Mindestabstand)**: Configurable in hours (e.g. `24` hours). The time difference between consecutive parts must be at least this duration. This is useful to ensure participants have enough time between parts (e.g., overnight sleep, recovery time).
-- **Maximum Gap (Maximalabstand)**: Configurable in hours (e.g. `48` hours). The time difference between consecutive parts must not exceed this duration. This ensures that the study parts are completed within a reasonable timeframe.
+- **Minimum Gap**: Configurable in hours (e.g. `24` hours). The time difference between consecutive parts must be at least this duration. This is useful to ensure participants have enough time between parts (e.g., overnight sleep, recovery time).
+- **Maximum Gap**: Configurable in hours (e.g. `48` hours). The time difference between consecutive parts must not exceed this duration. This ensures that the study parts are completed within a reasonable timeframe.
 
 These gap limits are enforced both in the **Frontend (JavaScript)** on the confirmation page (where validation errors are displayed in real-time and block the registration button) and in the **Backend (Controller)** when processing the registration to prevent double-bookings or manipulation.
 
