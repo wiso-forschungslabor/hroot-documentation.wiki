@@ -26,10 +26,10 @@ In the sessions list of an experiment, each session has a color-coded registrati
 *   **Auto (Blue, Magic/Wand Icon)**: Registration is active and the session is subject to the **Auto-Open** system. If the session is within the auto-open limit, participants can register. Otherwise, it is placed in the auto-open queue (status: **Warteschlange / In queue**).
 *   **Geschlossen / Closed (Red, Lock Icon)**: Registration is inactive. No sign-ups are allowed.
 
-### 2. Auto-Opening Sessions Automatically
+### 2. Auto-Opening Sessions for Registration
 The Auto-Open system is designed to keep only a specific number of sessions open for registration at any given time. As soon as the currently open sessions fill up (or are completed/closed), the system automatically unlocks and opens the next chronological session in the queue.
 
-*   **Global Setting**: Set via the feature toggle **Sitzungen automatisch öffnen (Anzahl) / Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queueing (all sessions with the "Auto" state will be open immediately).
+*   **Global Setting**: Set via the feature toggle **Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queueing (all sessions with the "Auto" state will be open immediately).
 *   **Experiment Override**: Configured per experiment via **Sitzungen automatisch öffnen (Anzahl) / Auto-Open Sessions (count)** in the experiment settings form. This value overrides the global setting for this specific experiment.
 *   **Warteschlange (In queue / Session opening planned)**: Sessions that are set to "Auto" but exceed the limit are marked as "Warteschlange" and will automatically activate once earlier sessions are filled.
 
