@@ -1,4 +1,4 @@
-* [[Welcome to hroot]]
+* [[Welcome to hroot|Home]]
 
 0. Introduction
    1. [[About the hroot project]]
