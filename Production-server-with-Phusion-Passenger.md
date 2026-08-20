@@ -37,7 +37,7 @@ We also advise strongly you to use `https` to serve hroot. Please obtain the nec
 
 ## Assets in the production environment
 
-To speed up serving the static assets, these should get preompiled in a production environment. Missing this step is often also the reason for a broken layout once the server is put into production mode.
+To speed up serving the static assets, these should get precompiled in a production environment. Missing this step is often also the reason for a broken layout once the server is put into production mode.
 
 To generate the production ready CSS and JS files, run
 
