@@ -5,7 +5,7 @@ This page provides an overview of the main features in `hroot`, comparing legacy
 
 ## 1. Comparative Features Matrix
 
-| Area / Goal | Old | New | Advantage |
+| Area / Goal | Old (hroot 3.1) | New (hroot 4 and higher) | Advantage |
 | :--- | :--- | :--- | :--- |
 | **Speed & Online Studies** | Rigid scheduling with fixed laboratory appointments. | **Direct Survey Integration**: Optional immediate, asynchronous online participation.<br>**Automated checks**: Track participation status, payments & backfill sessions autonomously. | Dramatically faster data collection and higher participant reach. |
 | **Payouts & Documentation** | Manual Excel sheets and disconnected tracking of payments. | **Banking Integration**: Optional bank data storage, payment tracking, and banking software export.<br>**Cash registers**: Keep track of cash payments being made in the lab. | Secure, error-free accounting and fast bulk payouts. |
