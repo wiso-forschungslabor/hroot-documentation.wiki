@@ -18,7 +18,7 @@ Since the database usually evolves and adds new columns and tables, you will hav
 
 ### Updating Ruby and Gems
 
-When upgrading to `hroot` v4.0 (Hamburg Development 2502), you must upgrade Ruby from `3.2.1` to **`3.3.6`**.
+When upgrading to `hroot` v4.0, you must upgrade Ruby from `3.2.1` to **`3.3.6`**.
 
 #### Option A: If Using Docker (Recommended)
 If you deploy using Docker, **you do not need to manually install Ruby or update Rails on your host machine.** The `Dockerfile` inside the repository is pre-configured with the correct Ruby `3.3.6` image.
