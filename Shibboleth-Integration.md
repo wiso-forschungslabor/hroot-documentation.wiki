@@ -40,34 +40,59 @@ The application reads configurations from the `.env` file. Adjust these settings
 
 ---
 
+---
+
+## Discovery Service Modes and Institution Naming
+
+Hroot supports both single-institution deployments (e.g. dedicated to a single university) and multi-institution federation setups (e.g. DFN-AAI, eduGAIN).
+
+### Institution Name Resolution (`SHIBBOLETH_PREFERRED_IDP_NAME` & UI Settings)
+
+Button labels and titles automatically adapt depending on whether a preferred home institution is configured:
+
+1. **Specific Institution Mode (Default for Single University Setups):**
+   * **Configuration:** Set `SHIBBOLETH_PREFERRED_IDP_NAME="UHH"` (or in UI under *Site Settings -> Design -> Shibboleth*).
+   * **Button Labels:** Buttons and headlines use the specific institution name (e.g., *"Login / Registrierung via UHH"*, *"Felder via UHH befüllen"*, *"Via UHH verifizieren"*).
+   * **Behavior:** Clicking the primary button immediately directs to the home institution's IdP. In `redirect` mode, a secondary link *"Andere Hochschule / eduGAIN wählen"* is displayed below.
+
+2. **Generic Discovery / Federation Mode (For Cross-Institutional / WAYF-Only Setups):**
+   * **Configuration:** Leave `SHIBBOLETH_PREFERRED_IDP_NAME` unset / empty, and set `SHIBBOLETH_DISCOVERY_MODE=redirect`.
+   * **Button Labels:** Buttons automatically switch to a generic, neutral label (e.g., *"Login / Registrierung via Hochschul-Account (Shibboleth)"* in German, *"Login / Registration via University Account (SSO)"* in English).
+   * **Behavior:** Clicking the primary button routes the user directly to the central DFN WAYF / Discovery Service (`SHIBBOLETH_DS_URL`) where they can select from all participating institutions. No duplicate secondary link is shown.
+
+---
+
 ## Discovery Service Modes (`SHIBBOLETH_DISCOVERY_MODE`)
 
 Hroot supports three discovery service modes to control how users choose their Identity Provider (IdP):
 
 ### 1. `direct` — Single Institution / Dedicated IdP
 * **Use Case:** Your hroot instance is strictly dedicated to a single university or organisation.
-* **Behavior:** No institution selection step. Clicking **"Login via Shibboleth"** immediately redirects to the configured `SHIBBOLETH_IDP_SSO_TARGET_URL`.
+* **Behavior:** No institution selection step. Clicking **"Login via <Institution>"** immediately redirects to the configured `SHIBBOLETH_IDP_SSO_TARGET_URL`.
 * **Required Configuration:**
   ```bash
   SHIBBOLETH_DISCOVERY_MODE=direct
+  SHIBBOLETH_PREFERRED_IDP_NAME="Uni Köln"
   SHIBBOLETH_IDP_ENTITY_ID=https://idp.example.com/shibboleth
   SHIBBOLETH_IDP_SSO_TARGET_URL=https://idp.example.com/idp/profile/SAML2/Redirect/SSO
   SHIBBOLETH_IDP_CERT_PATH=/rails/certs/idp-cert.pem # or SHIBBOLETH_IDP_METADATA_URL
   ```
 
-### 2. `embedded` — SeamlessAccess / In-Page Search (Default)
+### 2. `embedded` — SeamlessAccess / In-Page Search
 * **Use Case:** Your institution participates in DFN-AAI or eduGAIN, and you want participants from other partner universities to be able to log in without leaving the page.
 * **Behavior:** Embeds an interactive institution search widget directly on the hroot login page. Users can search and select any university in the federation. Your configured home institution is prominently displayed at the top for one-click access.
 * **Required Configuration:**
   ```bash
   SHIBBOLETH_DISCOVERY_MODE=embedded
   SHIBBOLETH_IDP_ENTITY_ID=https://login.uni-hamburg.de/idp/shibboleth
-  SHIBBOLETH_PREFERRED_IDP_NAME=Universität Hamburg
+  SHIBBOLETH_PREFERRED_IDP_NAME="UHH"
   ```
 
 ### 3. `redirect` — Central Federation WAYF (e.g. DFN-AAI Discovery Service)
-* **Use Case:** Classic federation setup delegating the institution selection to a centralized discovery service.
-* **Behavior:** The user is redirected to the central federation discovery page (WAYF), selects their university, and is then forwarded to their IdP.
+* **Use Case:** Classic federation setup delegating the institution selection to a centralized discovery service (DFN WAYF).
+* **Behavior:**
+  * If `SHIBBOLETH_PREFERRED_IDP_NAME` is set: Main button logs into home university; sub-link leads to WAYF for external universities.
+  * If `SHIBBOLETH_PREFERRED_IDP_NAME` is empty: Main button shows generic label and leads directly to the WAYF selector.
 * **Required Configuration:**
   ```bash
   SHIBBOLETH_DISCOVERY_MODE=redirect
