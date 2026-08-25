@@ -24,22 +24,34 @@ When you manually create a user, you also have to specify a password for that us
 
 For importing a large number of users at once (for example, migrating from a legacy system or registering a specific cohort), administrators can use the **CSV Import** feature:
 
-1.  **Access the Import Tool**: Navigate to the **Users** management section in the admin menu and click the **Import Users** button.
-2.  **File Format**: 
-    *   Upload a standard CSV file (supported delimiters: comma `,` or semicolon `;`).
-    *   The file should ideally contain a header row defining the column names.
-3.  **Column Mapping**: After uploading, you will be presented with a mapping interface. You must map the CSV columns to the corresponding hroot user attributes:
-    *   *Mandatory fields*: Email, First Name, Last Name (or as defined in your site configuration).
-    *   *Optional fields*: Gender, Matriculation number, Phone number, and any defined custom profile fields.
-4.  **Duplicates & Conflict Handling**:
-    *   The system uses the email address as a unique identifier.
-    *   If a CSV row contains an email address that already exists in hroot, the import will flag a conflict and skip the duplicate, keeping the existing database record intact.
-5.  **Import Options**:
-    *   **Send Invitation/Activation Email**: You can toggle whether imported users should automatically receive an email prompting them to set their password.
-    *   **Activation Tokens**: The system generates a unique activation token for each imported user. If email invitations are disabled, administrators can export these tokens to distribute them manually.
+1.  **Access the Import Tool**: Navigate to the **Users** management section in the admin menu and click the **Import Users** button (or go to `/admin/users/import`).
+2.  **File Format & Template**: 
+    *   Upload a standard CSV file (supported delimiters: comma `,`, semicolon `;`, tab, or pipe `|`).
+    *   The file should contain a header row defining the column names.
+    *   A sample template can be downloaded directly from the import page (**Download sample CSV template**).
+3.  **Column Mapping & Default Pool/Cohort**: 
+    *   After uploading, you will be presented with a mapping interface. You can map CSV columns to the corresponding hroot user attributes:
+        *   *General fields*: Email (mandatory), First Name, Last Name, Role, Secondary Email, IBAN, BIC, Bank, Account Holder Name, Matriculation Date, and any defined custom profile fields.
+        *   *Pools & Cohorts*: You can map CSV columns for **Groups / Pools** (`pool_ids`) and **Cohorts** (`cohort_ids`) using either IDs or names (comma-separated).
+    *   *Default Pool & Cohort Selection*: You can also select optional default pools and a default cohort directly on the import form. All imported users will automatically be assigned to these unless overridden by a specific column entry in their CSV row.
+4.  **Duplicate Detection & Conflict Handling**:
+    *   **Email Uniqueness**: The system uses the email address as the primary unique identifier.
+    *   **Existing Email Matches**: If a CSV row contains an email address that already exists in hroot, the existing user profile is **updated** with the newly mapped field values and pool/cohort assignments (preventing duplicate accounts under the same email address). No new password or welcome email is sent for existing accounts.
+    *   **Checking for Personal Duplicates (Different Email, Same Person)**: To check whether any newly imported users are duplicates of existing participants under different email addresses (e.g. matching first name, last name, date of birth, or IBAN), navigate to the **Users** overview and use the **"Duplicates" filter** in the left sidebar. Detected duplicates are flagged with warning icons in the list and can be inspected side-by-side and merged using the **"Merge Users"** feature (see [Finding duplicate users](Finding-duplicate-users)).
+5.  **Activation & Password Options**:
+    *   **Activation Mode**:
+        *   *Activate directly (no email)*: The accounts are activated immediately with confirmed status without sending emails.
+        *   *Activate directly (send welcome email)*: The accounts are activated immediately, and a welcome email (or email to choose a password) is sent out.
+        *   *Send activation email*: Users are imported as unconfirmed with an activation token and must click the link in their activation email to complete setup.
+    *   **Password Handling**:
+        *   Map a dedicated password column from your CSV file.
+        *   *Default Password*: Assign a fixed initial password (e.g. `Start123!`) to all users without a password in the CSV.
+        *   *Random Password*: Generate random secure passwords (users receive a password set link or use "Forgot password").
 6.  **Preview & Validation**: 
-    *   Before committing, review the preview grid displaying the first few rows of the parsed data.
-    *   Any validation errors (e.g. invalid email format) will be displayed as warnings.
-7.  **Execution**: Click **Commit Import** to write the records to the database. Once done, a summary report showing the number of successfully imported users, warnings, and skipped duplicates will be displayed.
+    *   Before committing the import, a **CSV Data Preview** table displays the first rows of the uploaded file so you can inspect column values and verify your mapping.
+7.  **Execution & Feedback**: 
+    *   Click **Run Import** (**Import ausführen**) to execute the import.
+    *   A success notice displays the total number of successfully imported and updated users.
+    *   If any rows could not be processed (e.g. missing email address or field validation errors), a detailed alert message lists the exact line numbers and affected email addresses.
 
 
