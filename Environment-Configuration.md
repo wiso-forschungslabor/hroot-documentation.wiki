@@ -1,7 +1,7 @@
 
 Starting with version 4.0, `hroot` uses a unified environment-based configuration system. All site configurations, database settings, secrets, and third-party integrations are defined in a `.env` file at the root of the project.
 
-A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example). You should copy this file to `.env` and fill in the values for your installation.
+A template is provided as [`.env.example`](.env.example). You should copy this file to `.env` and fill in the values for your installation.
 
 ---
 
@@ -59,16 +59,45 @@ A template is provided as [`.env.example`](file:///home/jonas/hroot/.env.example
 
 ---
 
-##  Secrets & Keys
+## 🔒 Secrets, Keys & Security Best Practices
 
-Keep these variables secret and do not share them.
+Keep all secret keys, passwords, and private certificates confidential.
 
 | Variable | Default / Example | Description |
 | :--- | :--- | :--- |
-| `SECRET_KEY_BASE` | *(64-char hex)* | Used to sign and encrypt session cookies. Generate via `bundle exec rails secret`. |
-| `RAILS_MASTER_KEY` | *(32-char hex)* | Key to decrypt credentials in `config/credentials.yml.enc`. |
-| `VAPID_PUBLIC_KEY` | *(base64 key)* | VAPID public key for Web Push notifications. |
-| `VAPID_PRIVATE_KEY` | *(base64 key)* | VAPID private key for Web Push notifications. |
+| **`SECRET_KEY_BASE`** | *(64-char hex)* | **Required:** Master cryptographic secret used by Rails to sign and AES-encrypt HTTP session cookies (`_hroot_session`) and verify CSRF protection tokens. Generate with `bundle exec rails secret` or `openssl rand -hex 64`. |
+| `RAILS_MASTER_KEY` | *(32-char hex)* | *Optional:* Key used to decrypt `config/credentials.yml.enc`. Since `hroot 4.0` manages all configuration via `.env`, this key is not strictly required for regular runtime unless you choose to use encrypted Rails credentials. |
+| `VAPID_PUBLIC_KEY` | *(base64 key)* | Public key for Web Push notifications. |
+| `VAPID_PRIVATE_KEY` | *(base64 key)* | Private key for Web Push notifications. |
+
+---
+
+### Security Best Practices for `.env` & Certificates
+
+Storing credentials in the environment follows the [Twelve-Factor App](https://12factor.net/config) standard. To maintain maximum security on your production server, follow these rules:
+
+#### 1. Restrict File Permissions on the Server
+Ensure that only the operating system user running the application (or root) can read the `.env` file:
+```bash
+chmod 600 /path/to/hroot/.env
+```
+
+#### 2. Protecting Private Certificates & Keys
+For services requiring cryptographic certificates (such as Shibboleth SAML SP private keys):
+* Store `.pem` files in a dedicated, secured folder (e.g., `certs/`).
+* Set restrictive permissions:
+  ```bash
+  chmod 600 /path/to/hroot/certs/sp-key.pem
+  ```
+* Reference the path in `.env` (e.g., `SHIBBOLETH_KEY_PATH=certs/sp-key.pem`).
+
+#### 3. Never Commit `.env` to Version Control
+* The `.env` file contains production secrets and is ignored by Git (`.gitignore`).
+* Only the template [`.env.example`](.env.example) is committed to the repository (containing placeholder values).
+
+#### 4. Web Server Access Protection
+Ensure your web server (NGINX / Apache) blocks public HTTP requests to hidden dotfiles (`.*`) such as `.env` and `.git`. (In Docker setups, the `.env` file is outside the public web root and isolated automatically).
+
 
 ---
 
