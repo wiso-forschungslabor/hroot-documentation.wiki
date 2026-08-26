@@ -7,17 +7,22 @@ Shibboleth is a Single Sign-On (SSO) web authentication system based on the SAML
 
 ---
 
-## Activating and Deactivating Shibboleth
+## Activating and Configuring Shibboleth
 
-You can enable or disable Shibboleth dynamically or through deployment environment variables:
+Shibboleth is enabled via deployment environment variables and configured in the administration interface:
 
-1.  **Global Toggle via `.env` file:**
-    *   Set `SHIBBOLETH_ENABLED=true` to turn it on (or `false` to turn it off).
-    *   Set `ENROLLMENT_VERIFICATION_ENABLED=true` to turn student verification requirements on or off globally.
-2.  **Toggle via the UI:**
-    *   Go to **Site Settings** -> **Feature Switches**.
-    *   Toggle the **Matriculation Verification** checkbox.
-    *   *Note:* The actual Shibboleth authentication backend registration (loading the OmniAuth SAML strategy) must be enabled in the `.env` file, as it requires a server reboot.
+1.  **Backend Activation via `.env` file:**
+    *   Set `SHIBBOLETH_ENABLED=true` to enable the SAML authentication backend.
+    *   *Note:* Loading the OmniAuth SAML authentication strategy occurs during application boot and requires a server restart.
+2.  **Branding & Styling via UI:**
+    *   Go to **Site Settings -> Design & Layout** (`/admin/options/design` under *System & Plugins*).
+    *   In the **Logo & Shibboleth** section, configure the **Institution Name** (e.g. `UHH`, `Uni Hamburg`) and customize the Shibboleth login button colors (background & text).
+3.  **Pool Verification & Auto-Assignment via UI:**
+    *   Go to **Site Settings -> Participant Pools** (`/admin/options/pools` under *Participants & Master Data*).
+    *   Edit a pool to configure:
+        *   **Shibboleth-Nutzer automatisch diesem Pool hinzufügen** (`auto_assign_shibboleth`): Automatically enrols Shibboleth users in this pool upon login.
+        *   **Matrikelbescheinigung/Studiennachweis erforderlich** (`requires_matriculation`): Enforces valid matriculation proof for sessions in this pool.
+        *   **Verifizierungs-Modus** (`verification_mode`): Set to `shibboleth`, `document_upload`, or `shibboleth_or_document`.
 
 ---
 

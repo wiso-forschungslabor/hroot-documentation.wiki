@@ -1,68 +1,259 @@
 ## Updating an existing installation
 
-**Read this first: Before you make any changes to an existing installation, please make a complete copy of a) the database of your installation (via a mysql client or `mysqldump`) and b) your complete source folder.**
+**Read this first: Before making changes or updates to a production system, always create a full backup of: a) your database (`mysqldump`) and b) your user uploads directory (`public/uploads` or `uploads/`).**
 
-Updating an existing is similar to installing hroot - depending on how many changes you made to the original code you can do an update in the following ways:
+This guide covers:
+1. **Routine Updates (Minor / Patch Updates, e.g. v4.0 to v4.1)**
+2. **Ruby & Rails Version Upgrades**
+3. **Updating Background Jobs & Cron (`whenever`)**
+4. **Migrating from Manual (Bare Metal / Non-Docker) to Docker**
+5. **Merging Code Updates for Custom Forks**
 
-### Reinstalling hroot, reusing the existing database
+---
 
-If you haven't made many changes except some configuration files, it might be the easiest to clone the new version from github, copy over the relevant lines from the main settings files (database.yml and config/production.rb). In this case..
+### 1. Routine Updates (e.g. from v4.0 to v4.1)
 
-- plan some downtime in your lab
-- save your database and code folder to a secure location
-- proceed with the [[Installation]] instructions (skip the database setup and instead reuse your existing database)
+Follow these step-by-step instructions when updating an existing `hroot 4.x` installation to a newer release.
 
-Note: the content and naming of variables in config files might change between versions, so it's best to not copy over whole config files, but rather to work through the different items in the config files.
+#### A. For Docker Deployments
 
-Since the database usually evolves and adds new columns and tables, you will have to run `rake db:migrate` (or `RAILS_ENV=production rake db:migrate` in case you have multiple environments) to update your database to the latest version. It is crucial to have a backup before running this script in case of problems!
+1. **Create a quick database backup**:
+   ```bash
+   docker compose exec db mysqldump -u hroot -p${DATABASE_PASSWORD} ${DATABASE_NAME:-hroot_production} > backup_pre_update_$(date +%F).sql
+   ```
+2. **Pull the latest code**:
+   ```bash
+   git pull origin master  # or your target branch / tag (e.g. v4.1.0)
+   ```
+3. **Check for new environment variables**:
+   Compare your `.env` with `.env.example` to see if new optional or required settings were introduced:
+   ```bash
+   diff -u .env .env.example
+   ```
+4. **Rebuild container images and start**:
+   * *For Standard Standalone Setup*:
+     ```bash
+     docker compose up -d --build
+     ```
+   * *For Multi-Instance / Shared-Proxy Setup*:
+     ```bash
+     docker compose -p <project-name> -f docker-compose.yml -f docker/overrides/shared-proxy.yml up -d --build
+     ```
+5. **Run database migrations**:
+   ```bash
+   docker compose exec web bundle exec rake db:migrate RAILS_ENV=production
+   ```
+6. **Verify operation**:
+   ```bash
+   docker compose logs -f web cron
+   ```
 
-### Updating Ruby and Gems
+---
 
-When upgrading to `hroot` v4.0, you must upgrade Ruby from `3.2.1` to **`3.3.6`**.
+#### B. For Manual / Bare-Metal Deployments
 
-#### Option A: If Using Docker (Recommended)
-If you deploy using Docker, **you do not need to manually install Ruby or update Rails on your host machine.** The `Dockerfile` inside the repository is pre-configured with the correct Ruby `3.3.6` image.
-*   Simply rebuild your containers to apply the update:
+1. **Create a full database backup**:
+   ```bash
+   mysqldump -u <db_user> -p <db_name> > backup_pre_update_$(date +%F).sql
+   ```
+2. **(Optional) Enable maintenance page**:
+   ```bash
+   RAILS_ENV=production bundle exec rake rack:turnout:down[reason="Scheduled Maintenance Update"]
+   ```
+3. **Pull the latest code**:
+   ```bash
+   git pull origin master  # or your target branch / tag
+   ```
+4. **Check for environment variable additions**:
+   Compare your `.env` with `.env.example` and add newly introduced keys if needed:
+   ```bash
+   diff -u .env .env.example
+   ```
+5. **Check Ruby version**:
+   Verify that your active Ruby version matches `.ruby-version` (e.g., `3.3.6`):
+   ```bash
+   ruby -v
+   # If an upgrade is required: rvm use 3.3.6 --default
+   ```
+6. **Install / Update Gems**:
+   ```bash
+   bundle install
+   ```
+7. **Run Database Migrations**:
+   ```bash
+   RAILS_ENV=production bundle exec rake db:migrate
+   ```
+8. **Recompile Web Assets**:
+   ```bash
+   RAILS_ENV=production bundle exec rake assets:clobber
+   RAILS_ENV=production bundle exec rake assets:precompile
+   ```
+9. **Update Background Jobs in Crontab**:
+   ```bash
+   RAILS_ENV=production bundle exec whenever --update-crontab
+   ```
+10. **Restart Application / Web Server**:
+    * *Phusion Passenger*:
+      ```bash
+      touch tmp/restart.txt
+      ```
+    * *Systemd / Apache / NGINX*:
+      ```bash
+      sudo systemctl restart apache2   # or nginx / puma / hroot
+      ```
+11. **Disable maintenance page**:
     ```bash
-    docker compose down
-    docker compose up --build -d
+    RAILS_ENV=production bundle exec rake rack:turnout:up
     ```
+
+---
+
+### 2. Upgrading Ruby and Rails Framework
+
+When upgrading across major milestone releases (e.g. upgrading to `hroot` v4.0+), you must upgrade Ruby to **`3.3.6`**.
+
+#### Option A: Docker
+Docker manages the Ruby and Rails runtime automatically inside `docker/Dockerfile`. Rebuilding your containers (`docker compose up -d --build`) applies the updated runtime without host changes.
 
 #### Option B: Manual Installation (using RVM)
-If you deploy manually on bare metal or a virtual machine:
-1.  **Install Ruby 3.3.6**:
-    ```bash
-    rvm install 3.3.6
-    rvm use 3.3.6 --default
-    ```
-2.  **Update Bundler and Install Gems**:
-    ```bash
-    gem install bundler
-    bundle install
-    ```
-
-#### Option C: Rails Update
-The Rails framework update (to Rails `8.1`) is defined inside the `Gemfile` and is applied automatically during `bundle install`.
-*   After the bundle installs, verify and apply the new Rails configurations:
-    ```bash
-    bundle exec rails app:update
-    ```
-    *Note: When prompted to overwrite existing files (like `routes.rb` or environment files), be careful and select `d` to view differences. Do not overwrite custom modifications.*
-*   A new file `config/initializers/new_framework_defaults_8_1.rb` will be added to safely toggle Rails 8.x features.
+```bash
+rvm install 3.3.6
+rvm use 3.3.6 --default
+gem install bundler
+bundle install
+```
 
 
+---
 
-### Merging the code updates with your source
+### 2. Updating Background Jobs & Cronjobs (`whenever`)
 
-If you have made substantial code changes, you can add the github repository of hroot as a remote using git and fetch/merge the code of the new version with your code. Be aware that this is a bit advanced and might result in merge conflicts, which have to be resolved manually.
+Starting with version 4.0, `hroot` includes several automated background jobs configured via `config/schedule.rb`:
+- **Invitation Queue & Digests**: Processes scheduled email and SMS invitations every 5 minutes.
+- **Survey Timeouts**: Automatically closes expired survey participations every 5 minutes.
+- **Incoming Emails**: Checks IMAP inbox for replies from participants every 2 minutes.
+- **Kimai Project & Time Sync**: Twice daily (4:00 and 16:00).
+- **Staff Shift Notifications**: Daily at 18:00.
+- **One-Year Inactivity Reminders**: Daily cleanup and warnings.
 
-First be sure that you have committed all your changes to your local clone of your fork. To update your fork, you have to add our github repository as a remote repository (usually named `upstream`), github provides the necessary documentation:
+#### For Manual / Bare Metal Deployments:
+You **must** update the server's crontab using the `whenever` gem so the new background jobs are registered:
+```bash
+RAILS_ENV=production bundle exec whenever --update-crontab
+```
+*To inspect the scheduled jobs without writing to crontab, run `whenever`.*
 
-https://help.github.com/articles/configuring-a-remote-for-a-fork/
+#### For Docker Deployments:
+In Docker, background jobs are automatically executed by the dedicated `cron` container (`docker-compose.yml`). Rebuilding or restarting your containers applies the latest schedule automatically—no manual crontab edits are required on the host system.
 
-After configuring the remote repository, you can fetch and merge the changes into your codebase. Again, github provides detailled instructions to do this:
+---
 
-https://help.github.com/articles/syncing-a-fork/
+### 3. Migrating from a Manual (Non-Docker) Installation to Docker
+
+If your previous `hroot` version was installed directly on bare metal (e.g. Apache with Phusion Passenger, Nginx, or systemd) and you want to switch to the Docker-based deployment of hroot 4.0, follow this migration path:
+
+#### Step 1: Create Full Backups
+1. **Export your existing database**:
+   ```bash
+   mysqldump -u <db_user> -p <db_name> > ~/hroot_backup_$(date +%Y%m%d).sql
+   ```
+2. **Backup your uploads directory**:
+   ```bash
+   cp -r /path/to/old/hroot/public/uploads ~/hroot_uploads_backup
+   ```
+
+#### Step 2: Disable Old Host Services & Clear Host Crontab
+To avoid conflicts (such as port collisions or duplicate cronjobs executing concurrently on the database):
+1. **Clear old cronjobs**:
+   ```bash
+   cd /path/to/old/hroot
+   RAILS_ENV=production bundle exec whenever --clear-crontab
+   ```
+2. **Stop & disable old web services** (Apache / Passenger / Nginx):
+   ```bash
+   sudo systemctl stop apache2   # or nginx / puma
+   sudo systemctl disable apache2
+   ```
+
+#### Step 3: Install Docker & Docker Compose v2
+Follow the [Prerequisites in Docker Deployment](Docker-Deployment.md):
+```bash
+sudo apt update
+sudo apt install docker-compose-v2
+sudo usermod -aG docker $USER
+```
+
+#### Step 4: Set Up the New Codebase & `.env`
+1. Clone the repository into your target directory:
+   ```bash
+   git clone https://github.com/wiso-forschungslabor/hroot.git /srv/hroot
+   cd /srv/hroot
+   ```
+2. Create your `.env` file from the template:
+   ```bash
+   cp .env.example .env
+   ```
+3. Transfer your settings from the old `config/environments/production.rb` and `config/database.yml` into `.env` (see [Environment Configuration](Environment-Configuration.md)):
+   - Domain & Protocol (`APP_DOMAIN`, `APP_PROTOCOL`)
+   - Mail settings (`CONTACT_EMAIL`, `SENDER_EMAIL`, `MAIL_DELIVERY_METHOD`, `SMTP_*`)
+   - Secret key base (`SECRET_KEY_BASE` – you can generate a new one via `openssl rand -hex 64`)
+   - Database credentials (`DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `DATABASE_NAME`)
+
+#### Step 5: Restore Database & Uploads
+* **If using Docker's internal MySQL container (`DATABASE_HOST=db`):**
+  1. Start the database container:
+     ```bash
+     docker compose up -d db
+     ```
+  2. Import your database backup:
+     ```bash
+     docker compose exec -T db mysql -u root -p${MYSQL_ROOT_PASSWORD} ${DATABASE_NAME} < ~/hroot_backup_*.sql
+     ```
+* **If keeping an external MySQL database server:**
+  Ensure the database credentials and `DATABASE_HOST` in `.env` point to your database server.
+
+* **Restore Uploads**:
+  Copy the backed-up files into the `uploads/` directory of the new installation:
+  ```bash
+  cp -r ~/hroot_uploads_backup/* /srv/hroot/uploads/
+  ```
+
+#### Step 6: Build & Start Containers
+```bash
+docker compose up -d --build
+```
+
+#### Step 7: Run Database Migrations
+Run pending migrations inside the running Rails container:
+```bash
+docker compose exec web bundle exec rake db:migrate RAILS_ENV=production
+```
+
+#### Step 8: Verify Operation
+- Inspect the web logs: `docker compose logs -f web`
+- Inspect background cron logs: `docker compose logs -f cron`
+- Open your browser at `https://<APP_DOMAIN>` and test logging in as an administrator.
+
+---
+
+### 4. Merging Code Updates (For Custom Forks)
+
+If you have made custom changes in your repository fork:
+1. Ensure all local changes are committed:
+   ```bash
+   git status
+   ```
+2. Add upstream repository as a remote:
+   ```bash
+   git remote add upstream https://github.com/wiso-forschungslabor/hroot.git
+   ```
+3. Fetch and merge latest upstream updates:
+   ```bash
+   git fetch upstream
+   git merge upstream/master
+   ```
+4. Resolve any merge conflicts, run tests, and execute `bundle install` followed by `RAILS_ENV=production bundle exec rake db:migrate`.
+
 
 
 

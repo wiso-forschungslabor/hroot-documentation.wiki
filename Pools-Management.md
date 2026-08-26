@@ -1,7 +1,7 @@
 
-In `hroot`, participants can be divided into different **User Pools**. This allows for clean separation, targeted recruitment of subjects (e.g., by campus, department, or specific criteria), and customizable enrollment conditions.
+In `hroot`, participants can be divided into different **User Pools** (*Teilnehmerpools*). This allows for clean separation, targeted recruitment of subjects (e.g., by campus, department, or specific criteria), and customizable enrollment conditions.
 
-For each pool, comprehensive parameters can be configured in the site settings to individually control enrollment, legal frameworks, verification rules, and profile/payout requirements.
+* **Location in hroot**: **Site Settings -> Participant Pools** (`/admin/options/pools` under *Participants & Master Data*).
 
 ---
 

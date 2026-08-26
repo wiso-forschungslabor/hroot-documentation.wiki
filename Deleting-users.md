@@ -1,6 +1,8 @@
-Sometimes users want to close their account, and depending on your location, different legal requirements about storing and deleting data might apply - here we list the current options for removing data.
-
-There are four different ways of blocking or deleting a user:
+To block, anonymize, or delete users:
+1. Navigate to the **Users** page in the main navigation menu (`/admin/users`).
+2. Select the checkbox(es) next to the user(s) you wish to manage.
+3. In the upper right dropdown menu **Aktionen** (*Current result*), select **Block or delete selected users...** (*Markierte sperren oder löschen...*).
+4. A dialog will appear letting you choose which of the following four actions to perform on the selected accounts:
 
 ### Block user
 Users will be marked as blocked - they can't log in anymore, but all data will remain in the system. Blocking can be removed later. Blocked users will not appear on the page for assigning new users, but they will appear on the list of assigned users, styled as crossed out.

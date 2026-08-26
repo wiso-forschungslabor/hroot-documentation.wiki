@@ -13,14 +13,20 @@
     *   [4.1. Absence Sync Workflow](#41-absence-sync-workflow)
     *   [4.2. Calendar Display](#42-calendar-display)
 
+> [!NOTE]
+> **Who is "Staff"?** In `hroot`, the term **Staff** (*Personal*) refers collectively to all internal team members involved in lab operations (Administrators, Banking-Administrators, and Experimenters / Lab Assistants) who execute tasks, run sessions, or submit working time availabilities.
+
 ---
 
 ## 1. Task Management
 
 hroot provides a powerful task management workflow to automate checklists and track responsibilities before, during, and after experiments.
 
+* **Module Activation**: Enabled under **Site Settings -> Plugins / Features** (`/admin/options/features`) via the switch **Staff Tasks** (*Aufgabenverwaltung*).
+* **Configuration Location**: Task templates, buckets (phases), and project step definitions are managed under **Site Settings -> Project steps** (`/admin/options/project_steps`).
+
 ### 1.1. Global Task Templates
-Administrators can define reusable **Task Templates** at the system level. These templates serve as blueprints for standard tasks:
+Administrators can define reusable **Task Templates** at the system level under **Site Settings -> Project steps**. These templates serve as blueprints for standard tasks:
 - **Structure**: Each template belongs to a **Task Bucket** (visual phase, e.g. Preparation, Execution, Post-processing).
 - **Settings**: Templates define a title, detailed description/instructions, default priority (Low, Medium, High), and default assignee.
 - **Recurrence**: Standard recurrence intervals (e.g. Daily, Weekly) can be configured.
@@ -49,6 +55,8 @@ Assigned tasks are dynamically integrated into the administrator/staff dashboard
 
 To coordinate session scheduling with staff members (experimenters, observers, supervisors), hroot tracks individual availability.
 
+* **Module Activation**: Enabled under **Site Settings -> Plugins / Features** (`/admin/options/features`) via **Staff Availabilities** (*Mitarbeiter-Verfügbarkeiten*).
+
 ### 2.1. Recurring & One-Time Availabilities
 Staff members can manage their availability directly in their profile settings:
 - **Recurring Slots**: Weekly repeating times when they are generally available (e.g. every Wednesday 10:00 - 14:00).
@@ -66,8 +74,10 @@ Staff members can manage their availability directly in their profile settings:
 To secure administrative accounts, hroot supports Time-based One-Time Passwords (TOTP) for two-factor authentication.
 
 ### 3.1. Enabling 2FA
-- **Global Settings**: 2FA can be configured as optional or enforced for all administrative and staff roles via the site configuration.
-- **Setup**: Upon logging in, staff members are prompted to scan a QR code using an authenticator app (e.g. Google Authenticator) and verify the setup with a one-time code.
+- **Configuration Location**: Navigate to **Site Settings -> Plugins / Features** (`/admin/options/features` under *System & Plugins*).
+- **Global Settings**: Check the box **Admin Zwei-Faktor-Authentifizierung (2FA)** (`enable_admin_2fa`). Once active, TOTP 2FA is required for all accounts with the roles `admin` and `banking_admin`.
+- **Setup**: Upon logging in, staff members are prompted to scan a QR code using an authenticator app (e.g. Google Authenticator, Bitwarden) and verify the setup with a one-time code.
+- **Remember Device**: Users can check "Trust this device" during login to remember the browser for 90 days.
 
 ### 3.2. Resetting 2FA Tokens
 - **Admin Reset**: If a staff member loses access to their authenticator device, administrators can reset the 2FA configuration in the user's profile settings. This clears the TOTP secret and allows the user to re-register their device upon their next login.

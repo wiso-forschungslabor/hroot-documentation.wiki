@@ -5,20 +5,12 @@ If you want to have additional information about users, you can use the text fie
 
 ### Finding duplicate users
 
-As an admin, you can look for the tab "Duplicate accounts" under "Settings" on your Admin Menu. Here you find a list of the accounts with identical first and last names and the creation date of these accounts.
-
-_Accounts marked as blocked are not displayed._
+As an admin, you can navigate to **Site Settings -> Duplicate Users** (*Doppelte Benutzer* under *Participants & Master Data*) or use the **Duplicate accounts** filter on the **Users** page. See [[Finding duplicate users]] for detailed matching rules and merge workflows.
 
 ## Icons and crossed users
 
-The icons in the first column can be
+In the user table, various status and indicator icons may appear next to a user's record (e.g. comment bubble for notes, warning icons for duplicate suspicions, exclamation marks for pending verifications, or status indicators).
 
--	text bubble
+**Hovering with the mouse over any icon displays a tooltip explaining its exact meaning.**
 
-	Stating there is a note attachted to this user. When hovering with the mouse above the icon, the note is displayed.
-
--	crossed circle
-
-	This icon means, that the user was not activated after import. Therefore it can only appear if users were imported from an old database and the activate function was used. Usually you shall not see this icon in the participants list, since not activated users should not be able to sign up for a session, but it can happen when users are assigned to the session manually. The corresponding users will be shown in grey.
-
-Crossed out users will also be shown in grey. These users have been marked as blocked, but are kept in the database for documentation purposes.
+Crossed-out / dimmed user rows represent accounts that have been blocked, deactivated, or anonymized, but are retained in the database for historical and compliance documentation.

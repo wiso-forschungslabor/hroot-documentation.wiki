@@ -15,12 +15,14 @@ This feature allows compensating participants using different currencies, credit
 hroot supports defining custom **Payment Types**. Each payment type is linked to a specific currency code and symbol. System budgets and session layouts adapt dynamically to the selected currency.
 
 ### 1.2. Configuration
-- Go to the admin settings under **Payment Types**.
+- Navigate to **Site Settings -> Payment Types** (`/admin/options/payment_types` under *Finance*).
 - Create a new payment type and configure:
-  - **Name**: e.g., "Standard Payout" or "Credit Points".
-  - **Symbol / Currency**: e.g., `€`, `$`, or `VP` (Subject participation credit hours).
-  - **Rounding rules**: Define decimal precision or if amounts should be rounded up (e.g. to the next full Euro).
-  - **Category**: Set whether it is a cash-based payment, banking-based, or credit-based.
+  - **Name Translations**: e.g., "Standard Payout" or "Credit Points".
+  - **Category**: Set whether it is cash (`cash`), bank transfer (`bank`), credit-based (`credits`), or voucher-based (`voucher`).
+  - **Accumulation Mode**: Direct payout per session (`direct_payout`) or accumulate in account (`accumulate_in_account`).
+  - **Unit / Symbol**: e.g., `€`, `$`, or `VP` (Subject participation credit hours). Monetary amounts use standard 2-decimal formatting; credit points support decimal increments.
+  - **Default Goal**: Default participation credit goal (e.g. `6.00` VP-hours).
+  - **Minimum Payout Threshold**: Minimum accumulated amount required before a user can submit a payout request.
 
 ### 1.3. Typical Use Case
 A research institute conducts two types of studies:
@@ -37,12 +39,8 @@ This feature manages the temporary provision of cash to experimenters conducting
 When participants are paid in cash immediately after a laboratory session, experimenters must receive physical cash in advance. The cash advance workflow tracks the amount of cash handed out to the experimenter, how much was paid to participants, and ensures that the remaining cash is returned and accounted for.
 
 ### 2.2. Configuration
-- Enable the **Advances Feature** globally in **Finance Settings** under Site Settings.
+- Enable **Vorschüsse/Budgets aktivieren** (`feature_advances`) in **Site Settings -> Finance** (`/admin/options/finance_settings`).
 - When configuring an experiment session, set the payment type to a cash category and request an advance for the estimated total payout.
-
-> [!NOTE]
-> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
-
 - Once approved, the advance is logged as "issued".
 - After the session has concluded, the experimenter goes to the session report to input the actual cash payouts and settles the remaining balance.
 - **Unprocessed Sessions Widget**: If an advance is issued but the session report has not been finalized and balanced, the session is flagged as "unprocessed" on the central administrator dashboard.
@@ -64,13 +62,9 @@ This feature allows detailed auditing and denomination tracking for physical cas
 For compliance and fraud prevention, labs must balance cash registers daily. The petty cash module tracks exactly which cash drawer is used, counts the physical starting and ending denominations (bills, coins, and rolls), and logs any deviations between calculated book values and actual cash counts.
 
 ### 3.2. Configuration
-- Enable **Cash Registers** in the Site Settings under Finance options.
-- Configure the allowed **Denominations** list (e.g., specifying counts for 50€, 20€, 10€, 5€ bills, and various coin values).
-
-> [!NOTE]
-> This feature requires the **Cash Registers** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
-
-- Set up one or more cash registers (e.g., "Lab Room 1 Register", "Lab Room 2 Register").
+- Enable **Kassenbuch aktivieren** (`feature_cash_registers`) under **Site Settings -> Finance** (`/admin/options/finance_settings`).
+- Configure the allowed **Denominations** list (bills, coins, and roll counts JSON format).
+- Set up one or more cash registers (e.g., "Lab Room 1 Register", "Lab Room 2 Register") under *Kassen-Verwaltung*.
 - When starting a laboratory day, the experimenter must open the cash register by entering the count of all bills and coins (starting balance).
 - At the end of the sessions, they count the physical cash drawer again to close the register (ending balance).
 - If the register is configured in the site settings, the system will prevent closing if the deviation exceeds a defined threshold unless a remark is provided.
@@ -92,12 +86,8 @@ This feature automates the synchronization of financial projections and actual e
 To prevent duplicate data entry, hroot can sync project budgets and actual session expenditures directly into Kimai. This is useful for large research projects where all university expenditures must be tracked in a central ERP or project management tool.
 
 ### 4.2. Configuration
-- Enable the **Kimai Integration** in the Site Settings.
-- Input the Kimai API URL and an administrative API token.
-
-> [!NOTE]
-> This feature requires the **Kimai Integration** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
-
+- Enable the **Kimai-Integration aktivieren** switch in **Site Settings -> Finance** (`/admin/options/finance_settings`).
+- Configure host credentials and API tokens under **Site Settings -> Kimai Synchronization** (`/admin/options/kimai`).
 - Map hroot experiments to Kimai Projects and hroot payment types to Kimai Activities.
 - **Budget Syncing**: In the experiment's budget settings, check "Sync with Kimai". The system will update the project budget inside Kimai whenever budget limits are altered in hroot.
 - **Expense Syncing**: In the session report view, clicking the **Sync with Kimai** button pushes the finalized participant payout totals and research assistant hours directly into Kimai as project expenses.
@@ -112,29 +102,27 @@ A department receives a 50,000 EUR third-party grant for a psychology study, whi
 
 ## 5. Banking & Payout Workflows
 
-This feature handles cashless payouts via bank transfers, collecting participant bank details securely and exporting bulk payment files.
+This feature handles cashless payouts via bank transfers, collecting participant bank details securely and processing payout requests.
 
 ### 5.1. Description
-For security and convenience, many laboratories do not keep physical cash. Instead, they transfer rewards directly to participants' bank accounts. hroot collects bank details (IBAN/BIC), validates them, and generates bank-compliant export files (such as SEPA XML) to automate the transfer process.
+For security and convenience, many laboratories transfer rewards directly to participants' bank accounts. hroot securely collects bank credentials (IBAN/BIC), restricts access to authorized financial personnel, and facilitates bulk payouts and exports.
 
 ### 5.2. Configuration
-- Go to Site Settings and enable **Bank Data Collection**.
-- Administrators can configure options to:
-
-> [!NOTE]
-> This feature requires the **Banking & Advances** switch to be enabled globally in the **Feature Switches** settings tab under *System & Plugins*.
-
-  - Mask bank details for non-admin experimenters to protect participant privacy.
-  - Require bank details to be entered before registering for sessions in specific pools (e.g. payout pools).
-- Configure the export format (e.g., SEPA ISO 20022 XML format).
+- **Enable Bank Data Collection**: In **Site Settings -> Finance** (`/admin/options/finance_settings`), check **Banking-Daten erfassen** (`feature_banking`) and optionally enable **BIC abfragen** (`ask_bic`) and **Banknamen abfragen** (`ask_bank`).
+- **Enforce per Pool**: In **Site Settings -> Participant Pools** (`/admin/options/pools`), check **Auszahlungsdaten (IBAN/BIC) erforderlich** (`requires_banking`) for pools that require bank details for study participation.
+- **Privacy & Permissions**: Bank details (`IBAN`, `BIC`, `Bank Name`, `Account Holder`) are protected and only visible to administrators with the `banking_admin` role. Standard admins and experimenters cannot see participant bank details.
+- **Payout Processing**: 
+  - If a payment type is configured for account accumulation, participants can submit payout requests from their dashboard once the balance reaches the minimum payout threshold.
+  - Financial administrators review and approve requests under **Site Settings -> Payout Requests** (`/admin/options/payout_requests`).
+  - Data can be exported using customized banking export profiles under **Site Settings -> Exports & Reports** (`/admin/options/export_profiles`).
 
 ### 5.3. Typical Use Case
-A university lab operates cashless.
-- The site settings have bank details enabled. A subject pool named "Paid Online Studies" is configured with `requires_banking=true`.
-- A participant registering for this pool is prompted to securely input their IBAN and BIC. The system strips spaces and validates the IBAN checksum automatically.
-- After completing a session, the participant is marked as "Participated" and the earned reward (e.g., 20 EUR) is pushed into the payment queue.
-- At the end of the week, the financial administrator goes to the **Payouts queue**, filters by the experiment, and clicks **Export SEPA XML**. 
-- The generated XML file, containing all participant names, IBANs, and transfer amounts, is uploaded directly to the university's banking portal to execute a single bulk wire transfer.
+A university lab operates cashless payouts:
+- Banking data collection is enabled and a subject pool named "Paid Online Studies" is configured with `requires_banking=true`.
+- A participant registering for this pool provides their IBAN and account holder name.
+- After completing sessions, earnings accumulate in the participant's account or are recorded per session.
+- The participant submits a payout request via their profile dashboard.
+- The Banking-Administrator goes to **Site Settings -> Payout Requests**, reviews the pending transfers, marks them as processed, and downloads the export file to execute the wire transfers via the university banking portal.
 
 ---
 

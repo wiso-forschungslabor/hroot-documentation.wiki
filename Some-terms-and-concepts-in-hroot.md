@@ -1,16 +1,24 @@
 ### Users and roles
 
-Users in hroot are categorized in three roles:
+Users in hroot are categorized into four distinct roles:
 
-- _Users_ are typically participants of experiments. They signup to hroot using a register page, they confirm their email address, and then they wait for invitations to experiments. Once they are selected and invited to experiments, they can interact with hroot to register for experiments and to choose their experiment sessions.
+- _Users_ (Subject / Participant accounts) are typically participants in experiments. They sign up to hroot via the registration page, confirm their email address, and receive invitations to experiments. Once invited, they can log in to register for sessions, manage their profile data, and request payouts.
 
-- Administrators (probably you) have access to all parts of the system. They can browse the user database, activate and deactivate users, send messages, create experiments and sessions and more. You should only give selected team members administrative access
+- _Experimenters_ have targeted permissions scoped to their assigned experiments. They can manage sessions, send messages to registered participants, conduct session admission (check-in), and complete session lab reports. They do not have access to global system settings or unassigned experiments.
 
-- Experimenters have limited privileges on their own experiments. They can only send messages to users in their experiments, and they don't have access to some parts of the system.
+- _Administrators_ manage day-to-day lab and experiment operations. They have broad access across all parts of the system: browsing the user database, managing subject pools, creating experiments, defining task templates, and configuring general settings.
+
+- _Banking-Administrators_ hold the highest privilege level in hroot. In addition to all standard administrator capabilities, they have exclusive access to financial governance, sensitive bank details (IBAN/BIC), SEPA transfer exports, cash advances/budgets, and full team task/availability governance.
+
+> [!NOTE]
+> The term **Staff** (*Personal*) refers collectively to all team members with administrative or experiment management capabilities (Administrators, Banking-Administrators, and Experimenters / Lab Assistants) who execute tasks, manage sessions, or record shift availabilities.
 
 ### Experiments and Sessions
 
-Experiments are the core of the hroot system. An experiment has assigned users (people who will get invited, but don't necessarily participate), participants (people who actually participate in a session) and experimenters (people who can change experiment settings, manage sessions and interact with the participants). At the moment, only administrators can create experiments, but we might add a "request experiment" workflow later.
+Experiments are the core of the hroot system. An experiment interacts with different categories of users:
+- **Assigned users**: registered pool users who are selected to receive invitations for the experiment, but have not yet necessarily signed up for a session.
+- **Participants**: users who actually sign up for and participate in a specific session.
+- **Experimenters**: staff members assigned to the experiment who can change experiment settings, manage sessions, take attendance, and interact with the participants.
 
 An experiment consists of one or more sessions, each session has a number of participants and a definitive time and location. Invited users can choose a session and experimenters can keep track of people who showed up, people who didn't show up and a number of other variables.
 

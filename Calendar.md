@@ -7,7 +7,7 @@ In the calendar each session is displayed with the name of the experiment and th
 
 In the week view there is additional information displayed, namely end time, location and experimenters when applicable.
 
-If sessions at a location are overlapping all the correspondig sessions are marked with a black warning sign. When hovering over such a session, all sessions overlapping with the session you are hovering over are highlighted in red.
+If sessions at the same location overlap in time (including setup and teardown times), the system automatically detects the collision and marks them with a warning icon in the calendar. When hovering over an overlapping session, all conflicting sessions are dynamically highlighted in red.
 
 ## Navigating the calendar
 
@@ -63,4 +63,4 @@ Starting with version 4.0, `hroot` offers enhanced ICS integration for syncing s
 - **Personal Calendar Links**: Users can generate a secure, tokenized personal link (`home/personal_calendar/:key`) to sync only their own assigned sessions and staff tasks directly to their private devices.
 
 ### 2. Custom ICS Templates
-Under site settings (Options > Calendar Templates), administrators can customize the content and formatting of the exported ICS calendar entries using template anchors (such as `#experiment_name`, `#session_info`, or `#location`).
+Under **Site Settings -> Appointment Emails (ICS)** (*Termin-Mails (ICS)* / `options/calendar_templates`), administrators can customize the content and formatting of the exported ICS calendar entries using template anchors (such as `#experiment_name`, `#session_info`, or `#location`).

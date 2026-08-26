@@ -1,26 +1,37 @@
-When you are logged in with the role 'admin', you can export data from Users and Sessions.
+When you are logged in with the role 'admin' or 'banking_admin', you can export data across Users, Sessions, Experiments, and Financial records.
 
-Using the user management page (4th link "Users" in the main menu), you can see the list of all registered users. On the upper right corner of the list you have the dropdown Menu "Data" and there you have three options: you can have a print preview _print view_ of the site or you can export the data with the options _Save as CSV_ or _Save as Excel_ to files at your preference.
+In the **Users** list, click on the **Aktionen** (*Current result*) dropdown menu in the top-right toolbar to choose from multiple export options:
+- **Save as CSV** (*CSV exportieren*): Exports the current filtered view to a CSV file.
+- **Save as Excel** (*Excel exportieren*): Exports the current filtered view to an Excel spreadsheet.
+- **Pforten-Export (PDF/TXT)**: Generates a gate check-in / entry list for campus security.
+- **Custom Export Profiles**: Downloads user data formatted according to saved custom export profiles.
 
-You can do the same with the list of sessions participants of an experiment.
+Similar export buttons are available on the **Sessions** participants list and **Experiments** overview.
 
 ---
 
 ## Custom Export Profiles
 
-Starting with version 4.0, administrators can create customized export templates called **Export Profiles** to standardize reporting formats.
+Administrators can create customized export templates called **Export Profiles** to standardize reporting formats and automate recurring downloads.
 
 ### Creating Export Profiles
-1. Navigate to **Site Settings** > **Export Profiles** (under `options/export_profiles`).
-2. Click **New Export Profile**.
+1. Navigate to **Site Settings -> Exports & Reports** (*Exporte & Berichte* under `options/export_profiles`).
+2. Click **New Export Profile** (*Neues Export-Profil anlegen*).
 3. Configure the profile details:
-   - **Name**: A descriptive name for the export (e.g. "Banking Payout Export").
-   - **Context**: The model context to export from (`User` or `SessionParticipation`).
-   - **Format**: Output file extension (`CSV` or `Excel`).
-   - **Fields**: Choose exactly which columns (including core database fields and custom fields) are included in the download.
-4. Save the profile. Once created, it appears as a selectable option under the **Data** dropdown list in user/session management.
+   - **Name**: A descriptive title for the export template (e.g. "SEPA Banking Payout Export" or "Lab Helper Attendance").
+   - **Context**: The model context to export from:
+     - `User`: Participant / User accounts directory.
+     - `Session`: Session participants and check-in statuses.
+     - `Experiment`: Experiment metadata and overview metrics.
+     - `Payout Request`: Accumulated payout requests ledger.
+     - `Banking`: Bank details and wire transfer exports.
+     - `Session Invoice`: Individual session cost breakdown.
+     - `Budget Invoice`: Experiment budget accounting overview.
+   - **Format**: File format (`CSV` or `Excel`).
+   - **Fields**: Check the precise database fields and custom profile attributes to include in the output columns.
+4. Save the profile. Once created, it appears automatically as an option under the export dropdowns on the respective management pages.
 
 ### Reporting Settings (Socio-demographic fields)
-At the bottom of the Export Profiles page, you can define which participant demographic fields (such as age, gender, or custom fields) should be displayed in the experiment reporting dashboard.
-- Select the target fields.
+At the bottom of the **Exports & Reports** settings page, you can define which participant demographic fields (such as age, gender, or custom fields) should be displayed in the experiment reporting dashboard.
+- Select the target socio-demographic fields.
 - Configure the **Top X** threshold (e.g. Top 5) to rank and aggregate minority selections under a grouped "Other/Sonstige" category in pool statistics.

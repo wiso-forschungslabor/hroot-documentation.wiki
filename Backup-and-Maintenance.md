@@ -21,42 +21,59 @@ cat backup.sql | docker compose exec -T db mysql -u hroot -p hroot_production
 
 ---
 
-##  Update Procedures
+## Update Procedures (Minor / Patch Updates)
 
-Follow these steps to update an existing `hroot` installation to the latest version:
+For a complete and detailed walkthrough of all update scenarios (including major upgrades, background jobs, and migrating to Docker), see [[Updating an existing installation]].
 
 ### Docker-based Instances
-1.  **Pull code**:
-    ```bash
-    git pull
-    ```
-2.  **Rebuild & restart containers**:
-    ```bash
-    docker compose up -d --build
-    ```
-3.  **Run database migrations**:
-    ```bash
-    docker compose exec web bin/rails db:migrate
-    ```
+1. **Backup database**:
+   ```bash
+   docker compose exec db mysqldump -u hroot -p${DATABASE_PASSWORD} ${DATABASE_NAME:-hroot_production} > backup_$(date +%F).sql
+   ```
+2. **Pull latest code**:
+   ```bash
+   git pull
+   ```
+3. **Rebuild & restart containers**:
+   ```bash
+   docker compose up -d --build
+   ```
+4. **Run database migrations**:
+   ```bash
+   docker compose exec web bundle exec rake db:migrate RAILS_ENV=production
+   ```
 
-### Manual Installations
-1.  **Pull code**:
-    ```bash
-    git pull
-    ```
-2.  **Install any new gems**:
-    ```bash
-    bundle install
-    ```
-3.  **Run migrations**:
-    ```bash
-    bin/rails db:migrate
-    ```
-4.  **Recompile Assets**:
-    ```bash
-    bin/rails assets:precompile
-    ```
-5.  **Restart server daemon** (e.g. Passenger or systemd service).
+### Manual (Bare-Metal) Installations
+1. **Backup database**:
+   ```bash
+   mysqldump -u <db_user> -p <db_name> > backup_$(date +%F).sql
+   ```
+2. **Pull latest code**:
+   ```bash
+   git pull
+   ```
+3. **Install gems**:
+   ```bash
+   bundle install
+   ```
+4. **Run database migrations**:
+   ```bash
+   RAILS_ENV=production bundle exec rake db:migrate
+   ```
+5. **Recompile assets**:
+   ```bash
+   RAILS_ENV=production bundle exec rake assets:clobber
+   RAILS_ENV=production bundle exec rake assets:precompile
+   ```
+6. **Update cronjobs**:
+   ```bash
+   RAILS_ENV=production bundle exec whenever --update-crontab
+   ```
+7. **Restart application server**:
+   ```bash
+   touch tmp/restart.txt  # for Passenger
+   # or: sudo systemctl restart apache2 / nginx / puma
+   ```
 
 ---
 

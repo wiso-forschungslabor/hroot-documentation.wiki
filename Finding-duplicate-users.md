@@ -6,29 +6,33 @@ In `hroot`, administrators can identify and manage duplicate participant profile
 ## 1. Where to Access Duplicate Search
 
 There are two primary locations in `hroot` to manage duplicates:
-1.  **Duplicate Accounts Tab:** Navigate to **Site Settings > Duplicate Accounts** in the administration menu. This displays a list of active accounts matching the primary duplicate parameters.
-2.  **User Search Filters:** Go to **User Management**. In the filter sidebar under the **Duplicates** section, check the respective options to filter the user list directly.
+1.  **Duplicate Users Settings:** Navigate to **Site Settings -> Duplicate Users** (*Doppelte Benutzer* / `/admin/options/duplicate_checks` under *Participants & Master Data*). This allows administrators to customize, enable/disable, and configure the duplicate detection rules.
+2.  **User Search Filters:** Go to **Users** (`/admin/users`). In the filter sidebar under the **Duplicate accounts** (*Doppelte Benutzer*) section, check the respective options to filter the user list directly.
 
 ---
 
 ## 2. Types of Duplicate Checks
 
-The system performs two distinct automated matching queries:
+The system performs three automated default matching queries (which can be customized in Site Settings):
 
-### Match Type A: Identical First & Last Names (`duplicates`)
-*   **Query Condition:** Matches accounts where the **First Name** AND the **Last Name** are exactly identical (`firstname` and `lastname`).
+### Match Type A: Identical First & Last Names (`name`)
+*   **Query Condition:** Matches accounts where the **First Name** AND the **Last Name** are identical (`firstname` and `lastname`).
 *   **Use Case:** Catching simple re-registrations under the same name but using a different email address.
 
-### Match Type B: Identical Last Name & Date of Birth (`duplicates_birthdate`)
-*   **Query Condition:** Matches accounts where the **Last Name** AND the **Date of Birth** (custom birthday) are exactly identical (`lastname` and `custom_birthday`).
+### Match Type B: Identical Last Name & Date of Birth (`birthday`)
+*   **Query Condition:** Matches accounts where the **Last Name** AND the **Date of Birth** (`lastname` and birthday custom field) are identical.
 *   **Use Case:** Catching users who register with a slightly different first name (e.g., "John" vs. "Johnny" or "Jon") but share the same family name and birth date.
+
+### Match Type C: Identical Bank Details (`iban`)
+*   **Query Condition:** Matches accounts with an identical **IBAN** (`iban`).
+*   **Use Case:** Catching users who attempt to create multiple participant accounts to participate multiple times while utilizing the same bank account for payouts.
 
 ---
 
 ## 3. Managing Duplicate Accounts
 
 When duplicates are listed:
-*   **Displayed Fields:** The interface shows the role, email address, course of study, number of no-shows (#N), number of participations (#P), and the registration date.
-*   **Exclusion:** Users who are marked as deleted (anonymized/inactive) are automatically excluded from the duplicate search queries.
-*   **Resolution:** Administrators can click through to the individual profiles to merge or delete duplicate entries as needed.
+*   **Visual Indicators:** Matching profiles display warning icons in the user list. Hovering over the icon displays the specific duplicate detection reason.
+*   **Merging Accounts:** Select the suspected accounts using the checkboxes in the **Users** overview, click **Aktionen** (*Current result*), and select **Benutzer zusammenführen...** (*Merge Users*) to inspect profile data side-by-side and merge them into a single primary account.
+*   **Exclusion:** Users who are marked as permanently deleted (anonymized/inactive) or pairs explicitly marked as "ignored duplicates" are excluded from duplicate matching.
  

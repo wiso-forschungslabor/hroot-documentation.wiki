@@ -1,6 +1,6 @@
-When you are logged in with the role 'admin', you can browse all experiments of the database using the user management page (3rd link "Experiments" in the main menu).
+When you are logged in with the role 'admin' or 'banking_admin', you can browse all experiments in the database using the **Experiments** page (5th link "Experiments" in the main navigation menu).
 
-In the list overview it is possible to create a new experiment, via the menu item “new experiment“. Moreover in a typical installation you will see 
+In the list overview it is possible to create a new experiment, via the menu item “New Experiment“. Moreover in a typical installation you will see:
 
 * the name of the experiment in blue, if the experiment is active
 * the name of the experiment in gray, if the experiment is done
@@ -10,9 +10,17 @@ In the list overview it is possible to create a new experiment, via the menu ite
 
 If you select an experiment, an overview of all sessions (grouped and ungrouped) for the selected experiment will be shown.
 
-In the overview you can create a new session, edit already existing sessions, browse the list of registered participants of each session, group and ungroup sessions, duplicate sessions and delete sessions.
+In the overview you can create new sessions, edit existing sessions, view participants, duplicate sessions, and delete sessions.
 
-New sessions can be created with the button "create new session". You need to enter all relevant session data for the session, such as date and time (start and duration of the session), participants needed, reserve participants, setup time, etc.
+### Grouping and Ungrouping Sessions
+You can group or ungroup sessions in two ways:
+1. **In the Sessions List**: In each session's **Actions** (*Aktionen*) dropdown menu, options to group sessions appear automatically:
+   - *Group this session with...*: Displays other ungrouped sessions that currently have no participants registered.
+   - *Add to group X*: Adds the session to an existing session group (provided the group has no participants yet).
+   - *Remove from group*: Ungroups a session (visible for grouped sessions that have no participants yet).
+2. **In Batch Creation**: When creating sessions via the **Batch-Sessions anlegen** tool (accessed via the arrow dropdown next to "New Session"), select multiple session rows and click the toolbar buttons **Markierte gruppieren** (*Group selected*) or **Gruppierung aufheben** (*Ungroup selected*).
+
+New sessions can be created with the button "Create new session" or "Batch-Sessions anlegen". You need to enter all relevant session data, such as date and time (start and duration), participants needed, reserve participants, setup time, etc.
 
 ---
 
