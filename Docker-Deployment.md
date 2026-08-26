@@ -1,15 +1,21 @@
 
 This guide details the setup and configuration of `hroot` using Docker and Docker Compose. This is the recommended approach for version 4.0+ as it isolates dependencies and simplifies updates.
 
-##  Prerequisites
+## Prerequisites & Initial Configuration
 
-Ensure you have Docker and Docker Compose v2 installed on your system:
+1. Ensure you have Docker and Docker Compose v2 installed on your system:
+   ```bash
+   sudo apt update
+   sudo apt install docker-compose-v2
+   sudo usermod -aG docker $USER # Log out and back in to apply
+   ```
 
-```bash
-sudo apt update
-sudo apt install docker-compose-v2
-sudo usermod -aG docker $USER # Log out and back in to apply
-```
+2. **Initialize `.env` and Generate Secrets Automatically (Recommended)**:
+   Run the included initialization script to create `.env` and automatically generate a secure `SECRET_KEY_BASE`, WebPush `VAPID` keys, and database passwords:
+   ```bash
+   ./bin/init-env
+   ```
+   *Then open `.env` to configure your `APP_DOMAIN` and `CONTACT_EMAIL` (see [[Environment Configuration]]).*
 
 ---
 
@@ -20,10 +26,10 @@ Based on your infrastructure needs (identified in the [Decision Matrix](Installa
 ### Scenario A: Standalone Docker (Standard Setup)
 *Best for: A dedicated server running only a single `hroot` instance, where Docker handles SSL automatically on ports 80/443.*
 
-Make sure your `.env` file is configured (see [Environment Configuration](Environment-Configuration.md)), then start the containers:
+Start the containers:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
 
 ---
