@@ -8,6 +8,7 @@
 
 1. [[Installation]]
    1. [[Docker Deployment]]
+      * [[Docker Multi-Instance Setup]]
    2. [[Manual Deployment]]
       * [[Ruby and the RVM]]
       * [[MySQL]]
