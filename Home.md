@@ -1,7 +1,20 @@
-Welcome to the documentation for **hroot** (Hamburg Registration and Organization Tool) — a web-based platform for organizing and administering laboratory and online experiments, recruiting participants, and managing subject pools.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiso-forschungslabor/hroot/master/app/assets/images/hroot_logo_social_preview.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="640">
+</p>
+
+<h1 align="center">HROOT Documentation</h1>
+<p align="center"><strong>Hamburg Registration and Organization Online Tool — Version 4.0</strong></p>
+
+<p align="center">
+  A web-based recruitment and management platform for experimental research laboratories and academic institutions.
+</p>
+
+---
+
+Welcome to the documentation for **HROOT** (Hamburg Registration and Organization Tool) — a web-based platform for organizing and administering laboratory and online experiments, recruiting participants, and managing subject pools.
 
 > [!NOTE]
-> This documentation covers **hroot version 4.0**, including Docker-based deployment, Shibboleth SAML Single Sign-On, online survey integrations, dynamic site settings, staff scheduling, flexible payments, and multi-pool support.
+> This documentation covers **HROOT version 4.0**, including Docker-based deployment, Shibboleth SAML Single Sign-On, online survey integrations, dynamic site settings, staff scheduling, flexible payments, and multi-pool support.
 
 ---
 
