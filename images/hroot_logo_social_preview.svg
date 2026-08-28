@@ -35,14 +35,11 @@
       }
     </style>
   </defs>
-
   <rect width="923" height="417" class="bg" rx="110" ry="110" />
-
   <g id="logo-lockup">
-    <!-- Both "hroot" and subtitles start at exact same X = 58 -->
-    <text x="58" y="269" class="main-brand">hroot</text>
-    <circle cx="816" cy="226" r="46" fill="#e2001a" />
-    <text x="58" y="315" class="subtitle">HAMBURG REGISTRATION AND</text>
-    <text x="58" y="357" class="subtitle">ORGANIZATION ONLINE TOOL</text>
+    <text x="58.0" y="269.0" class="main-brand">hroot</text>
+    <circle cx="816.0" cy="226.0" r="46" fill="#e2001a" />
+    <text x="58.0" y="315.0" class="subtitle">HAMBURG REGISTRATION AND</text>
+    <text x="58.0" y="357.0" class="subtitle">ORGANIZATION ONLINE TOOL</text>
   </g>
 </svg>
