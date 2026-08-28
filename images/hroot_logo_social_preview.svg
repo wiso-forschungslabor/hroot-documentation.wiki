@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 923 479" width="923" height="479">
   <defs>
     <style>
       @font-face {
@@ -13,9 +13,7 @@
         font-weight: 300;
         font-style: normal;
       }
-      .uhh-bg {
-        fill: #0371bb;
-      }
+      .bg { fill: #0371bb; }
       .main-brand {
         font-family: 'TheSansUHH-Black', sans-serif;
         font-size: 285px;
@@ -27,9 +25,9 @@
       }
       .subtitle {
         font-family: 'TheSansUHH-SemiLightCaps', sans-serif;
-        font-size: 36.5px;
+        font-size: 46.0px;
         font-weight: 300;
-        letter-spacing: 3.2px;
+        letter-spacing: 4.2px;
         text-transform: uppercase;
         text-anchor: start;
         dominant-baseline: alphabetic;
@@ -38,16 +36,17 @@
     </style>
   </defs>
 
-  <rect width="1280" height="640" class="uhh-bg" />
+  <rect width="923" height="479" class="bg" />
 
   <g id="logo-lockup">
-    <!-- "hroot" wordmark with reduced padding -->
-    <text x="110" y="390" class="main-brand">hroot</text>
+    <!-- "hroot" wordmark -->
+    <text x="58" y="269" class="main-brand">hroot</text>
 
-    <!-- Large Circular Red Dot on the baseline -->
-    <circle cx="860" cy="344" r="46" fill="#e2001a" />
+    <!-- Solid Red Circle Dot on baseline -->
+    <circle cx="816" cy="223" r="46" fill="#e2001a" />
 
-    <!-- Subtitle left-aligned to X=110 -->
-    <text x="110" y="475" class="subtitle">HAMBURG REGISTRATION AND ORGANIZATION ONLINE TOOL</text>
+    <!-- 2-Line Subtitle -->
+    <text x="58" y="354" class="subtitle">HAMBURG REGISTRATION AND</text>
+    <text x="58" y="419" class="subtitle">ORGANIZATION ONLINE TOOL</text>
   </g>
 </svg>
