@@ -6,16 +6,17 @@ This guide is for administrators installing `hroot` directly on a Linux server w
 
 ---
 
-##  System Requirements
+## 📋 System Requirements
 
 Install the necessary system packages (example for Ubuntu/Debian):
 
 ```bash
 sudo apt update
-sudo apt install build-essential pkg-config libmysqlclient-dev libvips42 git curl
+sudo apt install build-essential pkg-config libmysqlclient-dev libvips42 git curl nodejs
 ```
 
 *   **Ruby**: Version 3.3.6 (Installation via [RVM](Ruby-and-the-RVM) recommended).
+*   **JavaScript Runtime**: Node.js (v18+ recommended) or any ExecJS-compatible runtime for asset precompilation.
 *   **Database**: MySQL 8.0+ or MariaDB.
 
 ---
