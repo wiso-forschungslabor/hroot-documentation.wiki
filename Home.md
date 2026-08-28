@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiso-forschungslabor/hroot/master/app/assets/images/hroot_logo_social_preview.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="640">
+  <img src="images/hroot_logo_social_preview.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="640">
 </p>
 
 <h1 align="center">HROOT Documentation</h1>
