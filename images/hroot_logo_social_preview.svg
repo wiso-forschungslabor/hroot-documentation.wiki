@@ -36,7 +36,7 @@
     </style>
   </defs>
 
-  <rect width="923" height="417" class="bg"  />
+  <rect width="923" height="417" class="bg" rx="110" ry="110" />
 
   <g id="logo-lockup">
     <text x="58" y="269" class="main-brand">hroot</text>
