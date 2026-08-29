@@ -70,10 +70,10 @@ Follow these step-by-step instructions when updating an existing `hroot 4.x` ins
    diff -u .env .env.example
    ```
 5. **Check Ruby version**:
-   Verify that your active Ruby version matches `.ruby-version` (e.g., `3.3.6`):
+   Verify that your active Ruby version matches `.ruby-version` (e.g., `4.0.6`):
    ```bash
    ruby -v
-   # If an upgrade is required: rvm use 3.3.6 --default
+   # If an upgrade is required: rbenv install 4.0.6 && rbenv global 4.0.6
    ```
 6. **Install / Update Gems**:
    ```bash
@@ -110,15 +110,15 @@ Follow these step-by-step instructions when updating an existing `hroot 4.x` ins
 
 ### 2. Upgrading Ruby and Rails Framework
 
-When upgrading across major milestone releases (e.g. upgrading to `hroot` v4.0+), you must upgrade Ruby to **`3.3.6`**.
+When upgrading across major milestone releases (e.g. upgrading to `hroot` v4.0+), you must upgrade Ruby to **`4.0.6`** (or the version specified in [`.ruby-version`](file:///.ruby-version)).
 
 #### Option A: Docker
 Docker manages the Ruby and Rails runtime automatically inside `docker/Dockerfile`. Rebuilding your containers (`docker compose up -d --build`) applies the updated runtime without host changes.
 
-#### Option B: Manual Installation (using RVM)
+#### Option B: Manual Installation (using rbenv)
 ```bash
-rvm install 3.3.6
-rvm use 3.3.6 --default
+rbenv install 4.0.6
+rbenv global 4.0.6
 gem install bundler
 bundle install
 ```

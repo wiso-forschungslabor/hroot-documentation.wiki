@@ -15,7 +15,7 @@ sudo apt update
 sudo apt install build-essential pkg-config libmysqlclient-dev libvips42 git curl nodejs
 ```
 
-*   **Ruby**: Version 3.3.6 (Installation via [RVM](Ruby-and-the-RVM) recommended).
+*   **Ruby**: Version 4.0.6 (Installation via [rbenv](Ruby-and-rbenv) recommended).
 *   **JavaScript Runtime**: Node.js (v18+ recommended) or any ExecJS-compatible runtime for asset precompilation.
 *   **Database**: MySQL 8.0+ or MariaDB.
 
@@ -24,10 +24,11 @@ sudo apt install build-essential pkg-config libmysqlclient-dev libvips42 git cur
 ## ⚙️ Setup and Installation
 
 ### 1. Ruby & Gems
-Ensure you are in the project root directory. If using RVM:
+Ensure you are in the project root directory. If using rbenv:
 
 ```bash
-rvm install 3.3.6 --with-jemalloc
+rbenv install 4.0.6
+gem install bundler
 bundle install
 ```
 

@@ -37,8 +37,9 @@ Once you have determined your target scenario, follow the step-by-step instructi
 2. Configure your environment keys in **[[Environment Configuration]]**.
 
 ### Path B: Manual Setup (No Docker)
-1. Read the software prerequisites in **[[Ruby and the RVM]]**, **[[MySQL]]**, and **[[Git]]**.
+1. Read the software prerequisites in **[[Ruby and rbenv]]**, **[[MySQL]]**, and **[[Git]]**.
 2. Run code checkout and server provisioning steps in **[[Manual Deployment]]**.
+
 
 ---
 

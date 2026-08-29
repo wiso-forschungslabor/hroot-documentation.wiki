@@ -22,7 +22,7 @@ Welcome to the documentation for **HROOT** (Hamburg Registration and Organizatio
 1. [[Installation]]
    1. [[Docker Deployment]]
    2. [[Manual Deployment]]
-      * [[Ruby and the RVM]]
+      * [[Ruby and rbenv]]
       * [[MySQL]]
       * [[Git]]
       * [[Production server with Phusion Passenger]]

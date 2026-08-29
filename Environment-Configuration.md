@@ -14,6 +14,7 @@ A template is provided as [`.env.example`](.env.example). You should copy this f
 | `APP_DOMAIN` | `localhost` | The hostname of your hroot instance (e.g., `hroot.example.com`). **Do not include http:// or trailing slashes.** |
 | `APP_SUBPATH` | *(empty)* | If hroot is served from a subdirectory (e.g., `/hroot`), enter it here. |
 | `APP_PROTOCOL` | `https` | Set to `https` (highly recommended for production) or `http`. |
+| `RAILS_LOG_LEVEL` | `info` | Logging verbosity: `debug`, `info`, `warn`, `error`, or `fatal`. |
 | `PROXY_HTTP_PORT` | `80` | External HTTP port for Nginx proxy. |
 | `PROXY_HTTPS_PORT` | `443` | External HTTPS port for Nginx proxy. |
 | `APP_LOGO_PATH` | `mainlogo.png` | Custom logo path. Can be an asset filename, a file in `/public/`, or a full URL. |
