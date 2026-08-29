@@ -116,6 +116,10 @@ When upgrading across major milestone releases (e.g. upgrading to `hroot` v4.0+)
 Docker manages the Ruby and Rails runtime automatically inside `docker/Dockerfile`. Rebuilding your containers (`docker compose up -d --build`) applies the updated runtime without host changes.
 
 #### Option B: Manual Installation (using rbenv)
+> [!NOTE]
+> **Migrating from Legacy RVM:**  
+> `hroot 4.0+` uses `rbenv` instead of RVM to avoid shell overrides and environment variable collisions (`GEM_HOME`/`GEM_PATH`). If your server still uses RVM, see the migration checklist in [[Ruby and rbenv]].
+
 ```bash
 rbenv install 4.0.6
 rbenv global 4.0.6

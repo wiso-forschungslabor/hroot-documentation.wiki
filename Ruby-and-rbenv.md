@@ -6,6 +6,25 @@ Most Linux distributions have a system Ruby package, but because Rails applicati
 
 ---
 
+## 💡 Why rbenv instead of RVM?
+
+Earlier versions of `hroot` recommended **RVM** (Ruby Version Manager). Starting with `hroot 4.0`, **rbenv** is the official recommendation for manual deployments for the following reasons:
+
+1. **Lightweight and Non-Intrusive:**  
+   Unlike RVM, which overrides shell built-ins (such as `cd`) and injects complex shell functions, `rbenv` works simply by inserting a `shims` directory into your `PATH`. It leaves your shell clean and unmodified.
+2. **Reliable Automation & Background Jobs (Cron / Systemd):**  
+   RVM requires special environment wrappers (`rvm-exec` or sourcing scripts) inside cron jobs or automated deployment scripts. With `rbenv`, any background job (such as `whenever` or systemd) seamlessly resolves `/home/hroot/.rbenv/shims/ruby` and `bundle` without environment loading hurdles.
+3. **No Environment Variable Collisions (`GEM_HOME` / `GEM_PATH`):**  
+   RVM frequently sets persistent `GEM_HOME` and `GEM_PATH` variables across user sessions. When upgrading Ruby versions, this often caused binary incompatibility warnings (*"missing extensions"* for compiled gems like `mysql2`, `puma`, or `ffi`). `rbenv` avoids setting these variables and lets Bundler handle gem isolation.
+4. **Obsolete Gemsets:**  
+   Gemsets are no longer needed in modern Rails ecosystems because `Bundler` and `Gemfile.lock` provide strict, per-project dependency isolation.
+
+> [!TIP]
+> **Upgrading an existing RVM server:**  
+> If your server previously ran RVM, simply remove the RVM lines (`source ~/.rvm/scripts/rvm` and `export PATH="$PATH:$HOME/.rvm/bin"`) from `~/.bashrc`, `~/.bash_profile`, and `~/.profile`, and unset `GEM_HOME` and `GEM_PATH`.
+
+---
+
 ## 1. Prerequisites (Ubuntu / Debian)
 
 Before compiling Ruby, install the necessary development headers and build dependencies:
