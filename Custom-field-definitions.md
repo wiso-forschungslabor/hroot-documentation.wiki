@@ -1,6 +1,25 @@
+# Custom Field Definitions
+
 Most labs need to introduce some custom field definitions - `hroot` provides a simple mechanism for customization: You can add additional fields to the user table.
 
 Starting with version 4.0, custom fields can be managed **directly via the admin interface** (UI), removing the need to edit configuration files manually.
+
+---
+
+## Table of Contents
+
+- [1. Custom Fields UI Management](#1-custom-fields-ui-management)
+  - [Creating and Editing Custom Fields in the UI](#creating-and-editing-custom-fields-in-the-ui)
+    - [General Properties](#general-properties)
+    - [Additional Options](#additional-options)
+    - [Conditional Display & Requirement Rules](#conditional-display--requirement-rules)
+- [2. Integrated Translations Editor](#2-integrated-translations-editor)
+- [3. Database Sync & Lifecycle](#3-database-sync--lifecycle)
+- [4. File-based Configuration (`config.customfields`)](#4-file-based-configuration-configcustomfields)
+  - [Complete Configuration Options](#complete-configuration-options)
+  - [Conditional Display Example](#conditional-display-example-configenvironmentsproductionrb)
+  - [Constraints & Incompatibilities](#constraints--incompatibilities)
+  - [Example Configuration](#example-configuration)
 
 ---
 
