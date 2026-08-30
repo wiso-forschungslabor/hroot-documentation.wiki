@@ -1,48 +1,55 @@
-
-To install `hroot`, you will need a copy of the source code (typically a fork of the main repository, allowing you to track upstream updates). This page helps you choose the correct deployment path for your laboratory and redirects you to the detailed configuration steps.
+To install `hroot`, choose the deployment method that fits your laboratory's infrastructure, customization needs, and technical policies.
 
 ---
 
-## Choosing Your Deployment Scenario
+## Choosing Your Deployment Method
 
-Use the comparative matrix below to decide which deployment path fits your infrastructure, security requirements, and technical expertise.
+Use the comparative matrix below to decide which deployment path to follow:
 
-### 1. Docker vs. Manual Deployment
+### 1. Decision & Recommendation Matrix
 
-| Feature | Docker Deployment (Recommended) | Manual Deployment (Legacy) |
-| :--- | :--- | :--- |
-| **Setup Speed** | **Fast (minutes)**: Pre-packaged dependencies. | **Medium**: Requires manual installation of Ruby/MySQL. |
-| **Isolation** | **High**: Runs in secure, separate containers. | **None**: Runs directly on host OS libraries. |
-| **System Maintenance** | **Low**: Container images are updated automatically. | **High**: Manual OS package & Ruby updates required. |
-| **Host Support** | Any Linux OS with Docker Engine. | Certified mostly on Ubuntu Server LTS editions. |
+| Deployment Method | Best For | When to Choose | Key Characteristics |
+| :--- | :--- | :--- | :--- |
+| **1.i. [[Docker (precompiled)]]**<br>*(Standard & Recommended)* | **Production Labs & Standard Setups** | Choose this if you want the **fastest, zero-touch setup** without modifying Ruby code. | • Prebuilt images from `ghcr.io`<br>• Automated secret generation<br>• Full Setup Wizard at `/setup`<br>• 1-Click In-App updates |
+| **1.ii. [[Docker (self-compiled)]]**<br>*(Build from Source)* | **Custom Features, Theming & Local Dev** | Choose this if your laboratory plans to **modify source code**, add custom features/CSS, or test local branches, while keeping container isolation. | • Built locally with `Dockerfile`<br>• CLI-first `.env` configuration<br>• Independent of remote registry<br>• Full Docker Compose isolation |
+| **1.iii. [[Manual Deployment]]**<br>*(Legacy Bare-Metal)* | **Environments where Docker is Forbidden** | Choose this only if institutional IT policies **prohibit Docker** on your server. | • Runs directly on host OS<br>• Native Ruby, rbenv, Passenger/Puma<br>• Manual system package maintenance |
+
+---
 
 ### 2. Selecting Your Docker Compose Setup Mode
 
-If you choose the Docker deployment method, select one of the following scenarios based on your server architecture:
+If you deploy using Docker (precompiled or self-compiled), select one of the following scenarios based on your server architecture:
 
 | Scenario | Mode | Purpose | Routing & SSL Management |
 | :--- | :--- | :--- | :--- |
 | **A. Standard Setup** | Standalone Compose | A dedicated server hosting only one `hroot` instance. | Handled automatically by the built-in web container. |
 | **B. Shared Proxy** | Multi-Instance Compose | Hosting multiple instances/labs on a single server. | Routed through a central reverse proxy with shared SSL certificates. |
 | **C. App-Only** | External Host Proxy | Integrating with existing web servers on your Linux host. | Traffic is passed directly to the app container via NGINX/Apache on the host. |
+| **D. External Database** | Remote DB Compose | Connecting `hroot` to an existing university MySQL server. | Uses remote database credentials configured via `.env` or `/setup`. |
 
 ---
 
-## Installation Paths
+## Detailed Installation Guides
 
-Once you have determined your target scenario, follow the step-by-step instructions:
+Proceed to the step-by-step documentation for your chosen method:
 
-### Path A: Docker Deployment (Recommended)
-1. Proceed to **[[Docker Deployment]]** to install Docker and start the containers in your chosen mode.
-2. Configure your environment keys in **[[Environment Configuration]]**.
-
-### Path B: Manual Setup (No Docker)
-1. Read the software prerequisites in **[[Ruby and rbenv]]**, **[[MySQL]]**, and **[[Git]]**.
-2. Run code checkout and server provisioning steps in **[[Manual Deployment]]**.
-
+1. **[[Docker (precompiled)]]**: Pre-built container images, zero-touch secret generation, and in-browser setup wizard.
+   * *See also:* **[[Docker Multi-Instance Setup]]** for hosting multiple laboratories on one server.
+2. **[[Docker (self-compiled)]]**: Compiling from local source code, customizing features, and CLI-based configuration.
+3. **[[Manual Deployment]]**: Bare-metal installation on Ubuntu Linux with native Ruby, MySQL, and Phusion Passenger.
+   * **[[Ruby and rbenv]]**
+   * **[[MySQL]]**
+   * **[[Git]]**
+   * **[[Production server with Phusion Passenger]]**
+   * **[[Cronjob for background task]]**
 
 ---
 
-## Initial Configuration & Maintenance
-*   **[[Environment Configuration]]**: Secrets, security keys, Web Push keys, and migrating old `production.rb` settings to `.env`.
-*   **[[Backup and Maintenance]]**: Backup workflows, updating the code, and mail relay setup checklists.
+## Initial Configuration & Administration
+
+* **[[Environment Configuration]]**: Comprehensive catalog of all `.env` environment variables and security settings.
+* **[[Backup and Maintenance]]**: Database snapshot routines, updates, and maintenance tasks.
+* **[[Starting a local server and running automated tests]]**: Running test suites and development servers.
+* **[[Basic configuration]]**: Initial system branding and laboratory rules.
+* **[[Language configuration and timezone]]**: Configuring default locales and timezones.
+* **[[Custom field definitions]]**: Setting up participant registration fields and questionnaires.
