@@ -1,5 +1,3 @@
-# Multi-Instance and Shared Proxy Docker Setup
-
 This guide details how to host multiple independent laboratories or multiple `hroot` environments (e.g. production, staging, testing) on the same physical or virtual server using a shared reverse proxy and automated SSL management.
 
 ---
