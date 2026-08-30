@@ -1,5 +1,3 @@
-# Upgrading a Bare-Metal Installation from hroot v3.x to v4.0
-
 This guide details the complete procedure for upgrading an existing **bare-metal (non-Docker)** `hroot v3.x` installation directly on your Linux server to **hroot v4.0+**, retaining native hosting with Ruby, MySQL, and Phusion Passenger or Puma.
 
 ---
