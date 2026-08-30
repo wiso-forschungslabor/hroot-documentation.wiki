@@ -6,10 +6,10 @@ This guide details the setup and configuration of `hroot` using Docker and Docke
 
 Depending on your institutional requirements and infrastructure, you can deploy `hroot` using one of three primary deployment methods:
 
-### 1.i. Precompiled Docker Deployment (Standard & Recommended)
-*Best for: Production environments, laboratories seeking fast, reliable updates without build overhead.*
+### 1.i. Precompiled Zero-Touch Docker Deployment (Standard & Recommended)
+*Best for: Production environments, laboratories seeking fast, reliable zero-touch setup and updates without build overhead.*
 
-In this standard mode, prebuilt and optimized container images are pulled directly from the GitHub Container Registry (`ghcr.io/wiso-forschungslabor/hroot:latest` or your fork's registry).
+In this standard mode, prebuilt and optimized container images are pulled directly from the GitHub Container Registry (`ghcr.io/wiso-forschungslabor/hroot:latest`). App secrets (`SECRET_KEY_BASE`, WebPush VAPID keypairs, and internal database passwords) are generated automatically on first container launch.
 
 > [!NOTE]
 > **Registry Authentication (`ghcr.io`):**  
@@ -22,29 +22,47 @@ In this standard mode, prebuilt and optimized container images are pulled direct
 >    When prompted for the password, paste your GitHub Personal Access Token.
 
 * **Key Advantages:**
-  * **Instant Start:** No time-consuming gem compilation or asset precompilation on your host server.
-  * **Minimal Server Resource Footprint:** Requires very little CPU/RAM during updates.
-  * **One-Click In-App Updates:** Allows seamless updates directly through the `hroot` Admin UI.
+  * **Instant Zero-Touch Start:** No gem/asset compilation, and no manual `.env` file editing required prior to launching containers.
+  * **Full In-Browser Setup:** Database choice (internal Compose DB vs. external MySQL/MariaDB), schema migrations, SMTP/IMAP mail settings, and initial banking administrator account creation are completed directly through the Setup Wizard at `/setup`.
+  * **One-Click In-App Updates:** Seamless version checks and updates directly in the Admin UI.
 * **Execution:**
-  ```bash
-  docker compose pull
-  docker compose up -d
-  ```
+  1. Start the containers with your target domain and setup security token:
+     ```bash
+     APP_DOMAIN=hroot.example.org HROOT_SETUP_TOKEN=your-secure-setup-token docker compose up -d
+     ```
+     *(Or create a minimal 2-line `.env` containing `APP_DOMAIN` and `HROOT_SETUP_TOKEN`).*
+  2. Open `https://hroot.example.org/setup` in your browser.
+  3. Enter your `HROOT_SETUP_TOKEN` to unlock the Setup Assistant, test database connection, initialize schema, configure mail, and create your initial banking administrator account.
 
 ---
 
-### 1.ii. Self-Compiled Docker Deployment (Build from Source)
-*Best for: Local development, active feature development, or custom forks without GitHub Actions CI/CD.*
+### 1.ii. Self-Compiled & Classic CLI-First Docker Deployment (Build from Source / Headless)
+*Best for: Local development, active feature development, custom forks without CI/CD, or headless server provisioning (e.g. Ansible).*
 
-In this mode, Docker compiles the application image directly on your server from the local source code and `Dockerfile`.
+In this mode, Docker compiles the application image directly on your server from the local source code and `Dockerfile`, and all environment variables are pre-configured in `.env` before container launch.
 
 * **Key Advantages:**
-  * Allows testing uncommitted or experimental code changes immediately.
+  * Complete control over source code changes and build options.
   * Runs independently of any remote container registry.
 * **Execution:**
-  ```bash
-  docker compose up -d --build
-  ```
+  1. Clone the repository and navigate into the folder:
+     ```bash
+     git clone https://github.com/wiso-forschungslabor/hroot.git
+     cd hroot
+     ```
+  2. Initialize the environment template and generate secure keys automatically:
+     ```bash
+     ./bin/init-env
+     ```
+  3. Open `.env` in an editor (e.g. `nano .env`) to pre-configure `APP_DOMAIN`, `DATABASE_*`, `SMTP_*`, and application features.
+  4. Build and start containers:
+     ```bash
+     docker compose up -d --build
+     ```
+  5. Initialize the database schema and create the superuser via CLI:
+     ```bash
+     docker compose exec web bin/docker-setup
+     ```
 
 ---
 
@@ -57,7 +75,7 @@ If Docker is not available in your environment, `hroot` can be installed directl
 
 ---
 
-## 2. Prerequisites & Initial Configuration
+## 2. Prerequisites & Docker Installation
 
 1. **Install Docker and Docker Compose v2:**
    ```bash
@@ -65,13 +83,6 @@ If Docker is not available in your environment, `hroot` can be installed directl
    sudo apt install docker-compose-v2
    sudo usermod -aG docker $USER # Log out and back in to apply
    ```
-
-2. **Initialize `.env` and Generate Secrets Automatically (Recommended):**
-   Run the included initialization script to create `.env` and automatically generate a secure `SECRET_KEY_BASE`, WebPush `VAPID` keys, and database passwords:
-   ```bash
-   ./bin/init-env
-   ```
-   *Then open `.env` to configure your `APP_DOMAIN`, `CONTACT_EMAIL`, and updater settings (see [[Environment Configuration]]).*
 
 ---
 
