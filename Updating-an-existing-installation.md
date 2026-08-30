@@ -1,263 +1,208 @@
-## Updating an existing installation
+# Updating an Existing Installation
 
-**Read this first: Before making changes or updates to a production system, always create a full backup of: a) your database (`mysqldump`) and b) your user uploads directory (`public/uploads` or `uploads/`).**
+This guide covers all update workflows for `hroot`, ranging from seamless **One-Click In-App updates** to manual bare-metal command-line upgrades.
 
-This guide covers:
-1. **Routine Updates (Minor / Patch Updates, e.g. v4.0 to v4.1)**
-2. **Ruby & Rails Version Upgrades**
-3. **Updating Background Jobs & Cron (`whenever`)**
-4. **Migrating from Manual (Bare Metal / Non-Docker) to Docker**
-5. **Merging Code Updates for Custom Forks**
+> [!IMPORTANT]
+> **Safety First:** Before performing any update or schema migration, always ensure a full database backup (`mysqldump`) and a copy of your uploaded files (`uploads/`) exist.
 
 ---
 
-### 1. Routine Updates (e.g. from v4.0 to v4.1)
+## Table of Contents
 
-Follow these step-by-step instructions when updating an existing `hroot 4.x` installation to a newer release.
+1. [Update Methods Comparison Matrix](#update-methods-comparison-matrix)
+2. [Method 1: In-App One-Click Auto-Update (Admin UI)](#1-in-app-one-click-auto-update-admin-ui)
+3. [Method 2: Docker Update with Precompiled Image (`docker compose pull`)](#2-docker-update-with-precompiled-image-docker-compose-pull)
+4. [Method 3: Docker Update with Source Code Build (`docker compose up -d --build`)](#3-docker-update-with-source-code-build-docker-compose-up--d---build)
+5. [Method 4: Manual Bare-Metal Update (Legacy CLI)](#4-manual-bare-metal-update-legacy-cli)
+6. [Major Version Migration: Upgrading from Legacy hroot to v4.0](#5-major-version-migration-upgrading-from-legacy-hroot-to-v40)
+7. [Merging Upstream Updates for Custom Forks](#6-merging-upstream-updates-for-custom-forks)
 
-#### A. For Docker Deployments
+---
 
-1. **Create a quick database backup**:
+## Update Methods Comparison Matrix
+
+The table below explains what actions are required across the four different update methods:
+
+| Step / Action | 1. In-App Auto-Update | 2. Docker Precompiled Image | 3. Docker Source Build | 4. Manual Bare-Metal Update |
+| :--- | :--- | :--- | :--- | :--- |
+| **Trigger Mechanism** | Admin Web UI button | `docker compose pull` | `docker compose up -d --build` | Manual shell commands |
+| **Safety DB Snapshot** | **Automated** (Pre-update dump) | Manual command | Manual command | Manual command |
+| **`bundle install`** | **Pre-packaged in Image** (0s) | **Pre-packaged in Image** (0s) | **Automated** in Docker build stage | Manual `bundle install` |
+| **`assets:precompile`** | **Pre-compiled in Image** (0s) | **Pre-compiled in Image** (0s) | **Automated** in Docker build stage | Manual `rake assets:precompile` |
+| **Database Migrations** | **Automated** in isolated container | **Automated** via container entrypoint | Executed via `bin/rails db:migrate` | Manual `rake db:migrate` |
+| **Background Cronjobs** | **Automated** (`cron` container) | **Automated** (`cron` container) | **Automated** (`cron` container) | Manual `whenever --update-crontab` |
+| **Web Server Restart** | **Automated** (Zero-downtime reload) | **Automated** container restart | **Automated** container restart | `touch tmp/restart.txt` / systemd |
+| **Health Check & Rollback** | **Automated 5-stage rollback** | Manual container rollback | Manual git rollback | Manual database & code restore |
+
+---
+
+## 1. In-App One-Click Auto-Update (Admin UI)
+
+*Best for: Production installations using standard Docker deployment (`ghcr.io` image).*
+
+Administrators can check for updates and trigger upgrades directly within the web interface without opening a server terminal:
+
+1. Sign in as a **Banking Administrator**.
+2. Navigate to **Admin $\rightarrow$ Options $\rightarrow$ System Check & Updates** (`/admin/options/check`).
+3. The system compares your installed Git commit against the latest release on GitHub:
+   * 🟢 **System is up to date:** No action required.
+   * 🟡 **Update Available:** Displays the new version, commit message, and changes.
+4. Click **Update System Now** to trigger the automated 5-stage update pipeline:
+   * **Stage 1 (Database Snapshot):** A safety dump of your MySQL database is saved to `tmp/backups/`.
+   * **Stage 2 (Image Download):** The new Docker image layer is downloaded from `ghcr.io` in background.
+   * **Stage 3 (Schema Migration):** Database migrations (`db:migrate`) execute safely inside an isolated container.
+   * **Stage 4 (Health Check):** The new application container starts and polls readiness for up to 180 seconds.
+   * **Stage 5 (Automatic Rollback):** If any error occurs or the health check fails, the previous image and database state are restored automatically.
+
+---
+
+## 2. Docker Update with Precompiled Image (`docker compose pull`)
+
+*Best for: Production Docker setups managed via command line or automated server cronjobs.*
+
+1. **Create a quick database backup:**
    ```bash
    docker compose exec db mysqldump -u hroot -p${DATABASE_PASSWORD} ${DATABASE_NAME:-hroot_production} > backup_pre_update_$(date +%F).sql
    ```
-2. **Pull the latest code**:
+2. **Pull the latest precompiled Docker image from `ghcr.io`:**
    ```bash
-   git pull origin master  # or your target branch / tag (e.g. v4.1.0)
+   docker compose pull
    ```
-3. **Check for new environment variables**:
-   Compare your `.env` with `.env.example` to see if new optional or required settings were introduced:
+3. **Restart containers with the updated image:**
    ```bash
-   diff -u .env .env.example
+   docker compose up -d
    ```
-4. **Rebuild container images and start**:
-   * *For Standard Standalone Setup*:
-     ```bash
-     docker compose up -d --build
-     ```
-   * *For Multi-Instance / Shared-Proxy Setup*:
-     ```bash
-     docker compose -p <project-name> -f docker-compose.yml -f docker/overrides/shared-proxy.yml up -d --build
-     ```
-5. **Run database migrations**:
-   ```bash
-   docker compose exec web bundle exec rake db:migrate RAILS_ENV=production
-   ```
-6. **Verify operation**:
+   *The container entrypoint automatically executes `db:prepare` to apply any new database schema migrations.*
+4. **Verify container logs:**
    ```bash
    docker compose logs -f web cron
    ```
 
 ---
 
-#### B. For Manual / Bare-Metal Deployments
+## 3. Docker Update with Source Code Build (`docker compose up -d --build`)
 
-1. **Create a full database backup**:
+*Best for: Laboratories running custom code modifications, forks, or self-compiled deployments.*
+
+1. **Create a database backup:**
    ```bash
-   mysqldump -u <db_user> -p <db_name> > backup_pre_update_$(date +%F).sql
+   docker compose exec db mysqldump -u hroot -p${DATABASE_PASSWORD} ${DATABASE_NAME:-hroot_production} > backup_pre_update_$(date +%F).sql
    ```
-2. **(Optional) Enable maintenance page**:
+2. **Pull latest source code updates:**
    ```bash
-   RAILS_ENV=production bundle exec rake rack:turnout:down[reason="Scheduled Maintenance Update"]
+   git pull origin master  # or your customized branch / tag
    ```
-3. **Pull the latest code**:
-   ```bash
-   git pull origin master  # or your target branch / tag
-   ```
-4. **Check for environment variable additions**:
-   Compare your `.env` with `.env.example` and add newly introduced keys if needed:
+3. **Check for new environment variables:**
    ```bash
    diff -u .env .env.example
    ```
-5. **Check Ruby version**:
-   Verify that your active Ruby version matches `.ruby-version` (e.g., `4.0.6`):
+4. **Rebuild the Docker image and restart services:**
+   ```bash
+   docker compose up -d --build
+   ```
+   *Docker compiles new Ruby gems and precompiles frontend assets during the multi-stage build process.*
+5. **Run database migrations:**
+   ```bash
+   docker compose exec web bin/rails db:migrate
+   ```
+6. **Verify operation:**
+   ```bash
+   docker compose logs -f web cron
+   ```
+
+---
+
+## 4. Manual Bare-Metal Update (Legacy CLI)
+
+*Best for: Legacy servers without Docker (running directly on Ubuntu with native Ruby, rbenv, Passenger/Puma, and MySQL).*
+
+Follow these steps sequentially:
+
+1. **Create a full database backup:**
+   ```bash
+   mysqldump -u <db_user> -p <db_name> > backup_pre_update_$(date +%F).sql
+   ```
+2. **(Optional) Enable Maintenance Page:**
+   ```bash
+   RAILS_ENV=production bundle exec rake rack:turnout:down[reason="Scheduled Maintenance Update"]
+   ```
+3. **Pull latest source code:**
+   ```bash
+   git pull origin master
+   ```
+4. **Check environment variables:**
+   ```bash
+   diff -u .env .env.example
+   ```
+5. **Check Ruby version:**  
+   Ensure your active Ruby matches `.ruby-version` (e.g. `4.0.6`):
    ```bash
    ruby -v
    # If an upgrade is required: rbenv install 4.0.6 && rbenv global 4.0.6
    ```
-6. **Install / Update Gems**:
+6. **Install / Update Ruby Gems:**
    ```bash
    bundle install
    ```
-7. **Run Database Migrations**:
+7. **Run Database Migrations:**
    ```bash
-   RAILS_ENV=production bundle exec rake db:migrate
+   RAILS_ENV=production bin/rails db:migrate
    ```
-8. **Recompile Web Assets**:
+8. **Recompile Frontend Assets:**
    ```bash
-   RAILS_ENV=production bundle exec rake assets:clobber
-   RAILS_ENV=production bundle exec rake assets:precompile
+   RAILS_ENV=production bin/rails assets:clobber
+   RAILS_ENV=production bin/rails assets:precompile
    ```
-9. **Update Background Jobs in Crontab**:
+9. **Update Background Jobs in Crontab (`whenever`):**
    ```bash
    RAILS_ENV=production bundle exec whenever --update-crontab
    ```
-10. **Restart Application / Web Server**:
-    * *Phusion Passenger*:
+10. **Restart the Web Server:**
+    * *Phusion Passenger:*
       ```bash
       touch tmp/restart.txt
       ```
-    * *Systemd / Apache / NGINX*:
+    * *Systemd / Puma / NGINX / Apache:*
       ```bash
-      sudo systemctl restart apache2   # or nginx / puma / hroot
+      sudo systemctl restart hroot nginx   # or apache2
       ```
-11. **Disable maintenance page**:
+11. **Disable Maintenance Page:**
     ```bash
     RAILS_ENV=production bundle exec rake rack:turnout:up
     ```
 
 ---
 
-### 2. Upgrading Ruby and Rails Framework
+## 5. Major Version Migration: Upgrading from Legacy hroot to v4.0
 
-When upgrading across major milestone releases (e.g. upgrading to `hroot` v4.0+), you must upgrade Ruby to **`4.0.6`** (or the version specified in [`.ruby-version`](file:///.ruby-version)).
+If your laboratory is upgrading from an older version of `hroot` (v2.x / v3.x with hardcoded settings in `production.rb`, `database.yml`, RVM, and bare-metal Apache/Passenger) to the **modern containerized hroot v4.0+ architecture**:
 
-#### Option A: Docker
-Docker manages the Ruby and Rails runtime automatically inside `docker/Dockerfile`. Rebuilding your containers (`docker compose up -d --build`) applies the updated runtime without host changes.
+👉 **Read the comprehensive migration guide:** **[[Migrating from Legacy Installation to Docker]]**
 
-#### Option B: Manual Installation (using rbenv)
-> [!NOTE]
-> **Migrating from Legacy RVM:**  
-> `hroot 4.0+` uses `rbenv` instead of RVM to avoid shell overrides and environment variable collisions (`GEM_HOME`/`GEM_PATH`). If your server still uses RVM, see the migration checklist in [[Ruby and rbenv]].
-
-```bash
-rbenv install 4.0.6
-rbenv global 4.0.6
-gem install bundler
-bundle install
-```
-
+*Key Migration Steps Covered in the Dedicated Guide:*
+* Exporting legacy MySQL data and participant document uploads.
+* Deactivating old host crontabs and Apache/Passenger services.
+* Mapping legacy `production.rb` mailer/app settings into the modern `.env` format.
+* Importing databases into Docker and executing schema migrations to v4.0.
 
 ---
 
-### 2. Updating Background Jobs & Cronjobs (`whenever`)
+## 6. Merging Upstream Updates for Custom Forks
 
-Starting with version 4.0, `hroot` includes several automated background jobs configured via `config/schedule.rb`:
-- **Invitation Queue & Digests**: Processes scheduled email and SMS invitations every 5 minutes.
-- **Survey Timeouts**: Automatically closes expired survey participations every 5 minutes.
-- **Incoming Emails**: Checks IMAP inbox for replies from participants every 2 minutes.
-- **Kimai Project & Time Sync**: Twice daily (4:00 and 16:00).
-- **Staff Shift Notifications**: Daily at 18:00.
-- **One-Year Inactivity Reminders**: Daily cleanup and warnings.
+If your laboratory maintains a custom fork of `hroot`:
 
-#### For Manual / Bare Metal Deployments:
-You **must** update the server's crontab using the `whenever` gem so the new background jobs are registered:
-```bash
-RAILS_ENV=production bundle exec whenever --update-crontab
-```
-*To inspect the scheduled jobs without writing to crontab, run `whenever`.*
-
-#### For Docker Deployments:
-In Docker, background jobs are automatically executed by the dedicated `cron` container (`docker-compose.yml`). Rebuilding or restarting your containers applies the latest schedule automatically—no manual crontab edits are required on the host system.
-
----
-
-### 3. Migrating from a Manual (Non-Docker) Installation to Docker
-
-If your previous `hroot` version was installed directly on bare metal (e.g. Apache with Phusion Passenger, Nginx, or systemd) and you want to switch to the Docker-based deployment of hroot 4.0, follow this migration path:
-
-#### Step 1: Create Full Backups
-1. **Export your existing database**:
-   ```bash
-   mysqldump -u <db_user> -p <db_name> > ~/hroot_backup_$(date +%Y%m%d).sql
-   ```
-2. **Backup your uploads directory**:
-   ```bash
-   cp -r /path/to/old/hroot/public/uploads ~/hroot_uploads_backup
-   ```
-
-#### Step 2: Disable Old Host Services & Clear Host Crontab
-To avoid conflicts (such as port collisions or duplicate cronjobs executing concurrently on the database):
-1. **Clear old cronjobs**:
-   ```bash
-   cd /path/to/old/hroot
-   RAILS_ENV=production bundle exec whenever --clear-crontab
-   ```
-2. **Stop & disable old web services** (Apache / Passenger / Nginx):
-   ```bash
-   sudo systemctl stop apache2   # or nginx / puma
-   sudo systemctl disable apache2
-   ```
-
-#### Step 3: Install Docker & Docker Compose v2
-Follow the [Prerequisites in Docker Deployment](Docker-Deployment.md):
-```bash
-sudo apt update
-sudo apt install docker-compose-v2
-sudo usermod -aG docker $USER
-```
-
-#### Step 4: Set Up the New Codebase & `.env`
-1. Clone the repository into your target directory:
-   ```bash
-   git clone https://github.com/wiso-forschungslabor/hroot.git /srv/hroot
-   cd /srv/hroot
-   ```
-2. Create your `.env` file from the template:
-   ```bash
-   cp .env.example .env
-   ```
-3. Transfer your settings from the old `config/environments/production.rb` and `config/database.yml` into `.env` (see [Environment Configuration](Environment-Configuration.md)):
-   - Domain & Protocol (`APP_DOMAIN`, `APP_PROTOCOL`)
-   - Mail settings (`CONTACT_EMAIL`, `SENDER_EMAIL`, `MAIL_DELIVERY_METHOD`, `SMTP_*`)
-   - Secret key base (`SECRET_KEY_BASE` – you can generate a new one via `openssl rand -hex 64`)
-   - Database credentials (`DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `DATABASE_NAME`)
-
-#### Step 5: Restore Database & Uploads
-* **If using Docker's internal MySQL container (`DATABASE_HOST=db`):**
-  1. Start the database container:
-     ```bash
-     docker compose up -d db
-     ```
-  2. Import your database backup:
-     ```bash
-     docker compose exec -T db mysql -u root -p${MYSQL_ROOT_PASSWORD} ${DATABASE_NAME} < ~/hroot_backup_*.sql
-     ```
-* **If keeping an external MySQL database server:**
-  Ensure the database credentials and `DATABASE_HOST` in `.env` point to your database server.
-
-* **Restore Uploads**:
-  Copy the backed-up files into the `uploads/` directory of the new installation:
-  ```bash
-  cp -r ~/hroot_uploads_backup/* /srv/hroot/uploads/
-  ```
-
-#### Step 6: Build & Start Containers
-```bash
-docker compose up -d --build
-```
-
-#### Step 7: Run Database Migrations
-Run pending migrations inside the running Rails container:
-```bash
-docker compose exec web bundle exec rake db:migrate RAILS_ENV=production
-```
-
-#### Step 8: Verify Operation
-- Inspect the web logs: `docker compose logs -f web`
-- Inspect background cron logs: `docker compose logs -f cron`
-- Open your browser at `https://<APP_DOMAIN>` and test logging in as an administrator.
-
----
-
-### 4. Merging Code Updates (For Custom Forks)
-
-If you have made custom changes in your repository fork:
-1. Ensure all local changes are committed:
+1. Commit any local custom changes:
    ```bash
    git status
+   git add . && git commit -m "Save local customizations"
    ```
 2. Add upstream repository as a remote:
    ```bash
    git remote add upstream https://github.com/wiso-forschungslabor/hroot.git
    ```
-3. Fetch and merge latest upstream updates:
+3. Fetch and merge latest upstream releases:
    ```bash
    git fetch upstream
    git merge upstream/master
    ```
-4. Resolve any merge conflicts, run tests, and execute `bundle install` followed by `RAILS_ENV=production bundle exec rake db:migrate`.
-
-
-
-
+4. Resolve any merge conflicts, then rebuild containers (`docker compose up -d --build`) or run `bundle install && bin/rails db:migrate`.

@@ -108,3 +108,5 @@ Administrators can check for updates and trigger system upgrades directly in the
    * **3. Schema Migrations:** `rake db:migrate` runs in isolation.
    * **4. Health Check:** The container starts and readiness is polled for up to 180 seconds.
    * **5. Automated Rollback:** If any error occurs, the previous image and database state are restored.
+
+*For a detailed comparison of all update methods (including CLI and source-build updates), see **[[Updating an existing installation]]**.*

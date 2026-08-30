@@ -36,6 +36,7 @@ Welcome to the documentation for **HROOT** (Hamburg Registration and Organizatio
    9. [[Custom field definitions]]
 
 2. [[Updating an existing installation]]
+   * [[Migrating from Legacy Installation to Docker]]
 
 3. [[Overview]]
    1. [[Roles: Users, Admins, Experimenters]]
