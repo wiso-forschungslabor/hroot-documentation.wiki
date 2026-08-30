@@ -1,12 +1,12 @@
 
 This guide is for administrators installing `hroot` directly on a Linux server without Docker.
 
-> [!WARNING]
-> Manual deployment requires maintaining your own Ruby runtime environment, database server, assets precompilation, and background cron schedules. For new installations, we strongly recommend using [Docker Deployment](Docker-Deployment).
+> [!NOTE]
+> Manual deployment requires maintaining your own Ruby runtime environment, database server, assets precompilation, and background cron schedules. For new installations, consider using [Docker Deployment](Docker-Deployment).
 
 ---
 
-## 📋 System Requirements
+## System Requirements
 
 Install the necessary system packages (example for Ubuntu/Debian):
 
