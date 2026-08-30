@@ -173,17 +173,17 @@ Follow these steps sequentially:
 
 ---
 
-## 5. Major Version Migration: Upgrading from Legacy hroot to v4.0
+## 5. Major Version Migration: Upgrading from Legacy hroot (v3.x) to v4.0
 
-If your laboratory is upgrading from an older version of `hroot` (v2.x / v3.x with hardcoded settings in `production.rb`, `database.yml`, RVM, and bare-metal Apache/Passenger) to the **modern containerized hroot v4.0+ architecture**:
+If your laboratory is upgrading from an older major version of `hroot` (v2.x / v3.x with hardcoded settings in `production.rb`, `database.yml`, RVM, and bare-metal Apache/Passenger), choose one of the following two dedicated upgrade paths:
 
-👉 **Read the comprehensive migration guide:** **[[Migrating from Legacy Installation to Docker]]**
+### Path A: Migrate from Legacy Bare-Metal to Modern Docker v4.0 (Recommended)
+Switch your installation to containerized Docker deployment for 1-click updates, isolated dependencies, and zero maintenance overhead.
+👉 **Read the guide:** **[[Migrating from Legacy Installation to Docker]]**
 
-*Key Migration Steps Covered in the Dedicated Guide:*
-* Exporting legacy MySQL data and participant document uploads.
-* Deactivating old host crontabs and Apache/Passenger services.
-* Mapping legacy `production.rb` mailer/app settings into the modern `.env` format.
-* Importing databases into Docker and executing schema migrations to v4.0.
+### Path B: Upgrade Legacy Bare-Metal to Bare-Metal v4.0 (Native Non-Docker)
+Keep your installation running directly on the Linux host with system Ruby, rbenv, Passenger/Puma, and MySQL, while upgrading the codebase to v4.0 and migrating configuration into `.env`.
+👉 **Read the guide:** **[[Upgrading Bare Metal from v3 to v4]]**
 
 ---
 

@@ -37,6 +37,7 @@ Welcome to the documentation for **HROOT** (Hamburg Registration and Organizatio
 
 2. [[Updating an existing installation]]
    * [[Migrating from Legacy Installation to Docker]]
+   * [[Upgrading Bare Metal from v3 to v4]]
 
 3. [[Overview]]
    1. [[Roles: Users, Admins, Experimenters]]
