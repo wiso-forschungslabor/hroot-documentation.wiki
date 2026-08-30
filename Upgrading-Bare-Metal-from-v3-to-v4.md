@@ -33,7 +33,7 @@ This guide details the complete procedure for upgrading an existing **bare-metal
 Notify users and prevent incoming requests during the upgrade:
 ```bash
 cd /path/to/hroot
-RAILS_ENV=production bundle exec rake rack:turnout:down[reason="Upgrading system to HROOT 4.0. Please check back shortly."]
+RAILS_ENV=production bundle exec rake rack:turnout:down[reason="We are running maintenance operations. Please check back shortly."]
 ```
 
 ---
@@ -63,7 +63,7 @@ If your server still uses RVM, switch to `rbenv` to eliminate shell overrides an
    echo 'eval "$(rbenv init - bash)"' >> ~/.bashrc
    source ~/.bashrc
    ```
-4. **Install the Ruby version required by hroot 4.0:**
+4. **Install the Ruby version required by hroot v4:**
    ```bash
    cd /path/to/hroot
    rbenv install $(cat .ruby-version)
@@ -74,7 +74,7 @@ If your server still uses RVM, switch to `rbenv` to eliminate shell overrides an
 
 ---
 
-### Step 2: Pull the hroot v4.0 Codebase
+### Step 2: Pull the latest hroot Codebase
 
 Fetch the latest code and checkout the target release:
 ```bash
@@ -87,7 +87,7 @@ git checkout master  # or checkout a specific release tag, e.g. git checkout v4.
 
 ### Step 3: Initialize and Populate `.env`
 
-In `hroot 4.0`, all laboratory and server settings are read from `.env` instead of hardcoded Ruby files.
+From `hroot 4.0` on, all laboratory and server settings are read from `.env` instead of hardcoded Ruby files.
 
 1. **Initialize `.env` and generate cryptographic keys:**
    ```bash
@@ -131,7 +131,7 @@ In `hroot 4.0`, all laboratory and server settings are read from `.env` instead 
    ```bash
    RAILS_ENV=production bin/rails db:migrate
    ```
-   *This applies all new schema additions in v4.0 (survey completion links, push notifications, staff roles, updated indexes, and dynamic settings).*
+   *This applies all new schema additions in v4 (survey completion links, push notifications, staff roles, updated indexes, and dynamic settings).*
 
 ---
 
