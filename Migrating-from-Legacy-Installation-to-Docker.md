@@ -79,7 +79,7 @@ To prevent background tasks from executing twice or ports (80/443/3000) collidin
 
 ---
 
-### Step 3: Install Docker and Docker Compose v2
+### Step 3: Install Docker Engine and Docker Compose v2
 
 On your Ubuntu/Debian server:
 ```bash
@@ -88,17 +88,23 @@ sudo apt install docker.io docker-compose-v2 -y
 sudo usermod -aG docker $USER
 # Log out and back in to apply group changes
 ```
+*(Note: `docker.io` installs the underlying Docker daemon/engine, while `docker-compose-v2` installs the modern `docker compose` CLI orchestration plugin).*
 
 ---
 
-### Step 4: Set Up New hroot 4.0 Directory & Choose Deployment Mode
+### Step 4: Set Up New hroot 4.0 Directory & Configuration
 
 1. **Clone the modern hroot repository:**
    ```bash
    git clone https://github.com/wiso-forschungslabor/hroot.git /srv/hroot
    cd /srv/hroot
    ```
-   *(If you are using a custom fork, clone your fork URL instead: `git clone https://github.com/<your-account>/hroot.git /srv/hroot`)*
+   *(If using a custom fork: `git clone https://github.com/<your-account>/hroot.git /srv/hroot`)*
+
+   > [!NOTE]
+   > **Why clone the repository when using precompiled Docker images?**  
+   > Cloning the repository provides the required orchestration configuration files ([`docker-compose.yml`](file:///srv/hroot/docker-compose.yml), initialization script `bin/init-env`, `.env.example`, and directory structure for persistent volume mounts like `uploads/`).  
+   > When choosing **Option A (Precompiled Images)**, you will **not compile any code** on your server — Docker Compose directly pulls the pre-built image from `ghcr.io`.
 
 2. **Initialize Environment Configuration:**
    ```bash
@@ -121,16 +127,21 @@ sudo usermod -aG docker $USER
    | `HROOT_SETTINGS[:sender_email]` | `SENDER_EMAIL` | `SENDER_EMAIL=noreply@uni-hamburg.de` |
    | `HROOT_SETTINGS[:log_email]` | `LOG_EMAIL` | `LOG_EMAIL=admin@uni-hamburg.de` |
 
-4. **Database Destination:**
-   * **Internal MySQL Container (Default & Recommended):** Leave `DATABASE_HOST=db` in `.env`.
-   * **External Database Server:** Set `DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `DATABASE_NAME` in `.env` to match your database server.
+4. **Choose Your Target Database Architecture:**
+
+   > [!TIP]
+   > **Architecture Recommendation:**  
+   > * **Option A (External Database Server):** If your university or IT department operates a dedicated MySQL/MariaDB database cluster with central backup strategies and high availability, keeping an **external database server** is the **recommended enterprise choice** for security and ease of disaster recovery.
+   > * **Option B (Internal Docker MySQL Container):** If you want a self-contained all-in-one server with minimal administration overhead, Docker's internal MySQL container (`DATABASE_HOST=db`) manages everything in one place.
 
 ---
 
 ### Step 5: Restore Database & User Uploads
 
-#### A. If Using Docker's Internal MySQL Container (`DATABASE_HOST=db`):
-1. Start only the database container:
+#### Scenario A: Migrating to Docker's Internal MySQL Container (`DATABASE_HOST=db`)
+*Use this scenario if you want Docker to manage the database locally on the server (whether your old database was on the host or on an external server):*
+
+1. Start only the MySQL database container:
    ```bash
    docker compose up -d db
    ```
@@ -139,14 +150,19 @@ sudo usermod -aG docker $USER
    docker compose exec -T db mysql -u root -p${MYSQL_ROOT_PASSWORD:-rootpassword} ${DATABASE_NAME:-hroot_production} < ~/hroot_legacy_backup_*.sql
    ```
 
-#### B. If Using an External Database Server:
-Ensure your existing database server is accessible from the Docker container host.
+#### Scenario B: Keeping an External Database Server (`DATABASE_HOST=<external_ip_or_host>`)
+*Use this scenario if your existing database remains on a central external database server:*
 
-#### C. Restore User Uploads:
-Copy the legacy uploads folder into the new Docker storage volume directory:
+1. Set `DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `DATABASE_NAME` in `.env` to point to your external database server.
+2. No import command is required into Docker — HROOT will connect directly to your existing database during container launch and apply schema migrations in Step 7.
+3. Verify that your database user permissions permit running migrations (`ALTER TABLE`, `CREATE TABLE`, `ADD COLUMN`).
+
+#### Restore User Uploads (Both Scenarios):
+Copy the legacy uploads folder (participant documents, attachments) into the new Docker storage volume directory:
 ```bash
 cp -r ~/hroot_uploads_backup/* /srv/hroot/uploads/
 ```
+
 
 ---
 
