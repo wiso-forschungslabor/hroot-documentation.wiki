@@ -187,22 +187,84 @@ Keep your installation running directly on the Linux host with system Ruby, rben
 
 ---
 
-## 6. Merging Upstream Updates for Custom Forks
+## 6. Merging Upstream Updates & Building Images for Custom Forks
 
-If your laboratory maintains a custom fork of `hroot`:
+If your laboratory or institution maintains a custom fork of `hroot` (e.g. `https://github.com/<your-account>/hroot`):
 
-1. Commit any local custom changes:
+> [!CAUTION]
+> **Strict Privacy & Licensing Notice:**
+> Any Docker images built from your fork on GitHub Container Registry (`ghcr.io`) **MUST remain Private** (`Private Packages`). Making the container image public makes the underlying source code accessible to the public, which constitutes a **violation of the software license / terms of use**. Ensure in your GitHub Package Settings that the image visibility is set to **Private**.
+
+---
+
+### Step 1: Merge Upstream Updates into Your Fork
+
+To pull in updates published to the official `wiso-forschungslabor/hroot` repository:
+
+1. **Commit any local custom changes:**
    ```bash
    git status
    git add . && git commit -m "Save local customizations"
    ```
-2. Add upstream repository as a remote:
+2. **Add upstream repository as a remote (one-time setup):**
    ```bash
    git remote add upstream https://github.com/wiso-forschungslabor/hroot.git
    ```
-3. Fetch and merge latest upstream releases:
+3. **Fetch and merge latest upstream releases:**
    ```bash
    git fetch upstream
    git merge upstream/master
    ```
-4. Resolve any merge conflicts, then rebuild containers (`docker compose up -d --build`) or run `bundle install && bin/rails db:migrate`.
+4. **Push the merged changes to your fork:**
+   ```bash
+   git push origin master  # or your customized branch
+   ```
+
+---
+
+### Step 2: Build the Docker Image in Your Fork
+
+You can build and publish your customized Docker image to `ghcr.io/<your-account>/hroot` using GitHub Actions:
+
+1. **Enable GitHub Actions in your Fork (one-time setup):**
+   * Go to your forked repository on GitHub $\rightarrow$ **Actions** tab.
+   * Click **"I understand my workflows, go ahead and enable them"** if prompted.
+2. **Trigger the Docker Build:**
+   * **Option A (Via Git Tag):** Create and push a version tag matching `v*`:
+     ```bash
+     git tag v4.1.0
+     git push origin v4.1.0
+     ```
+   * **Option B (Manual UI Trigger):** Go to GitHub $\rightarrow$ **Actions** $\rightarrow$ select **"Build and Publish Docker Image"** $\rightarrow$ click **Run workflow** $\rightarrow$ select your branch and click **Run workflow**.
+
+GitHub Actions will automatically build the image and push it to `ghcr.io/<your-account>/hroot`.
+
+---
+
+### Step 3: Configure HROOT to Use Your Fork Image & Update Routine
+
+To allow your server and the built-in In-App One-Click Update Routine (or `docker compose pull`) to track your custom fork:
+
+1. **Configure your server's `.env` file:**
+   ```env
+   # Point Docker Compose to your fork's image
+   HROOT_IMAGE=ghcr.io/<your-account>/hroot:latest
+
+   # Point the In-App Update Checker to your GitHub repository and branch
+   UPDATE_GITHUB_REPO=<your-account>/hroot
+   UPDATE_BRANCH=master  # or your tracking branch
+   ```
+
+2. **Authenticate Docker with GitHub Container Registry (for Private Packages):**
+   Since your fork's image is private, log in with a GitHub Personal Access Token (PAT with `read:packages` scope):
+   ```bash
+   echo $GITHUB_PAT | docker login ghcr.io -u <your-github-username> --password-stdin
+   ```
+
+3. **Deploy or Update:**
+   * **Via Web UI:** Go to **Admin $\rightarrow$ Options $\rightarrow$ System Check & Updates** and click **Update System Now**.
+   * **Via Terminal:** Run:
+     ```bash
+     docker compose pull && docker compose up -d
+     ```
+
