@@ -157,7 +157,7 @@ Choose your deployment mode:
 #### Option A: Precompiled Docker Image (Recommended)
 1. Authenticate with GitHub Container Registry (one-time if using private repo/packages):
    ```bash
-   echo $GITHUB_PAT | docker login ghcr.io -u <your-github-username> --password-stdin
+   docker login ghcr.io -u <your-github-username>
    ```
 2. Start the services:
    ```bash
