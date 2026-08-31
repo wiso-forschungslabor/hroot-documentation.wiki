@@ -9,13 +9,14 @@ This guide covers all update workflows for `hroot`, ranging from seamless **One-
 
 ## Table of Contents
 
-1. [Update Methods Comparison Matrix](#update-methods-comparison-matrix)
-2. [Method 1: In-App One-Click Auto-Update (Admin UI)](#1-in-app-one-click-auto-update-admin-ui)
-3. [Method 2: Docker Update with Precompiled Image (`docker compose pull`)](#2-docker-update-with-precompiled-image-docker-compose-pull)
-4. [Method 3: Docker Update with Source Code Build (`docker compose up -d --build`)](#3-docker-update-with-source-code-build-docker-compose-up--d---build)
-5. [Method 4: Manual Bare-Metal Update (Legacy CLI)](#4-manual-bare-metal-update-legacy-cli)
-6. [Major Version Migration: Upgrading from Legacy hroot to v4.0](#5-major-version-migration-upgrading-from-legacy-hroot-to-v40)
-7. [Merging Upstream Updates for Custom Forks](#6-merging-upstream-updates-for-custom-forks)
+* [Update Methods Comparison Matrix](#update-methods-comparison-matrix)
+* [1. In-App One-Click Auto-Update (Admin UI)](#1-in-app-one-click-auto-update-admin-ui)
+* [2. Docker Update with Precompiled Image (`docker compose pull`)](#2-docker-update-with-precompiled-image-docker-compose-pull)
+* [3. Docker Update with Source Code Build (`docker compose up -d --build`)](#3-docker-update-with-source-code-build-docker-compose-up--d---build)
+* [4. Manual Bare-Metal Update (Legacy CLI)](#4-manual-bare-metal-update-legacy-cli)
+* [5. Major Version Migration: Upgrading from Legacy hroot (v3.x) to v4.0](#5-major-version-migration-upgrading-from-legacy-hroot-v3x-to-v40)
+* [6. Merging Upstream Updates & Building Images for Custom Forks](#6-merging-upstream-updates--building-images-for-custom-forks)
+
 
 ---
 
