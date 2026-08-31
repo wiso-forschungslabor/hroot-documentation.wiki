@@ -37,18 +37,20 @@ You can install HROOT using the automated **Interactive One-Line Installer** or 
 
 ### Option 1: Interactive One-Line Installer (Recommended)
 
-Run the interactive installation wizard directly in your server terminal:
+Run the public bootstrap installation wizard directly in your server terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot/master/bin/install | bash
+curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/install.sh | bash
 ```
 
 The installer will guide you through:
-1. **Target Folder:** Select where HROOT files should be stored (Default: `./hroot`).
-2. **Image Source:** Choose between the official upstream image (`ghcr.io/wiso-forschungslabor/hroot:latest`) or your own custom GitHub Fork (`ghcr.io/<your-account>/hroot:latest`).
-3. **Application Domain:** Enter your target domain (e.g. `hroot.example.org` or `localhost:3000`).
-4. **Setup Token:** Automatically generates a secure `HROOT_SETUP_TOKEN` to protect `/setup`.
-5. **Start:** Automatically downloads `docker-compose.yml`, writes `.env`, and launches the containers (`docker compose up -d`).
+1. **GitHub Authentication:** Prompts for your GitHub Username and Personal Access Token (PAT with `repo` and `read:packages` scopes) to authenticate Docker with `ghcr.io`.
+2. **Target Folder:** Select where HROOT files should be stored (Default: `./hroot`).
+3. **Repository & Image:** Choose between the official upstream repository (`wiso-forschungslabor/hroot`) or your own custom GitHub Fork (`<your-account>/hroot`).
+4. **Application Domain:** Enter your target domain (e.g. `hroot.example.org` or `localhost:3000`).
+5. **Setup Token:** Automatically generates a secure `HROOT_SETUP_TOKEN` to protect `/setup`.
+6. **Start:** Automatically writes `.env`, downloads `docker-compose.yml`, and launches the containers (`docker compose up -d`).
+
 
 ---
 
