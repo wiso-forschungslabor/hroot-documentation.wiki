@@ -233,8 +233,8 @@ You can build and publish your customized Docker image to `ghcr.io/<your-account
 2. **Trigger the Docker Build:**
    * **Option A (Via Git Tag):** Create and push a version tag matching `v*`:
      ```bash
-     git tag v4.1.0
-     git push origin v4.1.0
+     git tag v4.1.0-myCustomVersion
+     git push origin v4.1.0-myCustomVerision
      ```
    * **Option B (Manual UI Trigger):** Go to GitHub $\rightarrow$ **Actions** $\rightarrow$ select **"Build and Publish Docker Image"** $\rightarrow$ click **Run workflow** $\rightarrow$ select your branch and click **Run workflow**.
 
@@ -244,7 +244,7 @@ GitHub Actions will automatically build the image and push it to `ghcr.io/<your-
 
 ### Step 3: Configure HROOT to Use Your Fork Image & Update Routine
 
-To allow your server and the built-in In-App One-Click Update Routine (or `docker compose pull`) to track your custom fork:
+To allow your server and the built-in In-App One-Click Update Routine (or `docker compose pull`) to track your custom fork (one-time-setup, after that, the system will automatically use that fork & Branch to check for updates):
 
 1. **Configure your server's `.env` file:**
    ```env
