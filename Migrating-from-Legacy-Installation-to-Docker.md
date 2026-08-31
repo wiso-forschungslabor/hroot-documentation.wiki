@@ -2,12 +2,28 @@ This guide details the complete migration path for upgrading an existing, older 
 
 ---
 
-## 1. Overview: What Changed in hroot v4.0?
+## 1. Decision Guide: Precompiled Image vs. Self-Compiled Build
+
+Before migrating, choose the Docker deployment flavor that best matches your laboratory's infrastructure:
+
+| Feature / Criterion | Option A: Precompiled Docker Image (Recommended) | Option B: Self-Compiled Docker Build (Source Code) |
+| :--- | :--- | :--- |
+| **Best For** | Standard production deployments, university labs wanting zero maintenance overhead. | Custom forks, laboratories with local code modifications, or air-gapped environments. |
+| **Image Source** | Pulled pre-built from GitHub Container Registry (`ghcr.io`). | Compiled locally on the server from cloned Git repository. |
+| **Server CPU / RAM Needed** | **Minimal** (No compilation needed on server). | **Moderate** (Server builds Ruby gems & precompiles assets). |
+| **Setup Speed** | **Instant** (Seconds to pull & start). | **5–10 minutes** (Initial image build time). |
+| **In-App 1-Click Updates** | **Full Support** via Admin UI (`/admin/options/check`). | Manual / CLI updates (`git pull && docker compose up -d --build`). |
+| **Registry Authentication** | Requires one-time `docker login ghcr.io` (for private repos). | No registry login needed (builds locally). |
+| **Dedicated Guide** | **[[Docker (precompiled)]]** | **[[Docker (self-compiled)]]** |
+
+---
+
+## 2. Overview: What Changed in hroot v4.0?
 
 | Area | Legacy hroot (v2.x / v3.x) | Modern hroot (v4.0+) |
 | :--- | :--- | :--- |
 | **Runtime & Hosting** | Direct on Linux host (Apache + Passenger, Puma, RVM) | **Docker & Docker Compose** (isolated containers) |
-| **Configuration** | Hardcoded in `config/environments/production.rb` & `database.yml` | **Central `.env` environment variables** |
+| **Configuration** | Hardcoded in `config/environments/production.rb` & `database.yml` | **Central `.env` environment variables** or **Web Setup Wizard** |
 | **Secrets & Keys** | Hardcoded in files or `secrets.yml` | **Auto-generated `SECRET_KEY_BASE` & `VAPID` keys** |
 | **Background Tasks** | Host crontab via manual `whenever --update-crontab` | **Automated `cron` container** in Docker Compose |
 | **Ruby Version** | Legacy Ruby 2.7 / 3.0 / 3.2 via RVM | **Ruby 3.3 / 4.0** managed automatically inside container |
@@ -15,20 +31,21 @@ This guide details the complete migration path for upgrading an existing, older 
 
 ---
 
-## 2. Pre-Migration Checklist
+## 3. Pre-Migration Checklist
 
 Before starting the migration, ensure you have:
 1. Root or `sudo` access to your server.
 2. Sufficient disk space for database dumps and Docker images (~5–10 GB recommended).
-3. Maintenance window scheduled for your research laboratory.
+3. Scheduled maintenance window for your research laboratory.
+4. If using **Option A (Precompiled Image)** with a private repository: A GitHub Personal Access Token (PAT) with `read:packages` permission.
 
 ---
 
-## 3. Step-by-Step Migration Procedure
+## 4. Step-by-Step Migration Procedure
 
 ### Step 1: Create Full Backups of Existing Data
 
-1. **Export the MySQL Database:**
+1. **Export the Legacy MySQL Database:**
    ```bash
    mysqldump -u <db_user> -p --single-transaction --routines --triggers <db_name> > ~/hroot_legacy_backup_$(date +%Y%m%d_%H%M).sql
    ```
@@ -74,22 +91,24 @@ sudo usermod -aG docker $USER
 
 ---
 
-### Step 4: Set Up New hroot 4.0 Directory & Extract Configuration to `.env`
+### Step 4: Set Up New hroot 4.0 Directory & Choose Deployment Mode
 
 1. **Clone the modern hroot repository:**
    ```bash
    git clone https://github.com/wiso-forschungslabor/hroot.git /srv/hroot
    cd /srv/hroot
    ```
+   *(If you are using a custom fork, clone your fork URL instead: `git clone https://github.com/<your-account>/hroot.git /srv/hroot`)*
 
-2. **Initialize the `.env` configuration file:**
+2. **Initialize Environment Configuration:**
    ```bash
+   chmod +x bin/init-env
    ./bin/init-env
    ```
-   *This automatically generates secure keys for `SECRET_KEY_BASE`, WebPush `VAPID` keypairs, and database passwords.*
+   *This automatically generates secure random keys for `SECRET_KEY_BASE`, WebPush `VAPID` keypairs, and internal database passwords.*
 
-3. **Migrate Settings from Old `production.rb` into `.env`:**  
-   Open `/path/to/old/hroot/config/environments/production.rb` and copy your laboratory settings into `/srv/hroot/.env`:
+3. **Extract Configuration to `.env`:**
+   Open `/path/to/old/hroot/config/environments/production.rb` and configure your laboratory settings in `/srv/hroot/.env`:
 
    | Old Setting in `production.rb` | New Variable in `.env` | Example |
    | :--- | :--- | :--- |
@@ -102,9 +121,9 @@ sudo usermod -aG docker $USER
    | `HROOT_SETTINGS[:sender_email]` | `SENDER_EMAIL` | `SENDER_EMAIL=noreply@uni-hamburg.de` |
    | `HROOT_SETTINGS[:log_email]` | `LOG_EMAIL` | `LOG_EMAIL=admin@uni-hamburg.de` |
 
-4. **Migrate Database Configuration from Old `config/database.yml`:**
-   * If keeping an **external database server**: set `DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `DATABASE_NAME` in `.env` to match your external database server.
-   * If switching to **Docker's internal MySQL container**: keep `DATABASE_HOST=db` (default).
+4. **Database Destination:**
+   * **Internal MySQL Container (Default & Recommended):** Leave `DATABASE_HOST=db` in `.env`.
+   * **External Database Server:** Set `DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `DATABASE_NAME` in `.env` to match your database server.
 
 ---
 
@@ -115,13 +134,13 @@ sudo usermod -aG docker $USER
    ```bash
    docker compose up -d db
    ```
-2. Wait 10 seconds, then import your legacy database dump:
+2. Wait 10 seconds for MySQL initialization, then import your legacy database dump:
    ```bash
-   docker compose exec -T db mysql -u root -p${MYSQL_ROOT_PASSWORD} ${DATABASE_NAME:-hroot_production} < ~/hroot_legacy_backup_*.sql
+   docker compose exec -T db mysql -u root -p${MYSQL_ROOT_PASSWORD:-rootpassword} ${DATABASE_NAME:-hroot_production} < ~/hroot_legacy_backup_*.sql
    ```
 
 #### B. If Using an External Database Server:
-Ensure the database user has rights to execute migrations (`ALTER TABLE`, `CREATE TABLE`, `ADD COLUMN`).
+Ensure your existing database server is accessible from the Docker container host.
 
 #### C. Restore User Uploads:
 Copy the legacy uploads folder into the new Docker storage volume directory:
@@ -131,36 +150,58 @@ cp -r ~/hroot_uploads_backup/* /srv/hroot/uploads/
 
 ---
 
-### Step 6: Start Containers & Run Database Migrations to v4.0
+### Step 6: Launch Containers
 
-1. **Launch the Docker containers:**
-   * *For Standard Precompiled Image (Recommended):*
-     ```bash
-     docker compose up -d
-     ```
-   * *For Self-Compiled Build from Source:*
-     ```bash
-     docker compose up -d --build
-     ```
+Choose your deployment mode:
 
-2. **Execute Database Migrations to apply v4.0 Schema Updates:**
+#### Option A: Precompiled Docker Image (Recommended)
+1. Authenticate with GitHub Container Registry (one-time if using private repo/packages):
    ```bash
-   docker compose exec web bin/rails db:migrate
+   echo $GITHUB_PAT | docker login ghcr.io -u <your-github-username> --password-stdin
    ```
-   *This updates table structures, creates survey completion links, web push subscriptions, staff roles, and new custom field types.*
-
-3. **Verify Background Task Container:**
+2. Start the services:
    ```bash
-   docker compose logs -f cron
+   docker compose up -d
    ```
-   *Verify that cron jobs (queue processing, digest emails, IMAP checks) are running.*
+
+#### Option B: Self-Compiled Docker Build (From Source)
+1. Build and launch containers locally:
+   ```bash
+   docker compose up -d --build
+   ```
 
 ---
 
-### Step 7: Post-Migration Verification
+### Step 7: Apply Database Migrations & Complete Setup via Wizard
 
-1. **Open your browser at `https://<APP_DOMAIN>`** and verify that SSL is working.
+You can finalize the migration using either the **In-Browser Setup Wizard** or the **CLI**:
+
+#### Method 1: Using the In-Browser Setup Wizard (Recommended)
+1. Open your browser at **`https://<APP_DOMAIN>/setup`** (or `http://localhost:3000/setup`).
+2. Unlock the wizard using your `HROOT_SETUP_TOKEN` (defined in `.env`).
+3. In the sidebar under **Database Status & Diagnostics**:
+   * Click **„Test Connection“** to confirm database connectivity.
+   * Click **„Initialize DB / Run Migrations“** — HROOT will automatically apply all missing v4.0 schema migrations (survey completion links, push subscriptions, staff roles) to your restored database without overwriting existing experiment and participant data.
+4. Test outbound email delivery using **„Send Test E-Mail“**.
+5. Click **„Save Configuration & Complete Setup“**.
+
+#### Method 2: Using the Command Line
+Run the schema migrations manually via Docker Compose:
+```bash
+docker compose exec web bin/rails db:migrate
+```
+
+---
+
+### Step 8: Post-Migration Verification
+
+1. **Verify Services & Cron Container:**
+   ```bash
+   docker compose ps
+   docker compose logs -f cron
+   ```
+   *Confirm that background tasks (invitation queue, digest emails, IMAP bounce handlers) are operating normally.*
 2. Sign in with an existing administrator account.
-3. Check **Admin $\rightarrow$ Options $\rightarrow$ System Check & Updates** (`/admin/options/check`) to verify environment status and version alignment.
-4. Send a test email from the admin options page.
-5. Create a test experiment session to verify calendar integration and participant workflows.
+3. Check **Admin $\rightarrow$ Options $\rightarrow$ System Check & Updates** (`/admin/options/check`) to verify environment status.
+4. Create a test experiment session to verify participant booking, email confirmations, and calendar synchronization.
+
