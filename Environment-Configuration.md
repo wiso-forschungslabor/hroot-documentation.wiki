@@ -161,3 +161,18 @@ Send automated text message reminders to participants prior to experiment sessio
 | `SMS_GATEWAY_API_USERNAME`| `hroot` | SMS gate API authentication username. |
 | `SMS_GATEWAY_API_PASSWORD`| *(password)* | SMS gate API authentication password. |
 | `SMS_INTERCEPTOR_NUMBER`| *(phone)* | Redirects all outgoing SMS to this number in non-production environments. |
+
+---
+
+## 🚀 Docker Deployment & Auto-Updater Settings
+
+Configure the image repository and tracking branch for Docker container deployments and the In-App Update Checker.
+
+| Variable | Default / Example | Description |
+| :--- | :--- | :--- |
+| `HROOT_IMAGE` | `ghcr.io/wiso-forschungslabor/hroot:latest` | Docker image pulled by `docker-compose.yml` for `web` and `cron` services. Set to your custom fork image (e.g. `ghcr.io/<account>/hroot:latest`) when using custom builds. |
+| `UPDATE_GITHUB_REPO` | `wiso-forschungslabor/hroot` | GitHub repository (`owner/repo`) checked by the In-App Update Checker (`/admin/options/check`) for new commits. |
+| `UPDATE_BRANCH` | `master` | Git branch tracked for release updates and version comparisons. |
+| `UPDATE_WEBHOOK_URL` | *(empty)* | Optional webhook URL triggered by the In-App Update button to invoke an external updater daemon. |
+| `UPDATE_WEBHOOK_SECRET` | *(empty)* | Optional secret token sent in the `X-HROOT-Token` header for update webhook authentication. |
+

@@ -33,7 +33,9 @@ If you deploy using Docker (precompiled or self-compiled), select one of the fol
 
 Proceed to the step-by-step documentation for your chosen method:
 
+0. **[[System Requirements and Prerequisites]]**: Hardware, network/DNS, SMTP/IMAP mail setup, and unprivileged user permissions checklist.
 1. **[[Docker (precompiled)]]**: Pre-built container images, zero-touch secret generation, and in-browser setup wizard.
+
    * *See also:* **[[Docker Multi-Instance Setup]]** for hosting multiple laboratories on one server.
 2. **[[Docker (self-compiled)]]**: Compiling from local source code, customizing features, and CLI-based configuration.
 3. **[[Manual Deployment]]**: Bare-metal installation on Ubuntu Linux with native Ruby, MySQL, and Phusion Passenger.

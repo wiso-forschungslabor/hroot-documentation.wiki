@@ -11,8 +11,10 @@
    4. [[Software project overview]]
 
 1. [[Installation]]
+   0. [[System Requirements and Prerequisites]]
    1. [[Docker (precompiled)]]
       * [[Docker Multi-Instance Setup]]
+
    2. [[Docker (self-compiled)]]
    3. [[Manual Deployment]]
       * [[Ruby and rbenv]]
