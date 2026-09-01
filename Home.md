@@ -28,19 +28,20 @@ Welcome to the documentation for **HROOT** (Hamburg Registration and Organizatio
       * [[Git]]
       * [[Production server with Phusion Passenger]]
       * [[Cronjob for background task]]
-   4. [[Environment Configuration]]
-   5. [[Backup and Maintenance]]
-   6. [[Starting a local server and running automated tests]]
-   7. [[Basic configuration]]
-   8. [[Language configuration and timezone]]
-   9. [[Custom field definitions]]
+   4. [[First steps after installation]]
+   5. [[Environment Configuration]]
+   6. [[Backup and Maintenance]]
+   7. [[Starting a local server and running automated tests]]
+   8. [[Basic configuration]]
+   9. [[Language configuration and timezone]]
+   10. [[Custom field definitions]]
 
 2. [[Updating an existing installation]]
    * [[Migrating from Legacy Installation to Docker]]
    * [[Upgrading Bare Metal from v3 to v4]]
 
 3. [[Overview]]
-   1. [[Roles: Users, Admins, Experimenters]]
+   1. [[Roles: Users, Admins, Experimenters|Roles: Users, Admins, Experimenters, Banking-Administrators]]
    2. [[Experiments, Sessions, session types]] 
 
 4. Subject pool and user management

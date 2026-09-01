@@ -47,8 +47,17 @@ Proceed to the step-by-step documentation for your chosen method:
 
 ---
 
+## Next Steps: Post-Installation Setup
+
+> [!TIP]
+> **Finished the basic installation?**  
+> Follow the **[[First steps after installation]]** checklist for a guided, step-by-step walkthrough on configuring participant pools, custom fields, message templates, finance/payment types, and staff permissions in the Site Settings.
+
+---
+
 ## Initial Configuration & Administration
 
+* **[[First steps after installation]]**: Step-by-step post-installation configuration roadmap.
 * **[[Environment Configuration]]**: Comprehensive catalog of all `.env` environment variables and security settings.
 * **[[Backup and Maintenance]]**: Database snapshot routines, updates, and maintenance tasks.
 * **[[Starting a local server and running automated tests]]**: Running test suites and development servers.

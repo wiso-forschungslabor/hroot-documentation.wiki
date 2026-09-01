@@ -47,8 +47,8 @@ Administrators can check for updates and trigger upgrades directly within the we
 1. Sign in as a **Banking Administrator**.
 2. Navigate to **Admin $\rightarrow$ Options $\rightarrow$ System Check & Updates** (`/admin/options/check`).
 3. The system compares your installed Git commit against the latest release on GitHub:
-   * 🟢 **System is up to date:** No action required.
-   * 🟡 **Update Available:** Displays the new version, commit message, and changes.
+   * **System is up to date:** No action required.
+   * **Update Available:** Displays the new version, commit message, and changes.
 4. Click **Update System Now** to trigger the automated 5-stage update pipeline:
    * **Stage 1 (Database Snapshot):** A safety dump of your MySQL database is saved to `tmp/backups/`.
    * **Stage 2 (Image Download):** The new Docker image layer is downloaded from `ghcr.io` in background.
@@ -181,11 +181,12 @@ If your laboratory is upgrading from an older major version of `hroot` (v2.x / v
 
 ### Path A: Migrate from Legacy Bare-Metal to Modern Docker v4.0 (Recommended)
 Switch your installation to containerized Docker deployment for 1-click updates, isolated dependencies, and zero maintenance overhead.
-👉 **Read the guide:** **[[Migrating from Legacy Installation to Docker]]**
+* **Read the guide:** **[[Migrating from Legacy Installation to Docker]]**
 
 ### Path B: Upgrade Legacy Bare-Metal to Bare-Metal v4.0 (Native Non-Docker)
 Keep your installation running directly on the Linux host with system Ruby, rbenv, Passenger/Puma, and MySQL, while upgrading the codebase to v4.0 and migrating configuration into `.env`.
-👉 **Read the guide:** **[[Upgrading Bare Metal from v3 to v4]]**
+* **Read the guide:** **[[Upgrading Bare Metal from v3 to v4]]**
+
 
 ---
 

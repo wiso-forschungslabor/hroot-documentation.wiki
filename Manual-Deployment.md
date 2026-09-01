@@ -21,7 +21,8 @@ sudo apt install build-essential pkg-config libmysqlclient-dev libvips42 git cur
 
 ---
 
-## ⚙️ Setup and Installation
+## Setup and Installation
+
 
 ### 1. Ruby & Gems
 Ensure you are in the project root directory. If using rbenv:
@@ -86,3 +87,9 @@ chmod -R 755 storage log tmp uploads
 To serve the Rails application in production without Docker, you will need to configure a web server like NGINX paired with an application server:
 - For step-by-step Passenger integration, see [Production server with Phusion Passenger](Production-server-with-Phusion-Passenger).
 - For setting up cron queues, see [Cronjob for background task](Cronjob-for-background-task).
+
+---
+
+## Next Steps
+
+Once the web server is operational and your initial administrator account is created, proceed to the **[First steps after installation](First-steps-after-installation)** guide to configure participant pools, profile fields, communication templates, and lab parameters.

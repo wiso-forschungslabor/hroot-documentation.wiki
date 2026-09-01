@@ -103,3 +103,9 @@ docker compose up -d --build
 # 3. Run any new database migrations if applicable
 docker compose exec web bin/rails db:migrate
 ```
+
+---
+
+## 6. Next Steps
+
+After initial launch and administrator creation, follow the **[[First steps after installation]]** checklist to configure participant pools, custom fields, notification templates, and finance settings in the Site Settings web UI.

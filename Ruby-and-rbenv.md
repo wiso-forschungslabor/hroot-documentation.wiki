@@ -6,7 +6,8 @@ Most Linux distributions have a system Ruby package, but because Rails applicati
 
 ---
 
-## 💡 Why rbenv instead of RVM?
+## Why rbenv instead of RVM?
+
 
 Earlier versions of `hroot` recommended **RVM** (Ruby Version Manager). Starting with `hroot 4.0`, **rbenv** is the official recommendation for manual deployments for the following reasons:
 

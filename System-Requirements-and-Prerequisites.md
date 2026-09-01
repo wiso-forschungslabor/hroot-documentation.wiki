@@ -1,4 +1,5 @@
-# 📋 System Requirements & Deployment Prerequisites
+# System Requirements & Deployment Prerequisites
+
 
 Before installing `hroot`, ensure that your hosting environment, network infrastructure, email services, and user permissions meet the technical requirements outlined below.
 

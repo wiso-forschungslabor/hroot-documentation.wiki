@@ -88,6 +88,9 @@ Once the containers are running:
    * **First Superuser:** Enter name, email, and password for your initial banking administrator.
 4. Click **Finish initial setup** to save settings and sign in to `hroot`.
 
+> [!TIP]
+> **Next Step:** After completing the wizard, see **[[First steps after installation]]** for the step-by-step roadmap to configure participant pools, custom fields, email templates, and financial settings.
+
 ---
 
 ## 5. Architectural Scenarios (Compose Override Modes)
@@ -147,4 +150,10 @@ Administrators can check for updates and trigger system upgrades directly in the
    * **5. Automated Rollback:** If any error occurs, the previous image and database state are restored.
 
 *For a detailed comparison of all update methods (including CLI and source-build updates), see **[[Updating an existing installation]]**.*
+
+---
+
+## 7. Next Steps
+
+Proceed directly to the **[[First steps after installation]]** checklist to configure participant pools, profile questionnaires, notification templates, and lab parameters in the Site Settings.
 

@@ -77,7 +77,8 @@ For a complete and detailed walkthrough of all update scenarios (including major
 
 ---
 
-## ️ IT Administration Checklist
+## IT Administration Checklist
+
 
 If `hroot` is configured to send emails using a university address space (e.g., `@uni-hamburg.de`), the university IT department must configure:
 

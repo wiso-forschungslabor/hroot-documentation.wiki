@@ -1,5 +1,8 @@
 This page describes all available settings and configurations in `hroot` for both administrators (via the web interface under the **Site Settings** menu) and developers/sysadmins (via configuration files).
 
+> [!TIP]
+> Setting up a fresh installation? See the **[[First steps after installation]]** checklist for the recommended step-by-step configuration order.
+
 *   [1. Where to Configure: UI vs. Config Files](#1-where-to-configure-ui-vs-config-files)
 *   [2. UI-Based Configuration Pages](#2-ui-based-configuration-pages)
     *   [2.1. Participants & Master Data](#21-participants--master-data)
@@ -114,7 +117,7 @@ Exposes low-level health checks, global module switches, design theming, and lay
     - *Staff Availabilities (Mitarbeiter-Verfügbarkeiten)*: Activates internal shift planning, task assignments, and availability polling.
     - *Usability Status (Verwendbarkeits-Status V)*: Enables marking participant data scientific usability.
     - *Admin Two-Factor Authentication (2FA)*: Enables administrative multi-factor login. All users with `admin` and `banking_admin` roles must set up a TOTP authenticator (Google Authenticator, Bitwarden).
-    - *Site Configuration & Inactivity Limits*: Configures optional profile data editing, gender collection, and inactivity warning/grace periods.
+    - *Site Configuration & Inactivity Limits*: Configures optional profile data editing, footer privacy link, multilingual email templates, and automated participant inactivity thresholds (months until 1st warning, grace period days between warnings before account blocking; see [[Deleting users]]).
     
     *Note: Disabling any of these switches automatically hides their associated navigation links, tabs, and widgets.*
 *   **Dashboard Layout** (*Dashboard-Layout*):

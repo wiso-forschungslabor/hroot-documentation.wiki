@@ -44,7 +44,7 @@ A template is provided as [`.env.example`](.env.example). You should copy this f
 
 ---
 
-## ️ Database Credentials
+## Database Credentials
 
 `hroot` requires MySQL (or MariaDB). In production, an external database server is recommended.
 
@@ -60,7 +60,8 @@ A template is provided as [`.env.example`](.env.example). You should copy this f
 
 ---
 
-## 🔒 Secrets, Keys & Security Best Practices
+## Secrets, Keys & Security Best Practices
+
 
 Keep all secret keys, passwords, and private certificates confidential.
 
@@ -164,7 +165,8 @@ Send automated text message reminders to participants prior to experiment sessio
 
 ---
 
-## 🚀 Docker Deployment & Auto-Updater Settings
+## Docker Deployment & Auto-Updater Settings
+
 
 Configure the image repository and tracking branch for Docker container deployments and the In-App Update Checker.
 

@@ -31,7 +31,7 @@ Many settings that historically required editing Ruby code are now fully configu
 * **Feature Toggles**: Major application features (like Cash Registers, Shift Plans, and Matriculation Uploads) are enabled/disabled via the UI under **Plugins / Features** (formerly requiring code adjustments).
 * **File Uploads**: Attachment storage is now managed automatically using Rails Active Storage (defined in `config/storage.yml`), removing the need to configure manual `config.upload_dir` paths in environment files.
 
-For a detailed walkthrough of all options available in the administration panel, see the [[Settings]] page.
+For a detailed walkthrough of all options available in the administration panel, see the [[Settings]] page. For a recommended step-by-step post-installation configuration sequence, see **[[First steps after installation]]**.
 
 ---
 

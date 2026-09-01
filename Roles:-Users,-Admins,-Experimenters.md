@@ -23,16 +23,14 @@ _Banking-Administrators_ hold the highest privilege level in `hroot`. In additio
 
 * **Sensitive Bank Data & Privacy Protection**:
   * **Participant Bank Credentials**: Only Banking-Admins can view and edit sensitive bank details (`IBAN`, `BIC`, `Bank Name`, `Account Holder`) in participant profiles. These fields are strictly hidden from standard Admins and Experimenters.
-  * **SEPA & Banking Exports**: Generate SEPA XML transfer files and manage automated payout workflows.
-  * **Cross-Experiment Payout Governance**: Unrestricted access to participant lists and financial booking records across all experiments (without needing explicit experimenter assignments).
-  * **Cash Registers & Advances**: Full control over opening, tracking, reconciling, and closing cash registers and cash advances.
-  * **Budgets**: Approve, activate, monitor, and close experiment research budgets.
+  * **SEPA & Banking Exports**: Generate SEPA XML transfer files and manage bank payout requests.
 
 * **Kimai Integration Management**:
-  * Exclusive administrative access to **Site Settings > Kimai Tracking** (`/options/kimai`).
-  * Link experiments to Kimai projects, map staff members to Kimai user profiles, and configure dynamic reimbursement/expense mapping rules.
+  * Exclusive administrative access to **Site Settings $\rightarrow$ Kimai Synchronization** (`/options/kimai`).
+  * Link experiments to Kimai projects, map staff members to Kimai user profiles, and configure expense category mappings.
 
-* **Full Staff Management & Governance**:
-  * **Team Availabilities**: View and edit the availabilities, recurring schedules, and absence exceptions of **all** staff members (standard Admins can only edit their own).
-  * **Full Task Governance**: Edit, reassign, or delete **any** task on the system, including tasks created by other admins for third-party assignees.
+* **Team-Wide Staff Governance**:
+  * **Team Availabilities**: View and edit the working hours, weekly recurring slots, and absence exceptions of **all** staff members (standard Admins can only edit their own).
+  * **Full Task Governance**: Edit, reassign, or delete **any** task on the system (standard Admins can view all tasks, but only edit/delete tasks assigned to or created by them).
+  * **Admin Account Protection**: Standard Admins cannot edit or demote Banking-Admin accounts.
 
