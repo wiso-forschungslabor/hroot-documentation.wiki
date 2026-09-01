@@ -195,11 +195,13 @@ You can finalize the migration using either the **In-Browser Setup Wizard** or t
 #### Method 1: Using the In-Browser Setup Wizard (Recommended)
 1. Open your browser at **`https://<APP_DOMAIN>/setup`** (or `http://localhost:3000/setup`).
 2. Unlock the wizard using your `HROOT_SETUP_TOKEN` (defined in `.env`).
-3. In the sidebar under **Database Status & Diagnostics**:
-   * Click **„Test Connection“** to confirm database connectivity.
-   * Click **„Initialize DB / Run Migrations“** — HROOT will automatically apply all missing v4.0 schema migrations (survey completion links, push subscriptions, staff roles) to your restored database without overwriting existing experiment and participant data.
-4. Test outbound email delivery using **„Send Test E-Mail“**.
-5. Click **„Save Configuration & Complete Setup“**.
+3. Select **„Upgrade from v3.x to v4.0 (Existing Database)“** in the Setup Type selector at the top.
+4. Under the **Banking-Admin** tab:
+   * If your legacy database does not have a user with the new `banking_admin` role, choose **„Promote an existing administrator to Banking-Admin“** from the dropdown list.
+5. In the sidebar under **Database Status & Schema**:
+   * Click **„Test Connection“** — HROOT verifies connectivity, detects your legacy user records, and counts pending v4 migrations.
+   * Verify under **Database & Secrets** that your database connection preset (Internal Docker DB vs. External MySQL Server) is configured.
+6. Click **„Run v4 Upgrade & Complete Setup“** — HROOT automatically applies all v4 schema migrations safely (`db:migrate`) without altering any participant or experiment data, promotes your administrator account, and completes setup.
 
 #### Method 2: Using the Command Line
 Run the schema migrations manually via Docker Compose:
