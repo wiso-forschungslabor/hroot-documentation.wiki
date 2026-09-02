@@ -1,5 +1,3 @@
-# First Steps After Installation
-
 Once the initial installation and Web Setup Wizard (`/setup`) are complete, `hroot` is connected to your database and outgoing mail server. To tailor the system to your laboratory's workflows, follow this recommended sequence of configuration steps in the **Site Settings** (`/options`).
 
 ---
