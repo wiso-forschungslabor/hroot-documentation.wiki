@@ -1,4 +1,13 @@
-### Users and roles
+---
+
+## Table of Contents
+
+- [1. What is HROOT?](#1-what-is-hroot)
+- [2. Getting help and reporting bugs](#2-getting-help-and-reporting-bugs)
+
+---
+
+## 1. Users and roles
 
 Users in hroot are categorized into four distinct roles:
 
@@ -13,7 +22,7 @@ Users in hroot are categorized into four distinct roles:
 > [!NOTE]
 > The term **Staff** (*Personal*) refers collectively to all team members with administrative or experiment management capabilities (Administrators, Banking-Administrators, and Experimenters / Lab Assistants) who execute tasks, manage sessions, or record shift availabilities.
 
-### Experiments and Sessions
+## 2. Experiments and Sessions
 
 Experiments are the core of the hroot system. An experiment interacts with different categories of users:
 - **Assigned users**: registered pool users who are selected to receive invitations for the experiment, but have not yet necessarily signed up for a session.
@@ -36,20 +45,20 @@ A typical experiment has the following lifecycle:
 
 Most of these steps are supported by hroot.
 
-### Cron-Jobs
+## 3. Cron-Jobs
 
 To send out emails (notifications, invitations, reminders), a background task must be installed on the hroot server. This is called a cron job. It is a small script which is executed every 5 minutes and sends out emails and performs a few maintenance tasks.
 
-### Emails in hroot
+## 4. Emails in hroot
 
 Many of the emails in hroot can be configured (invitation emails, reminder emails). To personalize emails you can use a couple of variables to insert links, session times and user names into emails. Be aware that although the system interface can have different languages, we don't store the users language in the database. Emails are always in one language, and you have to be careful to use the correct variable for session dates, since the english date format differs from the german date format. If you want to send emails to a multilanguage group, you should send out emails containing your text in two languages.
 
-### Configurable custom fields
+## 5. Configurable custom fields
 
 In the current version of hroot, we have included a mechanism to extend the database with your own field. We currently support text fields, selection fields (1 of n / n of m value selection) and date fields. The use of the custom fields requires quite a bit of configuration mainly due to internationalization. Currently this feature is not very sophisticated, but it's a start, and we will improve it over time.
 
 Many of the fields which are included in the base version of hroot are already using this mechanism, so it is also easy to remove fields you don't need. We have chosen the current field set, as it is the field set which ORSEE used.
 
-### File uploads
+## 6. File uploads
 
 The current version of hroot also has a file upload mechanism. This is currently restricted to administrators, we will improve this feature in the next versions. As an administrator, you can upload files to experiments and sessions and share them with other administrators.
