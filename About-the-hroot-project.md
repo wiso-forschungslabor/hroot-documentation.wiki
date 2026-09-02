@@ -2,8 +2,8 @@
 
 ## Table of Contents
 
-- [1. What is HROOT?](#1-what-is-hroot)
-- [2. Getting help and reporting bugs](#2-getting-help-and-reporting-bugs)
+1. [What is HROOT?](#1-what-is-hroot)
+2. [Getting help and reporting bugs](#2-getting-help-and-reporting-bugs)
 
 ---
 
