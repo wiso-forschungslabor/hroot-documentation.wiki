@@ -34,7 +34,7 @@
    * [[Upgrading Bare Metal from v3 to v4]]
 
 3. [[Overview]]
-   1. [[Roles: Users, Admins, Experimenters|Roles: Users, Admins, Experimenters, Banking-Administrators]]
+   1. [[Roles: Users, Admins, Experimenters, Banking-Administrators]]
    2. [[Experiments, Sessions, session types]] 
 
 4. Subject pool and user management
