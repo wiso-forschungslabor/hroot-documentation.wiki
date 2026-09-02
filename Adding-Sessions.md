@@ -49,49 +49,107 @@ There are several settings in the "Options" tab of each session. These settings 
 
 At this point it is possible to change data of a session. It is possible to reschedule a session with participants, but there is no automatic mail to the participants.
 
--	Start date (mandatory field!)
+* Basic Information
+    -   Start date (mandatory field!)
+     
+        Date of the session. Shown during sign up.
 
-	Date of the session. Shown during sign up.
+    -   Start time (mandatory field!)
 
--	Start time (mandatory field!)
+        Start time of the session. Shown during sign up.
 
-	Start time of the session. Shown during sign up.
+    -   Duration in minutes (mandatory field!)
 
--	Duration in minutes (mandatory field!)
+        Duration indicates hows how long the session will be for the participants. Up to 240 minutes the time interval is 15 minutes, other durations are 360, 720 and 1440 minutes. The duration is used to calculate the time when the session ends. This end time is shown during sign up.
+    
+    -   Location
+        
+        Room of the experiment.
+    
+    -   Public Name
 
-	Duration indicates hows how long the session will be for the participants. Up to 240 minutes the time interval is 15 minutes, other durations are 360, 720 and 1440 minutes. The duration is used to calculate the time when the session ends. This end time is shown during sign up.
+        Name displayed to the participants.
 
--	Participants needed (mandatory field!)
+* Participant Configuration
 
-	How many participants are needed to conduct the session.
+    -   Target Participants (mandatory field!)
 
--	Reserve participants (mandatory field!)
+    -   Reserve participants (mandatory field!)
 
-	How many additional pool members can register to ensure that there will be enough participants for the sessions, even if not all registered pool members show up. How many reserve participants should be invited is a matter of experience and cannot be answered here.
+        How many additional pool members can register to ensure that there will be enough participants for the sessions, even if not all registered pool members show up. How many reserve participants should be invited is a matter of experience and cannot be answered here.
 
--	Description
+    -   Group Size (mandatory field!)
+    
+        Group size goes up to 20
 
-	Description is internal and can hold a description of the session for experimenters. It is shown only in the options page of the session.
+    -   Category (only relevant to Mix & Match)
 
--	Information for participants
+* Text & Desciptions	
 
-	Information which is displayed to the participants when they register for the session. It can contain additional criteria, or other information for the participants.
+    -   Description
 
--	Setup time before (mandatory field!)
+        Description is internal and can hold a description of the session for experimenters. It is shown only in the options page of the session.
 
-	Time for preparing the lab in minutes. 5 minute intervals from zero up to 60 minutes. This time is not shown in the calendar, but will be used to check for collisions.
+    -   Information for participants
 
--	Teardown time after (mandatory field!)
+        Information which is displayed to the participants when they register for the session. It can contain additional criteria, or other information for the participants.
+    
+    - Instructions
 
-	Time for i.e. cleaning the lab in minutes. 5 minute intervals from zero up to 60 minutes. This time is not shown in the calendar, but will be used to check for collisions.
+    - Remarks
 
--	Group size
+* Registration & Deadlines
+    -   Open registration for this session
 
-	In the field group size administrators can set the size of groups in which the participants shall be split if this is requested. This size is not applied in the software, it is just an information for whoever conducts the session.
+        Is a check-box, if disabled no one can register for the session.
 
--	Location
+    -   Registration deadline
 
-	Shows a drop-down list of predefined places in which a session may take place. Administrators are able to modify the list in the options section.
+        Input here overrides the experiment setting. 
+
+    -   Admission Type
+
+        Manages with what methods the participants are admissioned.
+ 
+    -	Preparation Time (mandatory field!)
+
+        Time for preparing the lab in minutes. 5 minute intervals from zero up to 60 minutes. This time is not shown in the calendar, but will be used to check for collisions.
+
+    -	Wrap-up Time (mandatory field!)
+
+        Time for i.e. cleaning the lab in minutes. 5 minute intervals from zero up to 60 minutes. This time is not shown in the calendar, but will be used to check for collisions.
+
+* Finance & Accounting
+
+    -   Payment Type
+
+        Defines how participants are to be payed.
+
+    -   Payment Type for Donations
+
+        Defines how donations are to be payed.
+
+    -   Cash Desk Payment (check-box)
+
+    -   Expected Session Payout
+
+        Input field for average expected payout.
+
+    -   Show payout amount
+
+    -   Payout Round Up
+
+    -   Session Payout Increase
+
+    -   Budget
+
+* Token Configuration
+
+* Treatment
+
+* Team Assignment
+  
+  Use this setting to assign Experimenters.
 
 ## 3. Grouped sessions
 
