@@ -125,7 +125,7 @@ If there are no participants in any session of a group the sessions get an optio
 
 ## Session reminders
 
-From a sessions Options tab is the Session reminders tab available. Usually reminders are managed on an experiment level and configured during creation of the experiment. With this feature you are able to manage the reminders on the session level. But keep in mind: When both experiment level reminders and session level reminders are activated, participants will get two mails per session.
+From a sessions Options tab is the Session reminders tab available. Usually reminders are managed on an experiment level and configured during creation of the experiment. With this feature you are able to manage the reminders on the session level. When sesstion level reminders are activated, they overwrite experiment wide reminders.
 
 After activating the check box which enables the automatic reminder email, there are three fields to configure the reminder emails.
 
