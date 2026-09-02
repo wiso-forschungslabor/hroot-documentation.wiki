@@ -5,8 +5,8 @@ This page provides an overview of the main features in `hroot`, comparing legacy
 
 ## Table of Contents
 
-- [1. Comparative Features Matrix](#1-comparative-features-matrix)
-- [2. Major Recent Features](#2-major-recent-features)
+1. [Comparative Features Matrix](#1-comparative-features-matrix)
+2. [Major Recent Features](#2-major-recent-features)
 
 ---
 
