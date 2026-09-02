@@ -1,19 +1,19 @@
-*   [Session overview](#session-overview)
-*   [General settings for sessions](#general-settings-for-sessions)
-*   [Grouped sessions](#grouped-sessions)
-    *   [Creating Groups](#creating-groups)
-    *   [Grouped session modes](#grouped-session-modes)
-    *   [Removing groups](#removing-groups)
-*   [Session reminders](#session-reminders)
-*   [Deleting sessions](#deleting-sessions)
-*   [CSV / Batch Session Management](#csv--batch-session-management)
-    *   [Batch Session Creation](#1-batch-session-creation-batch-sessions-anlegen)
-    *   [Bulk Updates in Session Lists](#2-bulk-updates-in-session-lists)
-    *   [Bulk Deleting](#3-bulk-deleting)
+1.  [Session overview](#1-session-overview)
+2.  [General settings for sessions](#2-general-settings-for-sessions)
+3.  [Grouped sessions](#3-grouped-sessions)
+    1.   [Creating Groups](#1-creating-groups)
+    2.   [Grouped session modes](#2-grouped-session-modes)
+    3.   [Removing groups](#3-removing-groups)
+4.   [Session reminders](#4-session-reminders)
+5.   [Deleting sessions](#5-deleting-sessions)
+6.   [CSV / Batch Session Management](#6-csv--batch-session-management)
+    1.   [Batch Session Creation](#1-batch-session-creation-batch-sessions-anlegen)
+    2.   [Bulk Updates in Session Lists](#2-bulk-updates-in-session-lists)
+    3.   [Bulk Deleting](#3-bulk-deleting)
 
 ---
 
-## Session overview
+## 1. Session overview
 
 When you open an experiment you will get to the "Sessions" tab. This page provides an overview of all sessions for the selected experiment.
 
@@ -40,7 +40,7 @@ It is possible to switch between these two options through tabs on the correspon
 
 New sessions can be created with the button "create new session" in the sessions tab of each experiment. When creating a session you are asked to provide the necessary settings as in the "General setting for sessions".
 
-## General settings for sessions
+## 2. General settings for sessions
 
 There are several settings in the "Options" tab of each session. These settings are used to show the session in the calendar and fill invitation email etc. with the relevant information. It is stated explicitly, when they are displayed to the participants during the sign up process.
 
@@ -90,17 +90,17 @@ At this point it is possible to change data of a session. It is possible to resc
 
 	Shows a drop-down list of predefined places in which a session may take place. Administrators are able to modify the list in the options section.
 
-## Grouped sessions
+## 3. Grouped sessions
 
 Grouped sessions can be used to either randomize the participants into sessions or for experiments where the same pool members have to participate at more then one session.
 
 Grouped sessions have to be created like every other session.
 
-### Creating Groups
+### 1. Creating Groups
 
 If there are at least tow sessions with no participants signed up in an experiment. The option "Group this session with ..." is made available under Actions in the sessions overview. The sessions are then shown as "Group 1". If there are any sessions left, they will be shown as ungrouped above the first group. Ungrouped session can now be added to a group with the Actions button or grouped with another ungrouped session to another group. Which will then be shown as "Group 2" below the first one. And so on. Once there is at least one participant in any session of a group you can not add sessions to this group.
 
-### Grouped session modes
+### 2. Grouped session modes
 
 Once you have at least one session group, mode buttons appear above the session list. The modes apply to all grouped sessions of the experiment:
 
@@ -119,11 +119,11 @@ Once you have at least one session group, mode buttons appear above the session 
 
 Once there is a participant in any session of a group it is not possible to change the mode.
 
-### Removing groups
+### 3. Removing groups
 
 If there are no participants in any session of a group the sessions get an option "Remove from group", which will move the session to ungrouped sessions. If there would be left only one session in the group it will be moved to ungrouped sessions as well. You have to remove sessions from a group before you can delete them.
 
-## Session reminders
+## 4. Session reminders
 
 From a sessions Options tab is the Session reminders tab available. Usually reminders are managed on an experiment level and configured during creation of the experiment. With this feature you are able to manage the reminders on the session level. When sesstion level reminders are activated, they overwrite experiment wide reminders.
 
@@ -137,13 +137,13 @@ After activating the check box which enables the automatic reminder email, there
 
 How to use the email features of hroot is described in [Sending out messages](https://github.com/wiso-forschungslabor/hroot-documentation/wiki/Sending-messages)
 
-## Deleting sessions
+## 5. Deleting sessions
 
 Sessions can be deleted only when there are no participants signed up for it and they are not grouped with other sessions. Then it is possible to delete them with the "Delete" option in "Actions" on the session overview page or with the "Delete" button on the top of the sessions page itself. This button is only shown, when it is possible to delete the session.
 
 ---
 
-## CSV / Batch Session Management
+## 6. CSV / Batch Session Management
 
 Starting with version 4.0, `hroot` allows creating and managing multiple sessions in bulk using the **Batch Session** features.
 
