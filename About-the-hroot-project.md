@@ -1,3 +1,14 @@
+---
+
+## Table of Contents
+
+- [1. What is HROOT?](#1.-what-is-hroot?)
+- [2. Getting help and reporting bugs](#2.-getting-help-and-reporting-bugs)
+
+---
+
+## 1. What is HROOT?
+
 HROOT is a web-based software for the organisation and management of experiments, experimenters, and participants. It is developed by the WiSo Research Laboratory of the Universität Hamburg ([WiSo Forschungslabor](https://www.wiso.uni-hamburg.de/forschung/forschungslabor.html)). If you have questions that go beyond this wiki documentation, please feel free to contact us at the Universität Hamburg. Contact technical staff in charge of support: <hroot.wiso@uni-hamburg.de>. 
 
 You can install and use HROOT for free; the program can be licensed free of charge. To receive the software, download the HROOT license agreement on our homepage ([Universität Hamburg – HROOT Project](https://www.wiso.uni-hamburg.de/forschung/forschungslabor/services/hroot.html)) and send us four completely filled and signed copies via postal service to the following address: 
@@ -18,7 +29,9 @@ Reference:
 
 HROOT is implemented with Ruby on Rails, a powerful web development framework.
 
-### Getting help and reporting bugs
+
+
+## 2. Getting help and reporting bugs
 
 Please contribute your experience using HROOT by sending us emails or contacting us in case of problems.
 
