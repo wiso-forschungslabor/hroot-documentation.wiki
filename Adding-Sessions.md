@@ -1,15 +1,18 @@
+---
+## Table of Contents
 1.  [Session overview](#1-session-overview)
 2.  [General settings for sessions](#2-general-settings-for-sessions)
 3.  [Grouped sessions](#3-grouped-sessions)
     1.   [Creating Groups](#1-creating-groups)
     2.   [Grouped session modes](#2-grouped-session-modes)
     3.   [Removing groups](#3-removing-groups)
-4.   [Session reminders](#4-session-reminders)
-5.   [Deleting sessions](#5-deleting-sessions)
-6.   [CSV / Batch Session Management](#6-csv--batch-session-management)
-    1.   [Batch Session Creation](#1-batch-session-creation-batch-sessions-anlegen)
-    2.   [Bulk Updates in Session Lists](#2-bulk-updates-in-session-lists)
-    3.   [Bulk Deleting](#3-bulk-deleting)
+4.  [Session reminders](#4-session-reminders)
+5.  [Deleting sessions](#5-deleting-sessions)
+6.  [CSV / Batch Session Management](#6-csv--batch-session-management)
+    1.  [Batch Session Creation](#1-batch-session)
+    2.  [Bulk Updates in Session Lists](#2-bulk-updates-in-session-lists)
+    3.  [Bulk Deleting](#3-bulk-deleting)
+
 
 ---
 
