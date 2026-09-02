@@ -14,57 +14,59 @@ In this mode, container images are pulled directly from the GitHub Container Reg
 
 ---
 
-## 2. Prerequisites & Registry Authentication
+## 2. Quickstart Installation (Automated One-Line Installer)
 
-1. **Install Docker Engine and Docker Compose v2:**
-   ```bash
-   sudo apt update
-   sudo apt install docker.io docker-compose-v2 -y
-   sudo usermod -aG docker $USER # Log out and back in to apply
-   ```
+The easiest and recommended way to deploy HROOT is the automated **One-Line Interactive Installer**. It runs on any modern Linux distribution (Ubuntu, Debian, AlmaLinux, RHEL, Fedora, Rocky, Arch) and handles everything automatically:
 
-2. **Registry Authentication (`ghcr.io`):**  
-   For private repositories and private container packages, log in once on your server using your GitHub username and a Personal Access Token (with `read:packages` permission):
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/install.sh)"
+```
+
+*(Alternatively, if you already cloned the repository locally: `cd hroot && ./bin/install`)*
+
+### What the Interactive Installer Handles Automatically:
+
+1. **System & Docker Pre-Flight Check:**
+   * Detects if Docker Engine and Docker Compose v2 are installed.
+   * If missing, offers to **automatically install Docker** via your system package manager (`apt`, `dnf`, `yum`, or `pacman`).
+   * Verifies unprivileged user permissions and adds the current user to the `docker` group.
+2. **Container Registry Authentication:**
+   * Prompts for your GitHub Username and Personal Access Token (PAT with `read:packages` & `repo` scopes) and logs in to `ghcr.io`.
+3. **Target Directory:**
+   * Prompts where HROOT should be installed (Default: `./hroot`).
+4. **Docker Image Selection:**
+   * **Official Upstream:** `ghcr.io/wiso-forschungslabor/hroot:latest` (Default).
+   * **Custom Fork:** Specify your repository (e.g. `your-university/hroot`) and optional release tag (e.g. `v4.0-beta5` or `latest`).
+5. **Network & Domain Configuration:**
+   * Enter your domain (e.g. `hroot.example.org` or `localhost:3000`).
+6. **Database Architecture:**
+   * **Internal Docker MySQL 8.0:** Auto-generates cryptographically secure root and app database passwords.
+   * **External Database Server:** Enter remote campus MySQL/MariaDB credentials.
+7. **Setup Protection Token:**
+   * Auto-generates a secure `HROOT_SETUP_TOKEN` to protect the in-browser `/setup` wizard.
+8. **Orchestration & Secret Generation:**
+   * Generates `SECRET_KEY_BASE`, writes `.env`, creates `docker-compose.yml`, and sets up initial directory volumes.
+9. **Launch:**
+   * Pulls the precompiled images and starts all services in the background (`docker compose up -d`).
+
+---
+
+## 3. Minimal Manual Setup (Alternative for CI / Custom Automation)
+
+If you prefer to start manually without the interactive wizard:
+
+1. **Log in to GitHub Container Registry (`ghcr.io`):**
    ```bash
    echo $GITHUB_PAT | docker login ghcr.io -u <github-username> --password-stdin
    ```
 
----
-
-## 3. Quickstart Installation
-
-You can install HROOT using the automated **Interactive One-Line Installer** or manually with a **Minimal 2-Step Setup**:
-
-### Option 1: Interactive One-Line Installer (Recommended)
-
-Run the public bootstrap installation wizard directly in your server terminal:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/install.sh | bash
-```
-
-The installer will guide you through:
-1. **GitHub Authentication:** Prompts for your GitHub Username and Personal Access Token (PAT with `repo` and `read:packages` scopes) to authenticate Docker with `ghcr.io`.
-2. **Target Folder:** Select where HROOT files should be stored (Default: `./hroot`).
-3. **Repository & Image:** Choose between the official upstream repository (`wiso-forschungslabor/hroot`) or your own custom GitHub Fork (`<your-account>/hroot`).
-4. **Application Domain:** Enter your target domain (e.g. `hroot.example.org` or `localhost:3000`).
-5. **Setup Token:** Automatically generates a secure `HROOT_SETUP_TOKEN` to protect `/setup`.
-6. **Start:** Automatically writes `.env`, downloads `docker-compose.yml`, and launches the containers (`docker compose up -d`).
-
-
----
-
-### Option 2: Minimal Manual 2-Step Setup
-
-If you prefer to start manually without the installer:
-
-1. **Create folder and download `docker-compose.yml`:**
+2. **Create target directory and download `docker-compose.yml`:**
    ```bash
    mkdir -p /srv/hroot && cd /srv/hroot
    curl -O https://raw.githubusercontent.com/wiso-forschungslabor/hroot/master/docker-compose.yml
    ```
 
-2. **Launch containers with domain & setup token:**
+3. **Launch containers with domain & setup token:**
    * **For Official Upstream Image:**
      ```bash
      APP_DOMAIN=hroot.example.org HROOT_SETUP_TOKEN=your-secure-setup-token docker compose up -d

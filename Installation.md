@@ -10,7 +10,7 @@ Use the comparative matrix below to decide which deployment path to follow:
 
 | Deployment Method | Best For | When to Choose | Key Characteristics |
 | :--- | :--- | :--- | :--- |
-| **1.i. [[Docker (precompiled)]]**<br>*(Standard & Recommended)* | **Production Labs & Standard Setups** | Choose this if you want the **fastest, zero-touch setup** without modifying Ruby code. | • Prebuilt images from `ghcr.io`<br>• Automated secret generation<br>• Full Setup Wizard at `/setup`<br>• 1-Click In-App updates |
+| **1.i. [[Docker (precompiled)]]**<br>*(Standard & Recommended)* | **Production Labs & Standard Setups** | Choose this if you want the **fastest, zero-touch setup** with automated Docker engine setup, precompiled images, and in-browser setup. | • Interactive One-Line Installer<br>• Automated Docker & Sudo checks<br>• Prebuilt images from `ghcr.io`<br>• Automated secret generation<br>• Guided Setup Wizard at `/setup`<br>• 1-Click In-App updates |
 | **1.ii. [[Docker (self-compiled)]]**<br>*(Build from Source)* | **Custom Features, Theming & Local Dev** | Choose this if your laboratory plans to **modify source code**, add custom features/CSS, or test local branches, while keeping container isolation. | • Built locally with `Dockerfile`<br>• CLI-first `.env` configuration<br>• Independent of remote registry<br>• Full Docker Compose isolation |
 | **1.iii. [[Manual Deployment]]**<br>*(Legacy Bare-Metal)* | **Environments where Docker is Forbidden** | Choose this only if institutional IT policies **prohibit Docker** on your server. | • Runs directly on host OS<br>• Native Ruby, rbenv, Passenger/Puma<br>• Manual system package maintenance |
 
