@@ -25,11 +25,16 @@ For each session there are three buttons.
 
 It is possible to switch between these two options through tabs on the corresponding subpages.
 
--	The third button "actions" opens a menu with two options:
+-	The third button "Actions" opens a menu with at least three options:
 
    -	"Duplicate" creates a new session and fills all data fields with the data from the origin session. Since most sessions of an experiment are similar except their time and date, this is a quicker way than adding each session individually.
 
    -	"Delete" deletes a session. It is not possible to delete a session with participants.
+
+   -    "Token management" sends you to "Token configuration"
+
+   -    In case the session can be grouped with other session, buttons for each possible grouping appear.
+
 
 ### Create new sessions
 
@@ -144,7 +149,7 @@ Starting with version 4.0, `hroot` allows creating and managing multiple session
 
 ### 1. Batch Session Creation
 
-Experimenters can quickly instantiate and configure multiple sessions at once by navigating to the experiment's sessions tab and clicking **Batch New Session** (`sessions/batch_new`).
+Experimenters can quickly instantiate and configure multiple sessions at once by navigating to the experiment's sessions tab, clicking on the arrow next to **create new session** and pressing **create batch session** (`sessions/batch_new`).
 
 #### Interactive Input Grid
 The interface provides a dynamic grid/table where rows representing individual sessions can be added or manipulated:
