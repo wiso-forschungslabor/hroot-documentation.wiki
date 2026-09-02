@@ -47,7 +47,7 @@
 5. Experiment management
    1. [[Managing Experiments]]
    2. [[Adding Sessions]]
-   4. [[Reserving locations (Booking)]]
+   4. [[Reserving locations (booking)]]
    5. [[Assign participants from the pool]]
    6. [[Inviting participants]]
    7. [[Session management]]
