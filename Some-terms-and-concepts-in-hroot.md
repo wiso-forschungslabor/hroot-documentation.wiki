@@ -2,8 +2,12 @@
 
 ## Table of Contents
 
-- [1. What is HROOT?](#1-what-is-hroot)
-- [2. Getting help and reporting bugs](#2-getting-help-and-reporting-bugs)
+- [1. Users and roles](#1. Users and roles)
+- [2. Experiments and Sessions](2. Experiments and Sessions)
+- [3. Cron-Jobs](#3. Cron-Jobs)
+- [4. Emails in hroot](#4. Emails in hroot)
+- [5. Configurable custom fields](#5. Configurable custom fields)
+- [6. File uploads](#6. File uploads)
 
 ---
 
