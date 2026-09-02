@@ -2,12 +2,12 @@
 
 ## Table of Contents
 
-- [1. Users and roles](#1. Users and roles)
-- [2. Experiments and Sessions](2. Experiments and Sessions)
-- [3. Cron-Jobs](#3. Cron-Jobs)
-- [4. Emails in hroot](#4. Emails in hroot)
-- [5. Configurable custom fields](#5. Configurable custom fields)
-- [6. File uploads](#6. File uploads)
+- [1. Users and roles](#1-users-and-roles)
+- [2. Experiments and Sessions](#2-experiments-and-sessions)
+- [3. Cron-Jobs](#3-cron-jobs)
+- [4. Emails in hroot](#4-emails-in-hroot)
+- [5. Configurable custom fields](#5-configurable-custom-fields)
+- [6. File uploads](#6-file-uploads)
 
 ---
 
