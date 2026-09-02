@@ -3,8 +3,6 @@
 </p>
 
 * [[Home]]
-
-0. Introduction
    1. [[About the hroot project]]
    2. [[Features]]
    3. [[Some terms and concepts in hroot]]
