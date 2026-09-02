@@ -9,5 +9,4 @@ Welcome to the documentation for **HROOT** (Hamburg Registration and Organizatio
 > [!NOTE]
 > This documentation covers **HROOT Version 4.0**, including Docker-based deployment, Shibboleth SAML Single Sign-On, online survey integrations, dynamic site settings, staff scheduling, flexible payments, and multi-pool support.
 
----
 
