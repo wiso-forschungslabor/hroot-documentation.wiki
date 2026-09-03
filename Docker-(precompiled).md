@@ -155,7 +155,59 @@ Administrators can check for updates and trigger system upgrades directly in the
 
 ---
 
-## 7. Next Steps
+## 7. Server Reboot & Autostart Behavior
+
+By default, all containers in `docker-compose.yml` (`db`, `web`, `cron`, `proxy`, `acme`, `mail`, `sms-gateway`) are configured with:
+```yaml
+restart: unless-stopped
+```
+
+* **What happens on host reboot:**
+  1. The host operating system boots and starts the Docker daemon (`docker.service`).
+  2. The Docker engine inspects container states and automatically relaunches all containers that were active before the shutdown.
+  3. Services that were explicitly stopped by an administrator via `docker compose down` or `docker compose stop` will remain stopped across reboots.
+
+* **Prerequisite:**
+  The Docker daemon must be enabled in systemd (the interactive installer enables this automatically):
+  ```bash
+  sudo systemctl enable --now docker
+  ```
+
+* **Optional: Managing HROOT via systemd (`hroot.service`)**
+  If your IT policy prefers managing services via `systemctl`, you can create a systemd unit:
+  ```bash
+  sudo tee /etc/systemd/system/hroot.service > /dev/null <<'EOF'
+  [Unit]
+  Description=HROOT Docker Compose Application Stack
+  Requires=docker.service
+  After=docker.service network-online.target
+  Wants=network-online.target
+
+  [Service]
+  Type=oneshot
+  RemainAfterExit=yes
+  WorkingDirectory=/srv/hroot
+  ExecStart=/usr/bin/docker compose up -d
+  ExecStop=/usr/bin/docker compose down
+  TimeoutStartSec=0
+
+  [Install]
+  WantedBy=multi-user.target
+  EOF
+
+  sudo systemctl daemon-reload
+  sudo systemctl enable hroot
+  ```
+  You can then start, stop, and inspect the stack using standard systemd commands:
+  ```bash
+  sudo systemctl status hroot
+  sudo systemctl stop hroot
+  sudo systemctl start hroot
+  ```
+
+---
+
+## 8. Next Steps
 
 Proceed directly to the **[[First steps after installation]]** checklist to configure participant pools, profile questionnaires, notification templates, and lab parameters in the Site Settings.
 

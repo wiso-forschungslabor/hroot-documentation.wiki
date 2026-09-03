@@ -106,6 +106,18 @@ docker compose exec web bin/rails db:migrate
 
 ---
 
-## 6. Next Steps
+## 6. Server Reboot & Autostart Behavior
+
+All services in `docker-compose.yml` are configured with `restart: unless-stopped`. 
+
+* **Behavior on Host Reboot:**
+  * When the Linux host reboots, systemd starts the Docker daemon (`docker.service`), which immediately restores all containers that were running prior to reboot.
+  * If containers were manually stopped with `docker compose down` or `docker compose stop`, Docker keeps them stopped across reboots.
+* **Service Management via systemd:**
+  * To integrate the Compose stack into host-level service management, see the systemd unit setup detailed in **[[Docker (precompiled)]]** (`hroot.service`).
+
+---
+
+## 7. Next Steps
 
 After initial launch and administrator creation, follow the **[[First steps after installation]]** checklist to configure participant pools, custom fields, notification templates, and finance settings in the Site Settings web UI.
