@@ -1,4 +1,5 @@
 
+
 This page describes the **SMS Reminders**, **Custom SMS Messages**, and **Web Push Notifications** systems in `hroot` version 4.0.
 
 > [!NOTE]
@@ -6,7 +7,19 @@ This page describes the **SMS Reminders**, **Custom SMS Messages**, and **Web Pu
 
 ---
 
-## 1. SMS Reminders (SMS-Reminder)
+## Table of Contents
+
+1. [SMS Reminders](#1-sms-reminders)
+2. [Custom SMS Messages](#2-custom-sms-messages)
+3. [Web Push Notifications](#3-web-push-notifications)
+4. [Gateway Integration & Server Setup (`sms-gate.app`)](#4-gateway-integration--server-setup-sms-gateapp)
+5. [Pairing the Smartphone (Server Mode)](#5-pairing-the-smartphone-server-mode)
+6. [Local Server Mode](#6-option-d-local-server-mode-no-gateway-server-container-needed)
+7. [Developer Interception (Non-Production)](#7-developer-interception-non-production)
+
+---
+
+## 1. SMS Reminders
 
 To improve attendance rates, `hroot` can automatically send text message reminders to participants before a session begins.
 
@@ -18,7 +31,7 @@ To improve attendance rates, `hroot` can automatically send text message reminde
 
 ---
 
-## 2. Custom SMS Messages (SMS-Nachrichten)
+## 2. Custom SMS Messages
 
 Experimenters with the `send_session_messages` privilege can send direct custom SMS messages to participants:
 - **Individual SMS**: Send a custom text message to a specific registered participant via the session participants action menu.
@@ -50,7 +63,7 @@ The SMS Gateway services (`sms-gateway` and `sms-gateway-worker`) are defined in
 * When SMS is enabled, `COMPOSE_PROFILES=sms` is set in `.env` and Docker starts both the server and worker.
 * If a lab chooses not to use SMS, `COMPOSE_PROFILES=` can be left empty, completely omitting the SMS containers to save system resources.
 
----
+
 
 ### Option A: Subpath on Main Domain (Default & Recommended)
 This serves the SMS Gateway API directly under your primary domain at `https://your-domain.com/sms-gateway`.
@@ -70,7 +83,6 @@ SMS_GATEWAY_API_USERNAME=hroot
 SMS_GATEWAY_API_PASSWORD=your_gateway_password
 ```
 
----
 
 ### Option B: Hosting on a Dedicated Subdomain
 If you prefer complete separation via a dedicated subdomain (e.g. `sms.your-hroot-domain.com`):
@@ -89,7 +101,7 @@ If you prefer complete separation via a dedicated subdomain (e.g. `sms.your-hroo
    ```
 3. The built-in `nginx-proxy` and `acme-companion` will automatically obtain and renew an independent SSL certificate for the subdomain.
 
----
+
 
 ### Option C: Host-Level Nginx / Custom Port (Port 3001)
 If you run HROOT with an external host-level Nginx (e.g. using `docker/overrides/app-only.yml` or a Bare-Metal installation):
