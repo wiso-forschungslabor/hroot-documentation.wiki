@@ -82,11 +82,12 @@ chmod -R 755 storage log tmp uploads
 
 ---
 
-##  Web Server Setup
-
-To serve the Rails application in production without Docker, you will need to configure a web server like NGINX paired with an application server:
-- For step-by-step Passenger integration, see [Production server with Phusion Passenger](Production-server-with-Phusion-Passenger).
-- For setting up cron queues, see [Cronjob for background task](Cronjob-for-background-task).
+## Web Server & SSL Setup
+ 
+To serve the Rails application securely in production without Docker:
+- **Comprehensive Web Server & SSL Guide**: Follow **[[Webserver and SSL Setup]]** for complete production setups with **NGINX (Reverse Proxy + Puma)** or **Apache 2.4 (Passenger)**, automated **Let's Encrypt SSL certificates (Certbot)**, institutional certificates, and auto-renewal jobs.
+- **Apache + Passenger Legacy Reference**: See **[[Production server with Phusion Passenger]]**.
+- **Background Cron Schedules**: See **[[Cronjob for background task]]**.
 
 ---
 

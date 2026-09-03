@@ -14,25 +14,60 @@ Both installation types will guide you through the setup, and setup typically in
 Once you have successfully installed Phusion Passenger, you can change the apache configuration to instruct Apache to serve your rails project. The location of the config files of Apache differs, you will typically have a virtual server for your domain you want to use for hroot. To configure a Rails project, you have to add the following code to your apache config file:
 
 
-    <VirtualHost your_server_address:80 >
-      ServerName "www.your-server-name.org"
+```apache
+# HTTP: Redirect all traffic to HTTPS
+<VirtualHost *:80>
+  ServerName "www.your-server-name.org"
+  ServerAdmin admin@your-server-name.org
 
-      DocumentRoot /path/to/your/installation/of/hroot/public
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</VirtualHost>
 
-      <Directory /path/to/your/installation/of/hroot/public>
-        RailsEnv production
+# HTTPS: Production SSL Server
+<VirtualHost *:443>
+  ServerName "www.your-server-name.org"
+  ServerAdmin admin@your-server-name.org
 
-        # This relaxes Apache security settings.
-        AllowOverride all
+  DocumentRoot /path/to/your/installation/of/hroot/public
 
-        # MultiViews must be turned off.
-        Options -MultiViews
-      </Directory>
-    </VirtualHost>
+  <Directory /path/to/your/installation/of/hroot/public>
+    RailsEnv production
 
-Now you should be able to access your server with the url `www.your-server-name.org`, running in production mode.
+    # This relaxes Apache security settings.
+    AllowOverride all
 
-We also advise strongly you to use `https` to serve hroot. Please obtain the necessary ssl certificates and run your server securely.
+    # MultiViews must be turned off.
+    Options -MultiViews
+    Require all granted
+  </Directory>
+
+  # SSL / TLS Configuration
+  SSLEngine on
+  SSLCertificateFile /etc/ssl/certs/hroot_fullchain.pem
+  SSLCertificateKeyFile /etc/ssl/private/hroot_privkey.pem
+
+  # Security Headers
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options nosniff
+  Header always set X-Frame-Options SAMEORIGIN
+</VirtualHost>
+```
+
+### Automated Free SSL via Let's Encrypt (Certbot)
+To obtain and automatically configure a free trusted SSL certificate for Apache:
+```bash
+sudo apt install -y certbot python3-certbot-apache
+sudo certbot --apache -d www.your-server-name.org
+```
+Certbot will configure the SSL virtual host and automatically register a `systemd` renewal timer (`certbot.timer`). Test auto-renewal with:
+```bash
+sudo certbot renew --dry-run
+```
+
+> [!TIP]
+> For advanced NGINX reverse-proxy setups, Puma systemd configurations, and institutional PKI certificates, see the dedicated **[[Webserver and SSL Setup]]** guide.
 
 
 ## Assets in the production environment

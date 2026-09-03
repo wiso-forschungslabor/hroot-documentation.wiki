@@ -22,7 +22,7 @@ If you deploy using Docker (precompiled or self-compiled), select one of the fol
 
 | Scenario | Mode | Purpose | Routing & SSL Management |
 | :--- | :--- | :--- | :--- |
-| **A. Standard Setup** | Standalone Compose | A dedicated server hosting only one `hroot` instance. | Handled automatically by the built-in web container. |
+| **A. Standard Setup** | Standalone Compose | A dedicated server hosting only one `hroot` instance. | Handled automatically by the built-in NGINX reverse proxy & ACME Let's Encrypt companion on ports 80/443. |
 | **B. Shared Proxy** | Multi-Instance Compose | Hosting multiple instances/labs on a single server. | Routed through a central reverse proxy with shared SSL certificates. |
 | **C. App-Only** | External Host Proxy | Integrating with existing web servers on your Linux host. | Traffic is passed directly to the app container via NGINX/Apache on the host. |
 | **D. External Database** | Remote DB Compose | Connecting `hroot` to an existing university MySQL server. | Uses remote database credentials configured via `.env` or `/setup`. |
@@ -42,6 +42,7 @@ Proceed to the step-by-step documentation for your chosen method:
    * **[[Ruby and rbenv]]**
    * **[[MySQL]]**
    * **[[Git]]**
+   * **[[Webserver and SSL Setup]]**
    * **[[Production server with Phusion Passenger]]**
    * **[[Cronjob for background task]]**
 

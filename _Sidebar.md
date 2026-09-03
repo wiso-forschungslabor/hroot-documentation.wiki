@@ -18,6 +18,7 @@
       * [[Ruby and rbenv]]
       * [[MySQL]]
       * [[Git]]
+      * [[Webserver and SSL Setup]]
       * [[Production server with Phusion Passenger]]
       * [[Cronjob for background task]]
    5. [[First steps after installation]]
