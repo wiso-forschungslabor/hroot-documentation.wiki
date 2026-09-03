@@ -1,10 +1,26 @@
-Before we invite users to our experiment, we need a text for the invitation email - you can find this text in the Experiment Menu > Invitations > Email texts.
+---
+
+## Table of Contents
+
+1. [Settings](#1-settings)
+2. [A simple example - an invitation without groups](#2-a-simple-example---an-invitation-without-groups)
+3. [Session variables](#3-session-variables)
+4. [Invitation emails with session groups](#4-invitation-emails-with-session-groups)
+5. [A generic email for all cases](#5-a-generic-email-for-all-cases)
+
+
+---
+## 1. Settings
+
+Before we invite users to our experiment, we need a text for the invitation email - you can find this text in the **Experiments -> Experiment Menu -> Email texts.**
 
 When we send out invitation emails, the system will determine which session times are still available the moment the email gets sent. In some cases, users will see a full list of sessions, in other cases some sessions might already be full or in the past, these sessions will not be included in the invitation email.
 
 Things get even more complicated since an experiment can consist of simple sessions and session groups, and a experiment can either have randomized session groups or session groups where the user has to attend all sessions of a group (one experiment can not have both kinds of session groups).
 
-### A simple example - an invitation without groups
+---
+
+## 2. A simple example - an invitation without groups
 
 To customize the invitation email, you can use a variety of variables. Let's assume you created two sessions in the near future at the location "Lab 1". In this example, there will be no session groups.
 
@@ -51,7 +67,9 @@ In the example, the following global variables can be used at any location:
     #lastname    -> last name of user
     #link        -> link to session signup in hroot (containing a code, so the user doesn't have to login)
 
-### Session variables
+---
+
+## 3. Session variables
 
 Inside the session loop, you can use the following variables to describe the session:
 
@@ -87,7 +105,9 @@ For location and more detailed description, these two variables can be used:
 
 You can use any ruby date format string, see http://www.ruby-doc.org/core-2.1.2/Time.html#method-i-strftime. 
 
-### Invitation emails with session groups
+---
+
+## 4. Invitation emails with session groups
 
 The invitation email gets a bit more complex, when you have session groups - in this case we have two loops - one for the groups and one for the individual sessions of the groups:
 
@@ -123,7 +143,7 @@ As in the simple case, you can use a surrounding if-block, which will only be in
     This text will only be included in the presence of session groups
     #end_session_groups
     
-You can also conditinally include text if the sessions are randomized, or if the session groups are "attend all sessions"-groups
+You can also conditionally include text if the sessions are randomized, or if the session groups are "attend all sessions"-groups
 
     #if_randomized_groups
     If you signup for the following session groups, you will be randomly assigned to one group
@@ -135,7 +155,7 @@ You can also conditinally include text if the sessions are randomized, or if the
 
 Please be aware that these template variables are implemented using simple regular expressions - this is not a real programming language, so you can't do more complicated things than these examples like iterating multiple times. If you have a more complicated use case, you should opt for a plain text explanation of your experiment setting and the signup conditions.
 
-### A generic email for all cases
+## 5. A generic email for all cases
 
 Since one experiment may have simple sessions and groups, it is now possible to combine the to variable constructs to write one email which deals with all cases:
 
