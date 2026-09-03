@@ -1,9 +1,19 @@
 
-The **Online Waiting Room (`waiting_room`)** is a virtual lounge system specifically designed for synchronous online experiments (such as multiplayer oTree or z-Tree/clir experiments) where participant show-up rates fluctuate, but a precise number of active players is required to start a session.
+The **Online Waiting Room (`waiting_room`)** is a virtual lounge system specifically designed for synchronous online experiments (such as multiplayer oTree or z-Tree/CLER experiments) where participant show-up rates fluctuate, but a precise number of active players is required to start a session.
 
 ---
 
-## The Workflow
+## Table of Contents
+
+1. [The Workflow](#1-the-workflow)
+2. [Configuration & Options](#2-configuration--options)
+3. [Background Architecture](#3-background-architecture)
+
+---
+
+
+
+## 1. The Workflow
 
 1.  **Lobby Open**: A virtual lounge page opens on the participant's dashboard a set number of minutes before the scheduled session start.
 2.  **Joining & Consent**: Participants click to enter the waiting room lounge.
@@ -23,7 +33,7 @@ The **Online Waiting Room (`waiting_room`)** is a virtual lounge system specific
 
 ---
 
-## Configuration & Options
+## 2. Configuration & Options
 
 When editing an Experiment or Session, you can configure the following waiting room parameters:
 
@@ -47,7 +57,7 @@ When editing an Experiment or Session, you can configure the following waiting r
 
 ---
 
-## Background Architecture
+## 3. Background Architecture
 The Online Waiting Room relies on background tasks:
 *   A background cron task runs every minute to clean up timed-out lounges, handle automated draws, and process payouts.
 *   The **Payout Importer** utility can be used by financial administrators to review and import waiting room show-up payouts in bulk into the cash registers system.
