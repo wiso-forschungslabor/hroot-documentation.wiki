@@ -42,90 +42,119 @@ Participants using modern desktop or mobile browsers can subscribe to Web Push N
 
 ---
 
-## 4. Gateway Integration & Developer Interception
-
 ## 4. Gateway Integration & Server Setup (`sms-gate.app`)
 
-Outbound SMS is handled via direct API integrations to external gateways like [sms-gate.app](https://sms-gate.app) (private server edition).
+Outbound SMS is handled via direct API integrations to the open-source gateway server [android-sms-gateway/server](https://github.com/android-sms-gateway/server) (also known as `sms-gate.app`).
 
-### Option A: Hosting the Gateway Server on a Subdomain (Recommended)
-This runs the gateway on a clean subdomain (e.g., `sms.your-hroot-domain.com`) to avoid any routing or asset conflicts with the main application.
+The SMS Gateway services (`sms-gateway` and `sms-gateway-worker`) are defined in `docker-compose.yml` under the `sms` Compose profile.
+* When SMS is enabled, `COMPOSE_PROFILES=sms` is set in `.env` and Docker starts both the server and worker.
+* If a lab chooses not to use SMS, `COMPOSE_PROFILES=` can be left empty, completely omitting the SMS containers to save system resources.
 
-1. Configure your `.env` file:
-   * `SMS_FEATURE_ENABLED=true`
-   * `SMS_SEND_MODE=api`
-   * `SMS_GATEWAY_DOMAIN=sms.your-hroot-domain.com`
-   * `SMS_GATEWAY_API_URL=https://sms.your-hroot-domain.com/api/3rdparty/v1/messages`
-   * `SMS_GATEWAY_API_PASSWORD=your-secret-gateway-password`
-   * `SMS_GATEWAY_API_USERNAME=hroot`
-2. Start the services via `docker compose up -d`.
+---
 
-### Option B: Hosting the Gateway Server on a Custom Port (No Subdomain)
-If you do not want to set up an alias/subdomain, you can expose the gateway on a custom port on your existing domain (e.g., `https://your-hroot-domain.com:8080`).
+### Option A: Subpath on Main Domain (Default & Recommended)
+This serves the SMS Gateway API directly under your primary domain at `https://your-domain.com/sms-gateway`.
 
-> [!IMPORTANT]
-> **Firewall requirement:** The custom port (e.g. `8080`) must be explicitly opened in your server's firewall (e.g. `sudo ufw allow 8080/tcp`) and mapped in your docker-compose or reverse-proxy configuration.
+* **No extra DNS record needed**: Reuses your main domain without requiring IT departments to grant additional subdomains.
+* **Shared SSL Certificate**: Utilizes the existing Let's Encrypt certificate of your main HROOT domain.
+* **Nginx Reverse Proxy**: Pre-configured via `docker/nginx/vhost.d/default_location` to transparently route `/sms-gateway/` to the gateway container while supporting WebSockets and SSE.
 
-1. **Nginx Proxy Configuration** (for port 8080):
+**Configuration in `.env`:**
+```ini
+COMPOSE_PROFILES=sms
+SMS_FEATURE_ENABLED=true
+SMS_SEND_MODE=api
+SMS_GATEWAY_API_URL=https://your-hroot-domain.com/sms-gateway/api/3rdparty/v1/messages
+SMS_GATEWAY_PRIVATE_TOKEN=your_generated_pairing_token
+SMS_GATEWAY_API_USERNAME=hroot
+SMS_GATEWAY_API_PASSWORD=your_gateway_password
+```
+
+---
+
+### Option B: Hosting on a Dedicated Subdomain
+If you prefer complete separation via a dedicated subdomain (e.g. `sms.your-hroot-domain.com`):
+
+1. Create a DNS A-record or CNAME for `sms.your-hroot-domain.com` pointing to your server.
+2. In `.env`, configure:
+   ```ini
+   COMPOSE_PROFILES=sms
+   SMS_FEATURE_ENABLED=true
+   SMS_SEND_MODE=api
+   SMS_GATEWAY_DOMAIN=sms.your-hroot-domain.com
+   SMS_GATEWAY_API_URL=https://sms.your-hroot-domain.com/api/3rdparty/v1/messages
+   SMS_GATEWAY_PRIVATE_TOKEN=your_generated_pairing_token
+   SMS_GATEWAY_API_USERNAME=hroot
+   SMS_GATEWAY_API_PASSWORD=your_gateway_password
+   ```
+3. The built-in `nginx-proxy` and `acme-companion` will automatically obtain and renew an independent SSL certificate for the subdomain.
+
+---
+
+### Option C: Host-Level Nginx / Custom Port (Port 3001)
+If you run HROOT with an external host-level Nginx (e.g. using `docker/overrides/app-only.yml` or a Bare-Metal installation):
+
+1. The gateway container binds internally to host port **`127.0.0.1:3001`**.
+2. Add a location proxy block to your host Nginx configuration:
    ```nginx
-   server {
-       listen 8080 ssl;
-       server_name your-hroot-domain.com;
-       
-       # Use the same SSL certificate files as your main domain
-       ssl_certificate /path/to/cert.pem;
-       ssl_certificate_key /path/to/key.pem;
+   location /sms-gateway/ {
+       proxy_pass http://127.0.0.1:3001/;
+       proxy_http_version 1.1;
+       proxy_set_header Upgrade $http_upgrade;
+       proxy_set_header Connection "upgrade";
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Forwarded-Proto $scheme;
+   }
 
-       location / {
-           proxy_pass http://sms-gateway:3000;
-           proxy_set_header Host $host;
-           proxy_set_header X-Real-IP $remote_addr;
-           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-           proxy_set_header X-Forwarded-Proto $scheme;
-       }
+   location = /sms-gateway {
+       return 301 $scheme://$http_host/sms-gateway/;
    }
    ```
-2. Configure your `.env` file:
-   * `SMS_FEATURE_ENABLED=true`
-   * `SMS_SEND_MODE=api`
-   * `SMS_GATEWAY_API_URL=https://your-hroot-domain.com:8080/api/3rdparty/v1/messages`
-   * `SMS_GATEWAY_API_PASSWORD=your-secret-gateway-password`
-   * `SMS_GATEWAY_API_USERNAME=hroot`
 
 ---
 
 ## 5. Pairing the Smartphone (Server Mode)
 
-To send SMS messages using either Server Option A or B, you must pair an Android smartphone:
-1. **Install App**: Install the official **Android SMS Gateway** app on your Android device (available via Play Store or https://sms-gate.app/).
-2. **Prepare Pairing**:
-   * Define `SMS_GATEWAY_API_URL` (the URL of your gateway server) and `SMS_GATEWAY_PRIVATE_TOKEN` (a secure secret token of your choice used for pairing) in your `.env` file.
-3. **Configure App**:
-   * Open the app on your Android device, navigate to *Settings* -> *Cloud server*.
-   * Enter the exact same **API URL** and **Private Token** that you configured in `.env`.
+To send SMS messages using either Server Option A, B, or C, you must pair an Android smartphone:
+
+1. **Install App**: Install the official **Android SMS Gateway** app on your Android device (available via Google Play Store, F-Droid, or [sms-gate.app releases](https://github.com/android-sms-gateway/android/releases)).
+2. **Grant Permissions**: Ensure that Android system permissions for sending SMS and background battery activity are granted.
+3. **Configure Private Server in App**:
+   * Open the app on your Android device.
+   * Go to **Settings** -> **Private Server** (or **Cloud Server**).
+   * **Server URL**:
+     * For Subpath (Option A): `https://your-hroot-domain.com/sms-gateway`
+     * For Subdomain (Option B): `https://sms.your-hroot-domain.com`
+   * **Private Token**: Enter the `SMS_GATEWAY_PRIVATE_TOKEN` generated during `bin/install` or from your `.env`.
+   * Tap **Connect / Save**.
 4. **Enter API Credentials in hroot**:
-   * Once the app connects successfully, the system generates API credentials for message dispatch.
-   * Add this username and password to your `.env` file as `SMS_GATEWAY_API_USERNAME` and `SMS_GATEWAY_API_PASSWORD`.
-5. **Check Connection Status**:
-   * In the `hroot` administration panel, go to **Site Settings > Communication** (`/options/communication`).
-   * Directly above the test SMS form, you will see the live connection status of your smartphone (Online/Offline, device name, and last seen timestamp).
+   * Once connected, the app generates and displays an API Username and Password.
+   * Open the hroot Web Wizard at **`/setup`** (under the **SMS Gateway** tab) or edit `.env`:
+     * Enter `SMS_GATEWAY_API_USERNAME` (default `hroot`) and `SMS_GATEWAY_API_PASSWORD`.
+   * Click **Save** in `/setup`.
+5. **Test Connection & Live Status**:
+   * On the `/setup` page, use the **Send Test SMS** input field to send a test message to your mobile number.
+   * In the hroot administration panel under **Site Settings > Communication** (`/options/communication`), you can observe the real-time device connection status (Online/Offline, battery, last seen timestamp).
 
 ---
 
-## 6. Option C: Local Server Mode (No Gateway Server Container Needed)
+## 6. Option D: Local Server Mode (No Gateway Server Container Needed)
 
-If both your `hroot` server and the Android phone reside on the **same local network/WiFi** (e.g., local developer machine or local university lab network), you can completely bypass hosting a gateway server. The smartphone app itself starts a built-in web server.
+If both your `hroot` server and the Android phone reside on the **same local network/WiFi** (e.g. local developer machine or local university lab network), you can completely bypass hosting a gateway server container. The smartphone app itself starts a built-in web server.
 
 1. In the Android SMS Gateway app settings, enable **Local Server** mode.
 2. The app will generate and display:
-   * A local HTTP address (e.g., `http://192.168.1.50:8080`)
+   * A local HTTP address (e.g. `http://192.168.1.50:8080`)
    * A random `Username`
    * A random `Password`
 3. Configure your `hroot` `.env` file to point directly to the phone:
    ```ini
+   COMPOSE_PROFILES=
    SMS_FEATURE_ENABLED=true
    SMS_SEND_MODE=api
-   SMS_GATEWAY_API_URL=http://<YOUR_PHONE_IP>:<PORT>/message  # e.g., http://192.168.1.50:8080/message
+   SMS_GATEWAY_API_URL=http://192.168.1.50:8080/message
    SMS_GATEWAY_API_USERNAME=<Username_from_app>
    SMS_GATEWAY_API_PASSWORD=<Password_from_app>
    ```
