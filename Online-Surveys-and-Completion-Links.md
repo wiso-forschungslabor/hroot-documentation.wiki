@@ -1,15 +1,26 @@
 
 This page describes how `hroot` integrates with external survey platforms (like Qualtrics, oTree, LimeSurvey, SoSci Survey, etc.) using tracking tokens, completion links, and automatic slot management.
 
-## Setup Overview
+---
 
-For online experiments, instead of conducting them in a physical laboratory, participants can click a customized external link to start. To track whether participants actually complete the survey and reward them accordingly, `hroot` uses **Completion Links (Callbacks)**.
+## Table of Contents
 
-## Admission Type
+1. [Setup Overview](#1-setup-overview)
+2. [Integration Examples (Redirects)](#2-integration-examples-redirects)
+3. [Survey Sets & Participant Surveys](#3-survey-sets--participant-surveys)
+
+
+---
+
+## 1. Setup Overview
+
+For online surveys, instead of conducting them in a physical laboratory, participants can click a customized external link to start. To track whether participants actually complete the survey and reward them accordingly, `hroot` uses **Completion Links (Callbacks)**.
+
+### Admission Type
 
 To use Online Surveys, your Experiment or Session must have the Admission Type set to **Online-Survey (`survey`)**. For an overview of other admission procedures in `hroot`, see the [[Entrance]] documentation.
 
-## How it Works
+### How it Works
 
 1. **Start Survey Link** (`/s/:experiment_id/:token`):
    When a participant is invited to an online experiment, they receive a unique URL containing their `sessiontoken`. When clicked:
@@ -32,7 +43,7 @@ To use Online Surveys, your Experiment or Session must have the Admission Type s
      - Slot is released (`release_slot!`) and payment is set to `0`. This allows them to register for other sessions of the same experiment.
    - **Re-participation Allowed** (`re-participation`): Participant did not complete but is allowed to sign up for other sessions in the same experiment (`#E` checked, `#R` checked, `#T` unchecked).
 
-## Slot Management & Circuit Breaker
+### Slot Management & Circuit Breaker
 
 To prevent online studies from running out of control, `hroot` features built-in guardrails:
 - **Slot Reservation**: For asynchronous/online sessions, slots are reserved during participation. If a participant exits without completing, the slot is eventually timed out and released.
@@ -40,13 +51,13 @@ To prevent online studies from running out of control, `hroot` features built-in
 
 ---
 
-## Integration Examples (Redirects)
+## 2. Integration Examples (Redirects)
 
 Below are detailed configuration examples for popular survey and experiment engines. 
 
-In `hroot`, you can define these settings under the **Public Link & Integration** section of your experiment. Use the placeholder chips to inject variables dynamically.
+In `hroot`, you can define these settings under the **Participation & Survey Links** section of your experiment. Use the placeholder chips to inject variables dynamically.
 
-### 1. oTree
+### I. oTree
 oTree uses a built-in room feature to assign incoming participants.
 - **External Survey Link (in hroot)**:
   `https://your-otree-server.org/room/my_room?participant_label={{sessiontoken}}`
@@ -58,7 +69,7 @@ oTree uses a built-in room feature to assign incoming participants.
   `https://hroot-server.de/completion/ABCDEF?status=complete`
   *(Where `ABCDEF` is your experiment's unique completion code, and `complete` is the completion status token).*
 
-### 2. LimeSurvey
+### II. LimeSurvey
 - **External Survey Link (in hroot)**:
   `https://your-limesurvey-server.de/index.php/123456?hroot_token={{sessiontoken}}`
 - **Retrieving the Token in LimeSurvey**:
@@ -70,7 +81,7 @@ oTree uses a built-in room feature to assign incoming participants.
   `https://hroot-server.de/completion/ABCDEF?status=complete`
   Enable the option **Automatically load URL when survey complete** so participants are redirected without clicking.
 
-### 3. Qualtrics
+### III. Qualtrics
 - **External Survey Link (in hroot)**:
   `https://your-qualtrics-domain.qualtrics.com/jfe/form/SV_abc123?hroot_token={{sessiontoken}}`
 - **Retrieving the Token in Qualtrics**:
@@ -82,7 +93,7 @@ oTree uses a built-in room feature to assign incoming participants.
   2. Under options, select **Redirect to a URL...**
   3. Enter your return link: `https://hroot-server.de/completion/ABCDEF?status=complete`
 
-### 4. Gorilla.sc
+### IV. Gorilla.sc
 - **External Survey Link (in hroot)**:
   `https://gorilla.sc/admin/project/12345?hroot_token={{sessiontoken}}`
 - **Retrieving the Token in Gorilla**:
@@ -94,15 +105,15 @@ oTree uses a built-in room feature to assign incoming participants.
 
 ---
 
-## Survey Sets & Participant Surveys
+## 3. Survey Sets & Participant Surveys
 
 `hroot` features an integrated **Survey System** to administer profile, registration, and screening surveys directly inside the application, reducing the need for external platforms for basic participant screening.
 
-### 1. Survey Questions & Sets
+### I. Survey Questions & Sets
 - **Survey Questions**: Admins can define custom survey questions under the admin menu. Questions support various input formats and can be paired with pools.
 - **Survey Sets**: Group questions together into a `SurveySet`. Sets can be configured as administrative views, screening sets, or profile surveys.
 
-### 2. Integration & Flows
+### II. Integration & Flows
 - **Profile Surveys**: Automatically prompted on the user's dashboard or account settings.
 - **Screening Surveys**: Prompted during enrollment to screen eligible participants before allowing them to sign up for specific sessions.
 - **Token Lists & Resolved URLs**: Administrators and experimenters can review the generated survey tokens and resolved redirect URLs within enrollment details and completion views for troubleshooting and auditing.
