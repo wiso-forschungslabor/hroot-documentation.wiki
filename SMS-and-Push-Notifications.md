@@ -2,7 +2,7 @@
 This page describes the **SMS Reminders**, **Custom SMS Messages**, and **Web Push Notifications** systems in `hroot` version 4.0.
 
 > [!NOTE]
-> All SMS and Push notifications features can be toggled on/off in Site Settings (Features switches) and are subject to user-specific preference toggles inside their participant profiles.
+> All SMS and Push notifications features can be toggled on/off in Site **Settings -> Communication Matrix** and are subject to user-specific preference toggles inside their participant profiles.
 
 ---
 
