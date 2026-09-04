@@ -1,9 +1,18 @@
 
-This page describes the **Invitation Scheduling** features, **Digest Invitations**, and **Weekly Digests** in `hroot`.
+This page describes the **Invitation Scheduling** features, **Digest Invitations**, and **Weekly Digests** in HROOT.
 
 ---
 
-## 1. Scheduled Invitations (Planen von Einladungen)
+## Table of Contents
+
+1. [Scheduled Invitations](#1-scheduled-invitations)
+2. [Digest Invitations](#2-digest-invitations)
+3. [Weekly Digests for Experimenters](#3-weekly-digests-for-experimenters)
+
+
+---
+
+## 1. Scheduled Invitations
 
 Instead of sending invitations to participants immediately, experimenters can plan and schedule invitations for future delivery.
 
@@ -13,7 +22,7 @@ Instead of sending invitations to participants immediately, experimenters can pl
 
 ---
 
-## 2. Digest Invitations (Sammel-Einladungen)
+## 2. Digest Invitations
 
 If a participant is eligible for multiple experiments, sending separate emails for each can overwhelm their inbox. **Digest Invitations** solve this by grouping invitations together.
 
@@ -24,11 +33,11 @@ If a participant is eligible for multiple experiments, sending separate emails f
 
 ## 3. Weekly Digests for Experimenters
 
-To keep researchers updated on their running studies, `hroot` sends an automatic **Weekly Digest** email.
+To keep researchers updated on their running studies, HROOT sends an automatic **Weekly Digest** email.
 
 - **Content**: The digest contains key metrics of the past week, such as:
-  - Total participations.
+  - Total participation.
   - Active and upcoming sessions.
   - Recruited users.
   - Budget status updates.
-- **Settings**: The frequency (e.g. weekly) and specific weekday (e.g., Monday morning) for the weekly digest can be configured globally under Site Settings.
+- **Settings**: The frequency (e.g. weekly) and specific weekday (e.g., Monday morning) for the weekly digest can be configured globally under **Site Settings -> Experimenter settings**.
