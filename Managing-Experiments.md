@@ -210,3 +210,8 @@ When multiple sessions are grouped together (`SessionGroup`), administrators can
 1. **Randomized**: The participant signs up for the group and is randomized to exactly one session that has open slots.
 2. **Coupled / All Sessions**: The participant registering for the group must attend all sessions within the group (useful for multi-part studies).
 3. **Choose One Per Category (Mix & Match)**: The sessions in the group are split into categories (defined by the `category` attribute on sessions, e.g. "Part 1", "Part 2"). The participant selects exactly one session from each category within the group.
+
+# 9. Cancellation
+
+Another setting in the experiment settings is the value "cancellation hours" - this specifies, how many hours before a session the user is allowed to cancel his/her participation.
+
