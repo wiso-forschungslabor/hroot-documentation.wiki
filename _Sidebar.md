@@ -55,7 +55,7 @@
    8. [[Waiting list]]
    9. [[Invitations Scheduling and Digests]]
 
-6. [[Entrance]]
+6. [[Admission]]
    1. [[QR Code Admission]]
    2. [[Online Waiting Room]]
    3. [[Online Surveys and Completion Links]]
