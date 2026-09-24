@@ -1,5 +1,3 @@
-# Ruby and rbenv
-
 `hroot` is built with [Ruby on Rails](https://rubyonrails.org), a web application framework based on the [Ruby](https://www.ruby-lang.org) programming language.
 
 Most Linux distributions have a system Ruby package, but because Rails applications rely on specific Ruby runtime versions and C-extensions, we strongly recommend using a lightweight version manager such as **rbenv** to isolate your application's Ruby environment.
