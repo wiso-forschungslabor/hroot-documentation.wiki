@@ -1,7 +1,7 @@
 *   [Assign participants](#assign-participants)
 *   [Assigned participants](#assigned-participants)
 *   [History of participant assignment](#history-of-participant-assignment)
-*   [7. Automatch (Auto-Assignment) & Filter Templates](#7-automatch-auto-assignment--filter-templates)
+*   [Automatch (Auto-Assignment) & Filter Templates](#7-automatch-auto-assignment--filter-templates)
 
 ---
 
@@ -141,17 +141,17 @@ On the page "History of participant assignment" it is possible to review the tim
 
 ---
 
-## 7. Automatch (Auto-Assignment) & Filter Templates
+## Automatch (Auto-Assignment) & Filter Templates
 
 To streamline participant recruitment, hroot provides two advanced features on the participant assignment pages:
 
-### 7.1. Auto-Assignment (Automatch)
+### Auto-Assignment (Automatch)
 The **Automatch** feature automatically assigns matching participants to the experiment in the background, eliminating the need to manually search and assign pool members:
 - **How it works**: When creating or editing an experiment, you define a set of demographic/profile filter criteria (e.g., age, gender, specific tags, or course of study).
 - **Background Scheduler**: A background worker checks for newly registered users, newly verified student accounts, or users who update their profiles. If they match the predefined filters, they are automatically enrolled in the experiment and become eligible to register for sessions.
 - **Toggle**: This can be enabled or disabled via the experiment's participant management settings.
 
-### 7.2. Reusable Filter Templates
+### Reusable Filter Templates
 If you regularly run studies that require the same demographic target groups, you can save your search filters:
 - **Saving Filters**: After defining your filter criteria (e.g. specific languages, degrees, and minimum participation count), click **Save Filter Template**.
 - **Reusing Filters**: You can load these saved templates with a single click in future experiments, automatically populating the complex filter form.
