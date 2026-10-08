@@ -140,23 +140,37 @@ Experimenters can automate the closing of experiment registrations:
 
 ---
 
-## 2. Procedures & Versions
+## 2. Procedures (Ablaufpläne) & Live Session Protocols
 
-Experimenters can define **Procedures** detailing exact steps or protocols to follow during session execution.
-- **Procedure Versions**: Every publish action creates a new immutable version of the procedure.
-- **Diff Comparison**: Experimenters can view a line-by-line diff comparison between different procedure versions to track changes.
-- **Session Cloning**: Procedures can be cloned/copied to specific sessions and reset if needed.
+In `hroot`, a **Procedure** (*Ablaufplan*) is the **in-session script and chronological timetable** for experimenters conducting experimental sessions in the lab:
+
+> [!NOTE]
+> **Difference: Ablaufplan vs. Project Tasks**:
+> * **Procedure (*Ablaufplan*)**: The chronological protocol followed during a live session (e.g. *00:00–00:10 Admission & Seating, 00:10–00:25 Read Instructions, 00:25–00:55 PC Experiment, 00:55–01:05 Cash Payout*).
+> * **Project Steps & Buckets (*Phasen & Aufgaben*)**: Administrative to-do checklists across the experiment's lifecycle (e.g. *Ethics approval, recruit subjects, export data*). See [[Staff Management#1-task-management--workflow-buckets]].
+
+### 2.1. Procedure Sections & Features
+* **Chronological Sections**: A procedure consists of sequential sections, each specifying duration in minutes, titles, and detailed instructions for experimenters.
+* **File Integration**: Sections can directly link to experimental assets (e.g., printed participant instructions, reading scripts, consent forms) uploaded under the experiment's **Files** (*Dateien*) tab.
+* **ICS Calendar Integration**: Each section includes an option **"Show in ICS appointment?"** (*In ICS-Termin anzeigen?*). When active, these sections and file links are automatically appended to the exported calendar appointments of assigned experimenters.
+* **PDF Export & Clipboard View**: Researchers can generate a printable PDF or clean web view of the Ablaufplan to keep on clipboards in the laboratory.
+
+### 2.2. Procedure Templates & Session Customization
+* **Global Templates**: Under **Site Settings -> Procedure Templates** (`/admin/options/procedure_templates`), administrators create standard protocol blueprints.
+* **Experiment Attachment**: Applying a template copies the structure to the experiment.
+* **Session-Specific Overrides**: Experimenters can tailor the procedure for an individual session without affecting other sessions, or reset back to the parent experiment's standard protocol.
+* **Versions & Diff Comparison**: Publishing updates creates immutable version snapshots, allowing researchers to view side-by-side visual diff comparisons between revisions.
 
 ---
 
 ## 3. Project Steps (Phases & Tasks)
 
-Under the **Running Experiments** dashboard and the experiment's planning tab, researchers can define structured project steps:
-- **Phases**: High-level stages of the experiment (e.g. preparation, execution, post-processing).
-- **Tasks & Task Templates**: Standardized task definitions assigned to phases. These can be defined globally as templates or created specifically for a single experiment.
-- **Session-specific Tasks**: Sub-tasks linked directly to a single experimental session, ensuring that all session-specific preparation or cleanup duties are performed and tracked.
-- **Task Buckets & Project Templates**: Selecting a project template filters the visible task buckets to only show relevant phases. If a template is changed, the system ensures that buckets containing active tasks remain visible.
-- **Recruitment Progress**: Displays real-time metrics showing the number of enrolled subjects versus the target capacity, the number of future sessions, and completed sessions.
+Under the experiment's **Tasks** (*Aufgaben*) tab, researchers manage the administrative checklist through visual phase columns (**Buckets**):
+
+* **Phased Activation Workflow**: Configured buckets (e.g. *Vorbereitung*, *Durchführung*, *Nachbereitung*) start in an **inactive state** (blurred in the Kanban board). When an experiment reaches that milestone, the researcher clicks **Activate** (*Aktivieren*), which automatically instantiates the pre-configured `TaskTemplate` items into active tasks for this experiment.
+* **Session-Repeat Phases (`session_phase = true`)**: For tasks that must be performed for each single session (e.g. room preparation, laptop checks), marking a bucket as a Session Phase causes `hroot` to generate tasks per session.
+* **Staff Delegation**: Tasks are assigned to specific team members or student assistants (`assigned_to`), with deadlines and priority badges.
+* **Full Details**: For global bucket configuration, recurring tasks, and dashboard management, see **[[Staff Management#1-task-management--workflow-buckets]]**.
 
 ---
 

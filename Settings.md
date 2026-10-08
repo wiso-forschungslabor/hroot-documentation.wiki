@@ -54,10 +54,10 @@ This section governs the physical laboratory configuration, procedural flows, te
     Manages physical laboratories (**Locations**) and addresses (**Buildings**) where sessions are conducted. Short names are used in calendars, and building details are injected into email placeholders like `#location_building`.
 *   **Experiment Settings** (*Experimenteinstellungen*):
     Sets global rules and defaults specifically related to experiment conduction, recruitment policies, and participant status.
-*   **Project Steps** (*Projektschritte & Vorlagen*):
-    If Staff Tasks are enabled, allows defining project templates grouping task buckets and milestones together. Selecting a template automatically instantiates its timeline checklists when starting a new experiment project.
-*   **Procedure Templates** (*Ablaufvorlagen*):
-    Create and manage workflow templates containing step-by-step checklists for experimental procedures that can be attached to experiments.
+*   **Project Steps** (*Projektschritte & Vorlagen* / `options/project_steps`):
+    If Staff Tasks are enabled, manages task buckets (ordered phase containers like *Vorbereitung*, *Durchführung*, *Nachbereitung*) and task templates. Group buckets into project templates for specific experiment types. Within experiments, researchers activate buckets phase-by-phase to instantiate actionable checklists. See [[Staff Management#1-task-management--workflow-buckets]] for full details.
+*   **Procedure Templates** (*Ablaufplan-Vorlagen* / `options/procedure_templates`):
+    Create and manage blueprints for live session protocols (chronological timetables, minutes, instructions for experimenters, file links, and ICS calendar integration) that can be attached to experiments. See [[Managing Experiments#2-procedures-ablaufplne--live-session-protocols]] for details.
 *   **Exports & Reports** (*Exporte & Berichte*):
     Allows creating customized participant and session data export structures (CSV/Excel), letting administrators choose which columns (e.g. Email, IBAN, Custom Fields) should be included when downloading data files.
 *   **Appointment Emails (ICS)** (*Termin-Mails (ICS)*):
@@ -73,8 +73,8 @@ Configure staff roles, global permissions, staff-facing texts, and scheduling/av
     The root settings page. Houses default access levels for newly created experimenter accounts (e.g., editing sessions, viewing participant lists, downloading reports, or contacting participants) which can be overridden per experiment. Also displays the health status of system background runners (cron jobs: invitation mailing, mail queue, session reminders).
 *   **Staff & Admin Emails** (*Mitarbeiter- & Admin-Texte*):
     Defines default system-wide boilerplate email templates for communicating with research helpers, coordinators, and administrators.
-*   **Shift Plan** (*Dienstplan*):
-    If Staff Tasks are enabled, configures templates and default mail subjects for dispatching shift schedules to the lab staff.
+*   **Shift Plan** (*Dienstplan / Einsatzplan* / `options/shift_plan`):
+    If Staff Tasks and Availabilities are enabled, configures email subjects, templates (using the `#shift_plan_table` placeholder), and permanent recipients (`always_receive_shift_plan`) for dispatching official weekly or bi-weekly shift schedules to staff members. See [[Staff Management#2-staff-availabilities--shift-plans-einsatzplne]].
 
 ### 2.4. Finance (*Finanzen*)
 

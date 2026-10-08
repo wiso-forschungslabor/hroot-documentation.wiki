@@ -64,3 +64,15 @@ Starting with version 4.0, `hroot` offers enhanced ICS integration for syncing s
 
 ### 2. Custom ICS Templates
 Under **Site Settings -> Appointment Emails (ICS)** (*Termin-Mails (ICS)* / `options/calendar_templates`), administrators can customize the content and formatting of the exported ICS calendar entries using template anchors (such as `#experiment_name`, `#session_info`, or `#location`).
+
+---
+
+## Staff Availabilities Overlay & Shift Plans (Einsatzpläne)
+
+The calendar provides built-in tools for team coordination and lab supervision:
+
+### 1. Availabilities Overlay (*Verfügbarkeiten anzeigen*)
+By toggling the **Show availabilities** option above the calendar view, administrators can overlay the working hours and exception slots submitted by staff members. Available experimenters and student assistants are displayed alongside scheduled sessions, making session staffing fast and conflict-free.
+
+### 2. Dispatching Shift Plans (*Einsatzplan versenden*)
+Under **Calendar -> Shift Plan** (`/calendar/shift_plan`), lab administrators can generate and email the official shift schedule for any selected date range. The system compiles all assigned sessions and tasks into a consolidated table (`#shift_plan_table`) and sends it to all scheduled staff members, with automated update alerts if assignments change. See **[[Staff Management#2-staff-availabilities--shift-plans-einsatzplne]]** for full details.
