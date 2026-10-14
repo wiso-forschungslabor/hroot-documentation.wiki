@@ -10,6 +10,8 @@
 *   [6. Treatment-Management & Reporting](#6-treatment-management--reporting)
 *   [7. Auto-Assignment (Automatch) & Saved Filters](#7-auto-assignment-automatch--saved-filters)
 *   [8. Grouped and Coupled Sessions](#8-grouped-and-coupled-sessions)
+*   [9. Cancellation](#9-cancellation)
+*   [10. Quota Management & Enforcement Modes](#10-quota-management--enforcement-modes)
 
 ---
 
@@ -234,7 +236,39 @@ When multiple sessions are grouped together (`SessionGroup`), administrators can
 2. **Coupled / All Sessions**: The participant registering for the group must attend all sessions within the group (useful for multi-part studies).
 3. **Choose One Per Category (Mix & Match)**: The sessions in the group are split into categories (defined by the `category` attribute on sessions, e.g. "Part 1", "Part 2"). The participant selects exactly one session from each category within the group.
 
-# 9. Cancellation
+## 9. Cancellation
 
 Another setting in the experiment settings is the value "cancellation hours" - this specifies, how many hours before a session the user is allowed to cancel his/her participation.
+
+---
+
+## 10. Quota Management & Enforcement Modes
+
+`hroot` offers a comprehensive demographic quota system to control participant composition across the whole experiment or within individual sessions.
+
+### 10.1. Defining Quotas
+Quotas can be added under the experiment settings (`#tab-quotas`) using the inline row editor:
+- **Field Name & Comparison Operator**: Filter by any demographic field (gender, student status, age, custom fields, or survey questions) with operators `=`, `!=`, `>`, `<`, `>=`, `<=`.
+- **Quota Type**:
+  - **Minimum (Mindestens)**: Guarantees that at least the specified number/percentage of participants possessing this attribute are admitted.
+  - **Maximum (Maximal)**: Ensures that no more than the specified number/percentage of participants possessing this attribute are admitted.
+- **Value Type**: **Absolute** (fixed number of participants) or **Percent** (percentage of total session/experiment capacity).
+
+### 10.2. Enforcement Modes: Hard (Strikt) vs. Soft (Präferiert)
+
+When creating a quota, experimenters choose between two distinct enforcement modes:
+
+| Feature / Behavior | Hard Enforcement (Strikt) | Soft Enforcement (Präferiert) |
+| :--- | :--- | :--- |
+| **Concept** | Strict boundary; hard blocking once limit is met. | Preference & prioritization; no hard lockouts. |
+| **Portal Visibility** | The session / online survey is **hidden** from participants whose matching quota is full. | The session remains **visible** to all eligible participants. |
+| **Direct Registration / Survey Start** | Blocked with an error message when quota is reached. | Allowed; participants can register and start the survey. |
+| **Invitation Emails** | Matching participants are **automatically skipped** by the mailer (`load_random_participations`) once the quota is reached. No unnecessary emails are sent. | Participants continue to receive invitations if slots are open. |
+| **Admission & Seat Assignment (Draw)** | Candidates violating a hard maximum quota are **never admitted**, even if seats would otherwise remain empty. | Candidates matching open quotas receive **priority scoring**. If Person A has a fulfilled soft quota and Person B has an open quota, Person B is picked first. If seats remain, Person A is still admitted. |
+
+> [!TIP]
+> **When to use Soft vs. Hard:**
+> * Use **Hard (Strikt)** when your scientific design strictly forbids exceeding a demographic cell (e.g., exactly or at most 50% students) and you prefer leaving seats empty over accepting over-quota participants.
+> * Use **Soft (Präferiert)** when you want to steer the demographic distribution as best as possible (favoring underrepresented groups during admission and lotteries), but want to avoid unfilled lab seats or incomplete sample sizes when underrepresented groups do not show up.
+
 

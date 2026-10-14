@@ -33,6 +33,12 @@ Generally the order in which the invitation mails will be send is randomized, bu
 
 The green button "open experiment for registration and start sending invitations" opens the experiment for registration and starts the invitation process. If some assigned participants already got an invitation they will not be invited again. Participants signed up for a session won't get an invitation as well.
 
+### Automatic Quota Optimization in Mailings
+If the experiment defines demographic quotas (under experiment or session options), the invitation engine (`load_random_participations`) operates with automatic quota filtering:
+- **Hard Quota Filtering**: Participants whose demographic attributes match an already fulfilled **hard maximum quota** (or who cannot register for any open session because remaining seats are strictly reserved for other groups via hard minimum quotas) are **automatically skipped** when composing invitation batches.
+- **No Wasted Emails**: Even if thousands of pool members are assigned to the experiment and "Invite all" is triggered, participants whose demographic quota cells are already full will receive no invitation emails.
+- **Soft Quotas**: Quotas configured with the **Soft (Präferiert)** enforcement mode do not exclude users from receiving invitation emails, ensuring maximum recruiting flexibility when hard restrictions are not desired.
+
 Please be aware, that a short interval and a high number of mails per interval will cause some load on your mail server.
 
 For sending invitations experimenters need the access right "manage invitations".

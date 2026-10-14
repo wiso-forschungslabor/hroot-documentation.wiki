@@ -95,6 +95,16 @@ For automation systems (like the Online Waiting Room and Online Surveys):
 
 The text boxes for Number and amount can be used to document the seating number in the lab and the total amount earned. These values are currently not used in hroot, but they can be exported. In the future they might be used for statistics or to analyse participants over different experiments.
 
+## In-Person Batch Seat Assignment & Quota-Optimized Draw
+When admitting participants into the physical laboratory, experimenters can use the **Sammel-Platzzuweisung** (Batch Seat Assignment / Lottery) button above the participant table:
+- **Available Cubicles / Cabins**: Specify cabin numbers (e.g. `1-24` or `1, 3, 5-10`).
+- **Assignment Modes**:
+  1. **Random Draw (Zufällige Platzzuweisung - Default)**: Seats are shuffled and distributed completely at random among checked-in participants.
+  2. **Quota-Optimized (Quotenoptimierte Platzzuweisung)**:
+     - Prioritizes participants needed to fulfill **open minimum quotas** (e.g., at least 50% non-students).
+     - Strictly respects **Hard Maximum Quotas** (participants matching a full hard quota will not be seated).
+     - Supports **Soft Quotas (Präferiert)**: If a soft maximum quota is reached, the system prioritizes other participants first, but still fills remaining lab seats with over-quota candidates rather than leaving cubicles empty.
+
 ## Move participants to other sessions
 
 When you have selected at least one participant, by checking the box at the front of the line, you can move the participants to another session or session group, if there is any. It is possible to move a participant to any session of the same experiment, regardless wether the number of maximum participants is reached or not. There are no checks applied. Also there is no information send to the user of this change. Only a reminder is sent, if a reminder is activated and the reminder has passed the due date.
