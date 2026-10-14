@@ -8,9 +8,6 @@ For behavioral, social, and psychological experiments conducted either in the la
 ## 2. Export Locations & Access
 
 ### A. Experiment-Wide (Aggregated across all sessions):
-- **Sessions Overview (`Sessions > Index`):**
-  Located above the sessions table alongside the budget export button:
-  `[ 💬 Export chat... ]`
 - **Participant Pool Overview (`Participants > Index`):**
   Available under the table actions dropdown (`...`): `Export chat...`.
 - Clicking the button opens a modal dialog allowing experimenters to choose from three standardized scientific export formats. The output aggregates all communication events across all sessions chronologically.
