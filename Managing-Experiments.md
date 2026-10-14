@@ -144,6 +144,10 @@ Settings defined at the **Experiment level** act as default configurations that 
 - **Overrides**: Modifying these fields on individual sessions overrides the experiment-level defaults for that specific session without changing the parent experiment's configuration.
 - **Duplication & Context-Sensitivity**: Entire experiments can be duplicated with 1-click, and forms dynamically adapt visible fields based on the experiment type. For the complete reference, see **[[Experiment and Session Inheritance]]**.
 
+### Registration Deadline & Auto-Opening
+*   **Registration Deadline (`registration_deadline`)**: Specifies how many minutes before session start registrations are accepted (0 = until session start). If left blank, it inherits the global system setting (`Settings.registration_deadline`). Individual sessions can additionally override this value. The field is annotated with an informational tooltip icon (`glyphicon-info-sign`) and an inheritance icon (`glyphicon-retweet`).
+*   **Auto-Open Sessions (`auto_open_count`)**: Determines how many upcoming sessions should be open for registration simultaneously (0 = all open). Larger values prevent participants from registering too far in advance for all sessions, as new sessions are only opened once earlier ones are filled. If left blank, it inherits the global setting (`Settings.auto_open_sessions_count`). The field includes an informational tooltip icon (`glyphicon-info-sign`) and an inheritance icon (`glyphicon-retweet`).
+
 ### Experiment Auto-Close
 Experimenters can automate the closing of experiment registrations:
 *   **Enable Auto-Close**: Toggle option in experiment settings.
