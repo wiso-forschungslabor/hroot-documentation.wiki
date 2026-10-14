@@ -41,7 +41,7 @@ It is possible to switch between these two options through tabs on the correspon
 
 ### Create new sessions
 
-New sessions can be created with the button "create new session" in the sessions tab of each experiment. When creating a session you are asked to provide the necessary settings as in the "General setting for sessions".
+New sessions can be created with the button "create new session" in the sessions tab of each experiment. When creating a session, all applicable parent experiment settings (admission type, payout rules, online/waiting room parameters, instructions) are automatically pre-filled and marked with a retweet icon (`glyphicon-retweet`). See **[[Experiment and Session Inheritance]]** for details.
 
 ## 2. General settings for sessions
 

@@ -40,6 +40,7 @@
 4. Subject pool and user management
    1. [[Browsing the pool]]
    2. [[Exporting data]]
+      * [[Scientific Chat Export]]
    3. [[Adding users]]
    4. [[Deleting users]]
    5. [[Finding duplicate users]]
@@ -48,6 +49,7 @@
 5. Experiment management
    1. [[Managing Experiments]]
    2. [[Adding Sessions]]
+   3. [[Experiment and Session Inheritance]]
    4. [[Reserving locations (booking)]]
    5. [[Assign participants from the pool]]
    6. [[Inviting participants]]

@@ -35,3 +35,11 @@ Administrators can create customized export templates called **Export Profiles**
 At the bottom of the **Exports & Reports** settings page, you can define which participant demographic fields (such as age, gender, or custom fields) should be displayed in the experiment reporting dashboard.
 - Select the target socio-demographic fields.
 - Configure the **Top X** threshold (e.g. Top 5) to rank and aggregate minority selections under a grouped "Other/Sonstige" category in pool statistics.
+
+---
+
+## Scientific Chat & Communication Export
+
+For studies using the live-chat or announcement features, comprehensive transcripts can be exported both per session and aggregated across entire experiments:
+- Formats include **Raw CSV**, **Anonymized Open Science CSV** (GDPR compliant), and **Structured JSON** for NLP text processing.
+- See the dedicated documentation page: **[[Scientific Chat Export]]**.

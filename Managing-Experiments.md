@@ -130,8 +130,9 @@ On the site settings page, administrators can configure **default privileges** t
 ## 1. Experiment-Level Settings & Inheritance
 
 Settings defined at the **Experiment level** act as default configurations that automatically populate ("inherit") into newly created sessions.
-- **Inherited Fields**: Session payout, payout increases, round-up parameters, preparation/teardown times, group size, and location.
+- **Inherited Fields**: Session payout, payout increases, round-up parameters, preparation/teardown times, group size, location, waiting room settings, survey parameters, device restrictions, and instructions.
 - **Overrides**: Modifying these fields on individual sessions overrides the experiment-level defaults for that specific session without changing the parent experiment's configuration.
+- **Duplication & Context-Sensitivity**: Entire experiments can be duplicated with 1-click, and forms dynamically adapt visible fields based on the experiment type. For the complete reference, see **[[Experiment and Session Inheritance]]**.
 
 ### Experiment Auto-Close
 Experimenters can automate the closing of experiment registrations:
