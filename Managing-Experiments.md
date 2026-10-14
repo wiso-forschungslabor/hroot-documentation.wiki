@@ -27,9 +27,17 @@ Another option is to just click on a tag of an experiment, and the filter will r
 
 ### Creating new experiments
 
-In the list overview it is possible to create a new experiment, with the button “New experiment“. First you have to set some general informations about the experiment. 
+In the list overview it is possible to create a new experiment with the button “New experiment“. First you have to set some general information about the experiment.
 
-As soon as an experiment is created, sessions can be crated as well as participants and experimenters can be assigned.
+#### Copying from existing experiments ("Copy from")
+When creating a new experiment, you can use the **"Copy from"** panel at the top of the form:
+* **Pre-fill (Vorausfüllen)**: Select an existing experiment and click **"Pre-fill"** to populate the form fields with all settings of the template experiment while allowing further adjustments before saving.
+* **Duplicate (Duplizieren)**: Click **"Duplicate"** to immediately create a complete 1:1 copy of the selected experiment including treatments, quotas, milestones, and experimenter permissions.
+
+#### Duplicating existing experiments
+Existing experiments can also be duplicated at any time by navigating to the experiment's **Settings > Advanced (`#tab-advanced`)** tab. Under **Technical Details**, click **"Duplicate Experiment"**.
+
+As soon as an experiment is created, sessions can be created as well as participants and experimenters can be assigned.
 
 ## General settings on Experiments
 
