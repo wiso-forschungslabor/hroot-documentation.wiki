@@ -14,6 +14,19 @@
 
 Before we invite users to our experiment, we need a text for the invitation email - you can find this text in the **Experiments -> Experiment Menu -> Email texts.**
 
+### Monolingual vs. Multilingual Email Modes
+
+In the email settings of each experiment, you can choose between two modes:
+- **Monolingual (einsprachig):** One template is used for all participants, regardless of their individual profile language. You can select the communication language for this experiment (e.g. German, English).
+- **Multilingual (mehrsprachig):** Separate tabs are provided for each active system language. When dispatching emails, hroot automatically sends the email in each recipient's preferred profile language (with automatic fallback to the system default language if a specific translation is blank).
+
+This mode applies to all participant emails of the experiment:
+- **Invitations** (Einladungen)
+- **Registration Confirmations** (Anmeldebestätigungen)
+- **Waiting List Notifications** (Wartelistenbenachrichtigungen)
+- **Session Reminders** (Erinnerungen)
+- **Calendar Attachments** (ICS-Dateien)
+
 When we send out invitation emails, the system will determine which session times are still available the moment the email gets sent. In some cases, users will see a full list of sessions, in other cases some sessions might already be full or in the past, these sessions will not be included in the invitation email.
 
 Things get even more complicated since an experiment can consist of simple sessions and session groups, and a experiment can either have randomized session groups or session groups where the user has to attend all sessions of a group (one experiment can not have both kinds of session groups).
