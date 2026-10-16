@@ -37,8 +37,9 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hro
 4. **Docker Image Selection:**
    * **Official Upstream:** `ghcr.io/wiso-forschungslabor/hroot:latest` (Default).
    * **Custom Fork:** Specify your repository (e.g. `your-university/hroot`) and optional release tag (e.g. `v4.0-beta5` or `latest`).
-5. **Network & Domain Configuration:**
+5. **Network, Domain & Subnet Configuration:**
    * Enter your domain (e.g. `hroot.example.org` or `localhost:3000`).
+   * **Collision-Free Subnet Detection:** The installer scans host routing tables and existing Docker bridges to automatically detect and assign a collision-free RFC 1918 subnet (e.g. `10.201.1.0/24`), preventing routing conflicts with university LANs, VPNs, or campus database clusters.
 6. **Database Architecture:**
    * **Internal Docker MySQL 8.0:** Auto-generates cryptographically secure root and app database passwords.
    * **External Database Server:** Enter remote campus MySQL/MariaDB credentials.

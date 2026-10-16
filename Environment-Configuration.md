@@ -173,6 +173,8 @@ Configure the image repository and tracking branch for Docker container deployme
 | Variable | Default / Example | Description |
 | :--- | :--- | :--- |
 | `HROOT_IMAGE` | `ghcr.io/wiso-forschungslabor/hroot:latest` | Docker image pulled by `docker-compose.yml` for `web` and `cron` services. Set to your custom fork image (e.g. `ghcr.io/<account>/hroot:latest`) when using custom builds. |
+| `DOCKER_SUBNET` | `10.201.1.0/24` | IPAM subnet assigned to the internal application bridge network to avoid RFC 1918 collisions with university/campus networks. |
+| `DOCKER_PROXY_SUBNET` | `10.201.0.0/24` | IPAM subnet assigned to the shared reverse proxy bridge network (`proxy-network`). |
 | `UPDATE_GITHUB_REPO` | `wiso-forschungslabor/hroot` | GitHub repository (`owner/repo`) checked by the In-App Update Checker (`/admin/options/check`) for new commits. |
 | `UPDATE_BRANCH` | `master` | Git branch tracked for release updates and version comparisons. |
 | `UPDATE_WEBHOOK_URL` | *(empty)* | Optional webhook URL triggered by the In-App Update button to invoke an external updater daemon. |
