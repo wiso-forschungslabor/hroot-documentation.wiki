@@ -151,11 +151,53 @@ sudo usermod -aG docker $USER
    ```
 
 #### Scenario B: Keeping an External Database Server (`DATABASE_HOST=<external_ip_or_host>`)
-*Use this scenario if your existing database remains on a central external database server:*
+*Use this scenario if your existing database remains on a central external database server (e.g. university MySQL cluster):*
 
-1. Set `DATABASE_HOST`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `DATABASE_NAME` in `.env` to point to your external database server.
-2. No import command is required into Docker — HROOT will connect directly to your existing database during container launch and apply schema migrations in Step 7.
-3. Verify that your database user permissions permit running migrations (`ALTER TABLE`, `CREATE TABLE`, `ADD COLUMN`).
+> [!WARNING]
+> **Safety Snapshot (Mandatory Before Migrating):**  
+> Because the v4 codebase introduces over 100 schema migrations (multi-pool structures, payment systems, UTF8mb4 conversions, and privilege decoupling), the database schema is permanently transformed.  
+> **The legacy bare-metal server (v3.x / `hamburg_install`) will no longer function on this schema once migrated.**  
+> Always create a safety dump before migrating:
+> ```bash
+> mysqldump -h <external_db_host> -u <db_user> -p --single-transaction --routines --triggers <db_name> > ~/hroot_external_pre_v4_backup_$(date +%Y%m%d_%H%M).sql
+> ```
+
+1. **Firewall & User Permissions:**
+   * Verify that the database port (default: 3306) is accessible from your **new server IP**:
+     ```bash
+     nc -zv <external_db_host> 3306
+     ```
+   * Ensure that the MySQL user has full permissions (`CREATE`, `ALTER`, `DROP`, `INDEX`, `LOCK TABLES`) from your new server's IP address:
+     ```sql
+     GRANT ALL PRIVILEGES ON <db_name>.* TO '<db_user>'@'<new_server_ip>' IDENTIFIED BY '<password>';
+     FLUSH PRIVILEGES;
+     ```
+
+2. **Automated Setup via `./bin/install` (Recommended):**
+   * Run the interactive installer:
+     ```bash
+     ./bin/install
+     ```
+   * At **Step 7 (Database Configuration)**, select **`2) External / Existing MySQL Database Server`** and enter your connection parameters.
+   * The installer automatically writes the connection details to `.env` and generates `docker-compose.override.yml` to cleanly disable the domestic `db` container so that no unwanted local MySQL instance starts up.
+
+3. **Manual Configuration (If not using `./bin/install`):**
+   * In `.env`, set:
+     ```env
+     DATABASE_HOST=<external_db_host>
+     DATABASE_PORT=3306
+     DATABASE_NAME=<db_name>
+     DATABASE_USERNAME=<db_user>
+     DATABASE_PASSWORD=<password>
+     ```
+   * Activate the external database override to disable the domestic `db` container:
+     ```bash
+     cp docker/overrides/ext-db.yml docker-compose.override.yml
+     ```
+     *(Docker Compose automatically merges `docker-compose.override.yml` when running `docker compose up -d`).*
+
+4. **Data Preservation:**
+   * No database import command is needed — HROOT connects directly to your existing database. Schema migrations will be applied in Step 7 via the Web Wizard.
 
 #### Restore User Uploads (Both Scenarios):
 Copy the legacy uploads folder (participant documents, attachments) into the new Docker storage volume directory:
