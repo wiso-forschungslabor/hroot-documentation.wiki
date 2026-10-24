@@ -14,10 +14,14 @@ Users in HROOT are categorized into four roles _Users_, _Experimenters_, _Admini
 ## 1. Users
 _Users_ are typically participants in experiments. They register via the signup page, verify their email address, and await study invitations. Once invited, they can view experiment details, select sessions, manage their profile data, and provide payment preferences (if required by the subject pool).
 
+---
+
 ## 2. Experimenters
 _Experimenters_ have targeted permissions scoped to their assigned experiments:
 - Manage sessions, send invitations/messages to registered participants, conduct session admission (check-in), and complete session lab reports.
 - They do not have access to global system settings, participant banking data, or unassigned experiments.
+
+---
 
 ## 3. Administrators
 _Administrators_ manage day-to-day lab and experiment operations and have broad operational access:
@@ -26,6 +30,8 @@ _Administrators_ manage day-to-day lab and experiment operations and have broad 
 - **Task Management (Staff Tasks)**: Create tasks and **delegate them to any staff member**. Admins can view all tasks across the system, and can edit, update, or delete tasks they created or that are assigned to them.
 - **Staff Availabilities**: Manage their **own** working times, weekly recurring slots, and availability exceptions.
 - **General Configuration**: Manage locations, default email templates, custom field definitions, and duplicate check rules.
+
+---
 
 ## 4. Banking-Administrators
 _Banking-Administrators_ hold the highest privilege level in HROOT. In addition to all standard administrator capabilities, they have exclusive access to financial governance, sensitive bank data, and comprehensive team management:
