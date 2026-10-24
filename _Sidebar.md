@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/hroot_logo_rounded.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="100%">
+  <img src="images/00_home/hroot_logo_rounded.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="640">
 </p>
 
 * [[Home]]
