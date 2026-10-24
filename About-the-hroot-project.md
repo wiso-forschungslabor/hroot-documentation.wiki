@@ -29,6 +29,7 @@ Reference:
 HROOT is implemented with Ruby on Rails, a powerful web development framework.
 
 
+---
 
 ## 2. Getting help and reporting bugs
 Please contribute your experience using HROOT by sending us emails or contacting us in case of problems.
