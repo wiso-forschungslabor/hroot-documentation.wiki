@@ -20,7 +20,7 @@ In the list overview it is possible to create a new experiment, via the menu ite
 * whether signup is open (5.),
 * date of the first and last session (6.),
 * the number of assignments (7.),
-+ tags (8.) and
+* tags (8.) and
 * the assigned experimenters (9.) 
 
 
