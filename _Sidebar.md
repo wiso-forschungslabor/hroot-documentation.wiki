@@ -2,6 +2,9 @@
   <img src="images/hroot_logo_rounded.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="100%">
 </p>
 
+
+![test](urlimages/hroot_logo_rounded.svg)
+
 * [[Home]]
    1. [[About the hroot project]]
    2. [[Features]]
