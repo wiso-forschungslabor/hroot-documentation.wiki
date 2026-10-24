@@ -6,4 +6,4 @@ To learn more about the system, read [[Roles: Users, Admins, Experimenters, Bank
 
 If you want to create your first experiment, read [[Managing Experiments]].
 
-Some parts of text on the site can be configured, like the text on the start page or the text users see after login. You should customize these texts (settings/texts) to fit your needs.
+Some parts of the text on the site can be configured, like the text on the start page or the text users see after login. You should customize these texts (settings/texts) to fit your needs.
