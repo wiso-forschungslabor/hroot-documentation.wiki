@@ -14,6 +14,10 @@ Users in HROOT are categorized into four roles _Users_, _Experimenters_, _Admini
 ## 1. Users
 _Users_ are typically participants in experiments. They register via the signup page, verify their email address, and await study invitations. Once invited, they can view experiment details, select sessions, manage their profile data, and provide payment preferences (if required by the subject pool).
 
+<p align="center">
+  <img src="images/hroot_logo_rounded.svg" alt="HROOT - Hamburg Registration and Organization Online Tool" width="640">
+</p>
+
 ---
 
 ## 2. Experimenters
