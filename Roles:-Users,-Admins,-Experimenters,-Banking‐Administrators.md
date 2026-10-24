@@ -15,7 +15,7 @@ Users in HROOT are categorized into four roles _Users_, _Experimenters_, _Admini
 _Users_ are typically participants in experiments. They register via the signup page, verify their email address, and await study invitations. Once invited, they can view experiment details, select sessions, manage their profile data, and provide payment preferences (if required by the subject pool).
  
  User Homepage:
-![Screenshot of the hompage of Users](/images/03_overview/users_homepage.png)
+![Screenshot of the hompage of Users](images/03_overview/users_homepage.png)
 
 ---
 
@@ -26,7 +26,7 @@ _Experimenters_ have targeted permissions scoped to their assigned experiments:
 - They do not have access to global system settings, participant banking data, or unassigned experiments.
 
 Experimenter Homepage:
-![Screenshot of the hompage of Experimentators](/images/03_overview/experimenter_homepage.png)
+![Screenshot of the hompage of Experimentators](images/03_overview/experimenter_homepage.png)
 
 ---
 
@@ -39,7 +39,7 @@ _Administrators_ manage day-to-day lab and experiment operations and have broad 
 - **General Configuration**: Manage locations, default email templates, custom field definitions, and duplicate check rules.
 
 Administrator Homepage:
-![Screenshot of the hompage of Administrators](/images/03_overview/admin_homepage.png)
+![Screenshot of the hompage of Administrators](images/03_overview/admin_homepage.png)
 
 ---
 
@@ -61,4 +61,4 @@ _Banking-Administrators_ hold the highest privilege level in HROOT. In addition 
   * **Admin Account Protection**: Standard Admins cannot edit or demote Banking-Admin accounts.
 
 Banking-Administrator Homepage:
-![Screenshot of the hompage of Administrators](/images/03_overview/banking-admin_homepage.png)
+![Screenshot of the hompage of Administrators](images/03_overview/banking-admin_homepage.png)
