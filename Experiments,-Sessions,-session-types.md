@@ -1,4 +1,4 @@
----
+
 1. [General](#1-general)
 2. [Grouping and Ungrouping Sessions](#2-grouping-and-ungrouping-sessions)
 3. [Releasing Sessions & Auto-Opening](#3-releasing-sessions--auto-opening)
@@ -8,19 +8,29 @@
 
 ## 1. General
 
-When you are logged in with the role _admin_ or _banking_admin_, you can browse all experiments in the database using the **Experiments** page (5th link "Experiments" in the main navigation menu).
+When you are logged in with the role _admin_ or _banking_admin_, you can browse all experiments in the database using the **Experiments** page (1.).
+
+
 
 In the list overview it is possible to create a new experiment, via the menu item *New Experiment*. Moreover in a typical installation you will see:
 
-* the name of the experiment in blue, if the experiment is active,
-* the name of the experiment in gray, if the experiment is done,
-* on the right side: information "Registration is inactive", if users cannot register for the experiment,
-* on the right side: information "Registration is active", if users can register for the experiment,
-* on the right side: information if currently sending invitations.
+* the name of the experiment (2.),
+* a short description (3.),
+* the status of the experiment (4.),
+* whether signup is open (5.),
+* date of the first and last session (6.),
+* the number of assignments (7.),
++ tags (8.) and
+* the assigned experimenters (9.) 
+
+
+![Experiments page with red circle around tab.](images/03_overview/experiments-rider.png)
 
 When you select an experiment, an overview of all sessions (grouped and ungrouped) for the selected experiment will be shown.
 
 In the overview you can create new sessions, edit existing sessions, view participants, duplicate sessions, and delete sessions.
+
+![Example for the page of an Experiment](images/03_overview/experiment-example.png)
 
 ---
 
