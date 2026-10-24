@@ -1,3 +1,13 @@
+---
+1. [General](#1-general)
+2. [Grouping and Ungrouping Sessions](#2-grouping-and-ungrouping-sessions)
+3. [Releasing Sessions & Auto-Opening](#3-releasing-sessions--auto-opening)
+4. [Multipart Studies: Mix & Match and Time Gap Validation](#4-multipart-studies-mix--match-and-time-gap-validation)
+5. [Quota and Visibility Control](#5-quota-and-visibility-control)
+---
+
+## 1. General
+
 When you are logged in with the role 'admin' or 'banking_admin', you can browse all experiments in the database using the **Experiments** page (5th link "Experiments" in the main navigation menu).
 
 In the list overview it is possible to create a new experiment, via the menu item “New Experiment“. Moreover in a typical installation you will see:
@@ -12,7 +22,9 @@ If you select an experiment, an overview of all sessions (grouped and ungrouped)
 
 In the overview you can create new sessions, edit existing sessions, view participants, duplicate sessions, and delete sessions.
 
-### Grouping and Ungrouping Sessions
+---
+
+## 2. Grouping and Ungrouping Sessions
 You can group or ungroup sessions in two ways:
 1. **In the Sessions List**: In each session's **Actions** (*Aktionen*) dropdown menu, options to group sessions appear automatically:
    - *Group this session with...*: Displays other ungrouped sessions that currently have no participants registered.
@@ -24,17 +36,17 @@ New sessions can be created with the button "Create new session" or "Batch-Sessi
 
 ---
 
-## Releasing Sessions & Auto-Opening
+## 3. Releasing Sessions & Auto-Opening
 
 When an experiment has multiple sessions, administrators can manage participant registration behavior on a per-session basis and automate the opening of sessions as they fill up.
 
-### 1. Releasing Individual Sessions for Registration
+### i. Releasing Individual Sessions for Registration
 In the sessions list of an experiment, each session has a color-coded registration status button. Clicking this button cycles through three states:
 *   **Open (Green, Unlock Icon)**: Registration is active. Participants can register directly. Auto-opening logic is inactive for this session.
 *   **Auto (Blue, Magic/Wand Icon)**: Registration is active and the session is subject to the **Auto-Open** system. If the session is within the auto-open limit, participants can register. Otherwise, it is placed in the auto-open queue (status: **In queue**).
 *   **Closed (Red, Lock Icon)**: Registration is inactive. No sign-ups are allowed.
 
-### 2. Auto-Opening Sessions for Registration
+### ii. Auto-Opening Sessions for Registration
 The Auto-Open system is designed to keep only a specific number of sessions open for registration at any given time. As soon as the currently open sessions fill up (or are completed/closed), the system automatically unlocks and opens the next chronological session in the queue.
 
 *   **Global Setting**: Set via the feature toggle **Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queueing (all sessions with the "Auto" state will be open immediately).
@@ -43,7 +55,7 @@ The Auto-Open system is designed to keep only a specific number of sessions open
 
 ---
 
-## Multipart Studies: Mix & Match and Time Gap Validation
+## 4. Multipart Studies: Mix & Match and Time Gap Validation
 
 For experiments that consist of multiple parts (e.g., Part 1, Part 2, and Part 3), sessions can be grouped together into a **Session Group**. `hroot` supports three modes for grouped sessions:
 1. **All**: The participant must attend all sessions in the group (usually fixed dates/times).
@@ -60,7 +72,7 @@ These gap limits are enforced both in the **Frontend (JavaScript)** on the confi
 
 ---
 
-## Quota and Visibility Control
+## 5. Quota and Visibility Control
 
 To control the demographic composition of participants in an experiment, `hroot` features a strict quota management system:
 - **Experiment and Session Quotas**: Quotas can be defined based on user attributes (such as gender, course of study, age, matriculation status, or subject pool cohort).
