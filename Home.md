@@ -4,6 +4,9 @@
 
 ---
 
+![test](images/hroot_logo_rounded.svg)
+
+
 Welcome to the documentation for **HROOT** (Hamburg Registration and Organization Tool) — a web-based recruitment and management platform for experimental research laboratories and academic institutions.
 
 > [!NOTE]
