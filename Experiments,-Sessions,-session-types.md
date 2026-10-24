@@ -8,17 +8,17 @@
 
 ## 1. General
 
-When you are logged in with the role 'admin' or 'banking_admin', you can browse all experiments in the database using the **Experiments** page (5th link "Experiments" in the main navigation menu).
+When you are logged in with the role _admin_ or _banking_admin_, you can browse all experiments in the database using the **Experiments** page (5th link "Experiments" in the main navigation menu).
 
-In the list overview it is possible to create a new experiment, via the menu item “New Experiment“. Moreover in a typical installation you will see:
+In the list overview it is possible to create a new experiment, via the menu item *New Experiment*. Moreover in a typical installation you will see:
 
-* the name of the experiment in blue, if the experiment is active
-* the name of the experiment in gray, if the experiment is done
-* on the right side: information "Registration is inactive", if users cannot register for the experiment
-* on the right side: information "Registration is active", if users can register for the experiment;
+* the name of the experiment in blue, if the experiment is active,
+* the name of the experiment in gray, if the experiment is done,
+* on the right side: information "Registration is inactive", if users cannot register for the experiment,
+* on the right side: information "Registration is active", if users can register for the experiment,
 * on the right side: information if currently sending invitations.
 
-If you select an experiment, an overview of all sessions (grouped and ungrouped) for the selected experiment will be shown.
+When you select an experiment, an overview of all sessions (grouped and ungrouped) for the selected experiment will be shown.
 
 In the overview you can create new sessions, edit existing sessions, view participants, duplicate sessions, and delete sessions.
 
@@ -26,11 +26,11 @@ In the overview you can create new sessions, edit existing sessions, view partic
 
 ## 2. Grouping and Ungrouping Sessions
 You can group or ungroup sessions in two ways:
-1. **In the Sessions List**: In each session's **Actions** (*Aktionen*) dropdown menu, options to group sessions appear automatically:
+1. **In the Sessions List**: In each session's **Actions** dropdown menu, options to group sessions appear:
    - *Group this session with...*: Displays other ungrouped sessions that currently have no participants registered.
    - *Add to group X*: Adds the session to an existing session group (provided the group has no participants yet).
    - *Remove from group*: Ungroups a session (visible for grouped sessions that have no participants yet).
-2. **In Batch Creation**: When creating sessions via the **Batch-Sessions anlegen** tool (accessed via the arrow dropdown next to "New Session"), select multiple session rows and click the toolbar buttons **Markierte gruppieren** (*Group selected*) or **Gruppierung aufheben** (*Ungroup selected*).
+2. **In Batch Creation**: When creating sessions via the **Batch-Sessions anlegen** tool (accessed via the arrow drop-down next to "New Session"), select multiple session rows and click the toolbar buttons **Markierte gruppieren** (*Group selected*) or **Gruppierung aufheben** (*Ungroup selected*).
 
 New sessions can be created with the button "Create new session" or "Batch-Sessions anlegen". You need to enter all relevant session data, such as date and time (start and duration), participants needed, reserve participants, setup time, etc.
 
@@ -49,7 +49,7 @@ In the sessions list of an experiment, each session has a color-coded registrati
 ### ii. Auto-Opening Sessions for Registration
 The Auto-Open system is designed to keep only a specific number of sessions open for registration at any given time. As soon as the currently open sessions fill up (or are completed/closed), the system automatically unlocks and opens the next chronological session in the queue.
 
-*   **Global Setting**: Set via the feature toggle **Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queueing (all sessions with the "Auto" state will be open immediately).
+*   **Global Setting**: Set via the feature toggle **Auto-Open Sessions (count)**. This defines the default number of sessions that should be open simultaneously. Setting it to `0` disables queuing (all sessions with the "Auto" state will be open immediately).
 *   **Experiment Override**: Configured per experiment via **Auto-Open Sessions (count)** in the experiment settings form. This value overrides the global setting for this specific experiment.
 *   **In queue (Session opening planned)**: Sessions that are set to "Auto" but exceed the limit are marked as "In queue" and will automatically activate once earlier sessions are filled.
 
@@ -74,7 +74,7 @@ These gap limits are enforced both in the **Frontend (JavaScript)** on the confi
 
 ## 5. Quota and Visibility Control
 
-To control the demographic composition of participants in an experiment, `hroot` features a strict quota management system:
+To control the demographic composition of participants in an experiment, HROOT features a strict quota management system:
 - **Experiment and Session Quotas**: Quotas can be defined based on user attributes (such as gender, course of study, age, matriculation status, or subject pool cohort).
 - **Flexible Comparison Operators**: Quotas support comparison operators (`=`, `!=`, `>`, `<`, `>=`, `<=`). This allows matching complex ranges (e.g., age `>= 18` and age `<= 30`, or registration date comparisons).
 - **Administration & Creation**: Quotas are configured via an interactive inline row editor (using a JavaScript row helper) when creating or editing experiments.
