@@ -31,6 +31,7 @@
 
 2. [[Updating an existing installation]]
    * [[Migrating from Legacy Installation to Docker]]
+   * [[Migrating an Existing Docker Installation to Rootless Docker]]
    * [[Upgrading Bare Metal from v3 to v4]]
 
 3. [[Overview]]

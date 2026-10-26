@@ -56,6 +56,10 @@ Administrators can check for updates and trigger upgrades directly within the we
    * **Stage 4 (Health Check):** The new application container starts and polls readiness for up to 180 seconds.
    * **Stage 5 (Automatic Rollback):** If any error occurs or the health check fails, the previous image and database state are restored automatically.
 
+> [!TIP]
+> **Security & Rootless Docker:** When running under Rootless Docker, the updater container communicates with the user-space Docker socket without root privileges, combining convenient In-App updates with strict host-level isolation. On standard Docker engines, ensure deployment commands are executed via `sudo docker compose` instead of adding users to the `docker` group.  
+> **Migrating an existing setup?** See **[[Migrating an Existing Docker Installation to Rootless Docker]]** for a quick 3-minute guide.
+
 ---
 
 ## 2. Docker Update with Precompiled Image (`docker compose pull`)

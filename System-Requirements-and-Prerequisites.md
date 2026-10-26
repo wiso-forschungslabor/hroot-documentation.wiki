@@ -47,25 +47,60 @@ Email communication is the core mechanism of HROOT for participant recruitment, 
 
 ---
 
-## 4. Software & User Permission Requirements (Non-Root / Sudo-Free)
+## 4. Software & User Permission Requirements
 
-HROOT is engineered to run in **unprivileged user-space** without requiring permanent `root` or `sudo` privileges during installation and operations.
+HROOT is engineered to run securely without granting permanent root access to application or deployment users.
 
-### One-Time Server Preparation (By System Administrator)
+### Option A: Rootless Docker (Recommended for True Unprivileged Operation)
+With Rootless Docker, the Docker daemon and containers run completely inside an unprivileged user namespace without host root rights.
+
+#### 1. One-Time System Preparation (Requires `sudo` / Run by System Administrator)
 ```bash
-# 1. Install Docker Engine & Compose plugin (v2)
-sudo apt update && sudo apt install docker.io docker-compose-v2 -y
+# 1. Install rootless packages and user session bus
+sudo apt update && sudo apt install -y uidmap slirp4netns dbus-user-session docker.io docker-compose-v2
 
-# 2. Add your service user (e.g. 'hroot' or 'labadmin') to the docker group
-sudo usermod -aG docker $USER
+# 2. Allow unprivileged ports for standard web traffic (< 1024, e.g. Port 80 and 443)
+sudo sysctl -w net.ipv4.ip_unprivileged_port_start=80
+echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/50-rootless-docker.conf
 
-# 3. Apply group membership (or log out and back in)
-newgrp docker
+# 3. Create dedicated service user & enable linger (so containers run on boot and after logout)
+# If creating a fresh dedicated service user:
+sudo adduser --disabled-password --gecos "" hroot
+sudo loginctl enable-linger hroot
+# (Or if using an existing user account: sudo loginctl enable-linger $USER)
+
+# 4. Switch to the service user (never install or run containers as root!)
+sudo -u hroot -i
+# (Or log in directly via SSH as the service user)
 ```
 
-### Installation Rights (By Laboratory Operator / Normal User)
-* **No `sudo` required:** As long as the operating user belongs to the `docker` group, the entire installation, secret generation, and container management run **100% unprivileged**.
-* All application files, `.env` configurations, and uploads are stored in the user's home directory (e.g. `~/hroot` or `/srv/hroot`).
+#### 2. Rootless Daemon Initialization (NO `sudo` / Run as Normal Service User)
+*(Note: If you use the automated interactive installer `install.sh`, this initialization is offered and performed automatically).*
+```bash
+# Initialize Rootless Docker daemon in user space
+dockerd-rootless-setuptool.sh install
+
+# Enable and start user systemd service
+systemctl --user enable --now docker
+```
+* **Security advantage:** The operating user manages containers unprivileged. Even if a container were compromised, the attacker cannot escalate to root on the host system.
+
+### Option B: Standard Docker Engine (Managed via sudo)
+If your infrastructure uses standard system-wide Docker:
+```bash
+# Install Docker Engine & Compose plugin (v2)
+sudo apt update && sudo apt install -y docker.io docker-compose-v2
+```
+> [!WARNING]
+> **Security Warning (Docker Group Risk):** Do **not** add persistent application users to the `docker` group (`usermod -aG docker`). Access to `/var/run/docker.sock` on a rootful Docker daemon is equivalent to full root privileges on the host. Instead, run deployment and update commands via `sudo docker compose` or migrate to **Rootless Docker**.
+
+#### Next Steps with Standard Docker:
+You can proceed directly to the interactive installer as your normal user:
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/install.sh)"
+```
+* **Automated handling:** The installer automatically detects the standard Docker daemon. If you have `sudo` rights, it will offer to initialize Rootless Docker for you, or execute container provisioning commands via `sudo docker compose` without modifying group memberships.
+* **Manual deployment:** Alternatively, follow the **[[Docker (precompiled)]]** or **[[Docker (self-compiled)]]** guides and prepend `sudo` to container commands (`sudo docker compose up -d`).
 
 ---
 

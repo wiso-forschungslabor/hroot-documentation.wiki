@@ -28,8 +28,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hro
 
 1. **System & Docker Pre-Flight Check:**
    * Detects if Docker Engine and Docker Compose v2 are installed.
-   * If missing, offers to **automatically install Docker** via your system package manager (`apt`, `dnf`, `yum`, or `pacman`).
-   * Verifies unprivileged user permissions and adds the current user to the `docker` group.
+   * If missing, offers to **automatically install Standard or Rootless Docker** via your system package manager.
+   * Safely configures unprivileged execution (or sudo fallback) without insecure `docker` group membership.
 2. **Container Registry Authentication:**
    * Prompts for your GitHub Username and Personal Access Token (PAT with `read:packages` & `repo` scopes) and logs in to `ghcr.io`.
 3. **Target Directory:**

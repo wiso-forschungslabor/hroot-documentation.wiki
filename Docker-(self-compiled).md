@@ -17,11 +17,34 @@ In this mode, Docker compiles the application image directly on your server from
 ## 2. Prerequisites
 
 1. **Install Docker and Docker Compose v2:**
-   ```bash
-   sudo apt update
-   sudo apt install docker-compose-v2
-   sudo usermod -aG docker $USER # Log out and back in to apply
-   ```
+   * **Option A: Rootless Docker (Recommended for maximum security):**
+     Rootless Docker runs Docker Engine and containers entirely unprivileged inside a user namespace without root privileges.
+     
+     *1. One-time server preparation (requires `sudo` / system administrator):*
+     ```bash
+     sudo apt update && sudo apt install -y uidmap slirp4netns dbus-user-session docker.io docker-compose-v2
+     sudo sysctl -w net.ipv4.ip_unprivileged_port_start=80
+     echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/50-rootless-docker.conf
+     
+     # Dedicated service user & linger (e.g. 'hroot')
+     sudo adduser --disabled-password --gecos "" hroot
+     sudo loginctl enable-linger hroot
+     
+     # Switch to service user (never compile or run containers as root!)
+     sudo -u hroot -i
+     ```
+     
+     *2. Start Docker daemon in user space (NO `sudo` / service user):*
+     ```bash
+     dockerd-rootless-setuptool.sh install
+     systemctl --user enable --now docker
+     ```
+   * **Option B: Standard Docker Engine (Managed via sudo):**
+     ```bash
+     sudo apt update && sudo apt install -y docker.io docker-compose-v2
+     ```
+     > [!IMPORTANT]
+     > **Security Best Practice:** Do **not** add your Linux user to the `docker` group (`sudo usermod -aG docker $USER`), as access to the Docker socket on a rootful daemon grants de-facto root privilege escalation on the host. Instead, run Docker deployment commands with `sudo docker compose` or use **Rootless Docker**.
 
 2. **Clone the `hroot` Repository:**
    ```bash

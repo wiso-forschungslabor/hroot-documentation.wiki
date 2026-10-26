@@ -123,7 +123,7 @@ Exposes low-level health checks, global module switches, design theming, and lay
 *   **Dashboard Layout** (*Dashboard-Layout*):
     Customizes the layout grid of widgets on the administrative home dashboard for different user roles (Admins, Users, Experimenters) or individual personal views.
 *   **Design & Layout** (*Design & Layout*):
-    Allows customizing the look and feel of hroot to match institutional corporate design (typography, font families, font sizes, heading styles, brand colors, logo uploads, and Shibboleth button styling).
+    Allows customizing the look and feel of hroot to match institutional corporate design (typography, font families, font sizes, heading styles, brand colors, logo uploads, Shibboleth button styling, as well as multilingual browser tab titles and navbar subtitle/recruitment system descriptions for all active locales).
 
 ---
 

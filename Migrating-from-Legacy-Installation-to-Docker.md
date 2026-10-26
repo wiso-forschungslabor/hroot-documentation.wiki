@@ -85,10 +85,8 @@ On your Ubuntu/Debian server:
 ```bash
 sudo apt update
 sudo apt install docker.io docker-compose-v2 -y
-sudo usermod -aG docker $USER
-# Log out and back in to apply group changes
 ```
-*(Note: `docker.io` installs the underlying Docker daemon/engine, while `docker-compose-v2` installs the modern `docker compose` CLI orchestration plugin).*
+*(Note: For security reasons, do not add your user to the `docker` group as it grants de-facto root access. Run deployment commands with `sudo docker compose` or configure Rootless Docker as described in [[System Requirements and Prerequisites]]).*
 
 ---
 
