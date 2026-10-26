@@ -119,3 +119,37 @@ oTree uses a built-in room feature to assign incoming participants.
 - **Token Lists & Resolved URLs**: Administrators and experimenters can review the generated survey tokens and resolved redirect URLs within enrollment details and completion views for troubleshooting and auditing.
 - **Active/Inactive Labels**: Displays active or inactive survey labels under the session management dashboard to easily track which sessions require surveys.
 
+---
+
+## 4. Multi-Wave & Grouped Surveys (Coupled Online Studies)
+
+For multi-part online studies (e.g. Wave 1, Wave 2, and Wave 3) where participants must participate across multiple waves before receiving compensation or qualifying for payouts, `hroot` provides specialized workflow automation:
+
+### I. Grouped Survey Sessions
+- Multiple survey sessions can be combined into a **Session Group** (under Session Management -> Session Groups, set to *User visits all sessions of group*).
+- Participants register once for the entire series or are booked into the group waves.
+
+### II. Sequential Gatekeeper
+- **Automated Entry Guard**: If a participant attempts to open Wave 2 before successfully completing Wave 1, access is blocked and they are redirected with an explanatory notice (`completion.must_complete_previous_part_first`).
+- **Participant Dashboard State**: If Wave 2 has opened while Wave 1 evaluation is still incomplete or not finished, the participant's dashboard displays a locked button with an amber indicator badge (*Teil 1 ausstehend* / *Part 1 pending*), preventing premature or unauthorized entry.
+
+### III. Cleaning Follow-Up Waves ("Folgetermine bereinigen")
+- **Where to Clean**:
+  - **From Wave 1 (Forward Cleanup)**: In Wave 1's participant table, click **Folgetermine bereinigen** to drop participants without completed participation from all subsequent waves.
+  - **From Wave 2 (Direct Cleanup of Pending Prior Participations)**: If prior sessions were not cleaned prior to Wave 2's start, Wave 2 automatically displays a planning warning on the dashboard (*"X Teilnehmer mit noch offener Vor-Teilnahme eingetragen"*) and an alert banner at the top of Wave 2's participant table with an immediate **Offene Vor-Teilnahmen bereinigen** action button.
+- **Preview & Filter Modal**:
+  - Identifies participants who did not participate or whose completion is not yet confirmed.
+  - Highlights participants marked as "Nicht verwendbar" (`usable: false`, e.g. due to failed attention checks or speeder detection).
+- An optional checkbox allows researchers to also exclude "Nicht verwendbar" participants from future waves if desired.
+- Clicking confirmation immediately unenrolls all selected non-completing participants from subsequent waves in that session group, avoiding accidental survey invites or follow-up processing.
+
+### IV. Survey Timeframes & Overlaps
+- **Fixed Waves (Sequentiell mit Puffer)**: Wave 1 ends before Wave 2 starts (e.g. 24–48h review window). This gives researchers ample time to review attention checks, filter data quality (`usable`), and clean future sessions before Wave 2 opens.
+- **Self-Paced / Rolling Waves (Fließender Übergang)**: If survey collection periods overlap, the automated gatekeeper ensures that individual participants can only start Wave 2 after completing Wave 1. Note that manual cleanup of incomplete respondents should be performed after Wave 1's deadline has expired to avoid dropping participants who are still within their participation window.
+
+### V. Reminder Emails & Monitoring
+- **Default Reminder Lead Time**: Initialized to **0 hours** for online surveys, ensuring reminders are sent when the survey start window actually begins.
+- **Entry Link Resolution**: The `#link` and `#survey_link` placeholders resolve automatically to the participant's secure entrance URL (`/s/:experiment_id/:token`).
+- **Dashboard Monitoring**: Scheduled upcoming surveys appear on the administrator and experimenter dashboards with start countdowns, release mode indicators (Auto vs. Manual link send), and direct integration with session planning warnings.
+
+
