@@ -1,7 +1,10 @@
 
-Starting with version 4.0, `hroot` uses a unified environment-based configuration system. All site configurations, database settings, secrets, and third-party integrations are defined in a `.env` file at the root of the project.
+Starting with version 4.0, `hroot` uses a unified environment-based configuration system. All site configurations, database settings, secrets, and third-party integrations can be viewed and edited **directly inside the web interface** without server console access, backed by a `.env` file on the server.
 
-A template is provided as [`.env.example`](.env.example). You should copy this file to `.env` and fill in the values for your installation.
+> [!TIP]
+> **Management via Site Settings (Web UI):** Administrators with the `banking_admin` role can configure all environment parameters directly in the browser: Navigate to **Site Settings -> System & Plugins -> Systemkonfiguration (.env)** (accessible via `/setup` or `/admin/options/setup`). The web interface automatically validates inputs, masks passwords, tests SMTP delivery, and safely writes changes.
+
+For initial headless deployment and command-line setups, a template is provided as [`.env.example`](.env.example). When setting up via the terminal, copy this file to `.env` and fill in the values for your installation.
 
 ---
 

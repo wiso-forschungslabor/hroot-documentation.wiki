@@ -1,4 +1,7 @@
 
+> [!NOTE]
+> This guide has been consolidated into the comprehensive chapter: **[[Calendar and Room Booking]]**.
+
 With the new version of hroot the calendar got a overhaul.
 
 ## Calendar overview

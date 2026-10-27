@@ -176,6 +176,8 @@ In `hroot`, a **Procedure** (*Ablaufplan*) is the **in-session script and chrono
 * **Session-Specific Overrides**: Experimenters can tailor the procedure for an individual session without affecting other sessions, or reset back to the parent experiment's standard protocol.
 * **Versions & Diff Comparison**: Publishing updates creates immutable version snapshots, allowing researchers to view side-by-side visual diff comparisons between revisions.
 
+* **Dedicated Guide**: See **[[Procedures (Ablaufpläne)]]** for complete step-by-step documentation on protocol authoring, template attachment, and lab clipboards.
+
 ---
 
 ## 3. Project Steps (Phases & Tasks)

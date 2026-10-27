@@ -2,7 +2,7 @@ After installing HROOT using our installation guide, you start off with a very f
 
 To prepare for your first experiments, you might want to setup some additional data: Head over to [[Settings]] where you can add your experiment locations. Also, now is a good time to author the default texts for emails sent by the system - these default texts will be copied to new experiments and can be changed by the experimenters.
 
-To learn more about the system, read [[Roles: Users, Admins, Experimenters, Banking‐Administrators]] and [[Experiments, Sessions, session types]].
+To learn more about the system, read [[Roles: Users, Admins, Experimenters, Banking‐Administrators]], [[Experiments, Sessions, session types]], and [[Monitoring, Dashboards and Reporting]].
 
 If you want to create your first experiment, read [[Managing Experiments]].
 

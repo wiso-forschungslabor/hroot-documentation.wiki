@@ -124,6 +124,8 @@ Exposes low-level health checks, global module switches, design theming, and lay
     Customizes the layout grid of widgets on the administrative home dashboard for different user roles (Admins, Users, Experimenters) or individual personal views.
 *   **Design & Layout** (*Design & Layout*):
     Allows customizing the look and feel of hroot to match institutional corporate design (typography, font families, font sizes, heading styles, brand colors, logo uploads, Shibboleth button styling, as well as multilingual browser tab titles and navbar subtitle/recruitment system descriptions for all active locales).
+*   **System Configuration (.env)** (*Systemkonfiguration (.env)* / `/setup`):
+    For users with the `banking_admin` role, provides an interactive web interface to view and modify environment variables (`.env`), such as database credentials, SMTP mail settings, application URLs, and integration keys, without direct SSH or shell access. See **[[Environment Configuration]]** for all supported parameters.
 
 ---
 

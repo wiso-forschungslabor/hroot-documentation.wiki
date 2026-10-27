@@ -231,7 +231,13 @@ Given an experiment with 2 simple sessions and 2 groups with two sessions each u
 
 If either session groups or simple sessions are filled up, parts of the email would not be displayed.
 
+> [!TIP]
+> **Looking to schedule invitations or send multi-study digests?**
+> * To configure timed waves, interval dispatches, the global `/admin/invitations` queue, or consolidated study digests, see the dedicated guide: **[[Invitations Scheduling and Digests]]**.
+> * To trigger immediate mailings for an active experiment, see **[[Inviting participants]]**.
+
 Remarks:
 
 - Please have a test experiment and send yourself an invitation email before you invite thousands of users.
-- All emails in hroot are in one language only - if you want to support multiple languages in emails, use one email which contains the text for both languages. 
+- Support for multiple languages: You can configure separate language templates via **Multilingual mode** or send a single bilingual template using **Monolingual mode**.
+
