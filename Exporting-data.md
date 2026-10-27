@@ -31,6 +31,15 @@ Administrators can create customized export templates called **Export Profiles**
    - **Fields**: Check the precise database fields and custom profile attributes to include in the output columns.
 4. Save the profile. Once created, it appears automatically as an option under the export dropdowns on the respective management pages.
 
+### Historical Participation Counts at Session Time
+When researchers examine past sessions or conduct retrospective statistical analyses, standard live counts (`#T`, `#E`, `#N`, `#V`) reflect participants' total lifetime metrics as of today. For accurate historical reconstruction, both standard exports (in Session and Participant views) and custom Export Profiles (under `Session` and `Experiment` contexts) include metrics calculated *at the exact time of that session* (counting only previous sessions where `show_in_stats = 1`):
+- `participations_count_at_session`: Total participated sessions prior to the session.
+- `showup_count_at_session`: Total showed-up sessions prior to the session.
+- `noshow_count_at_session`: Total no-shows prior to the session.
+- `usable_count_at_session`: Total usable participations prior to the session.
+
+These exact column headers are preserved in standard and profile CSV/Excel exports for seamless analysis in statistical software (e.g., R, Stata, Python).
+
 ### Reporting Settings (Socio-demographic fields)
 At the bottom of the **Exports & Reports** settings page, you can define which participant demographic fields (such as age, gender, or custom fields) should be displayed in the experiment reporting dashboard.
 - Select the target socio-demographic fields.
