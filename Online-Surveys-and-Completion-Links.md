@@ -152,4 +152,18 @@ For multi-part online studies (e.g. Wave 1, Wave 2, and Wave 3) where participan
 - **Entry Link Resolution**: The `#link` and `#survey_link` placeholders resolve automatically to the participant's secure entrance URL (`/s/:experiment_id/:token`).
 - **Dashboard Monitoring**: Scheduled upcoming surveys appear on the administrator and experimenter dashboards with start countdowns, release mode indicators (Auto vs. Manual link send), and direct integration with session planning warnings.
 
+### VI. Mixed Coupled Sessions (Lab & Survey Combinations) & Participant Experience
+`hroot` seamlessly harmonizes mixed-mode studies combining physical in-person lab sessions with online survey waves across arbitrary chain lengths:
+- **Experiment followed by Survey (e.g. Lab Experiment -> Follow-Up Survey)**:
+  - Participants are registered for both parts simultaneously upon group enrollment.
+  - Because lab participation is recorded by the experimenter, the follow-up survey remains locked on the participant's dashboard (`Vorheriger Teil ausstehend` / `Previous part pending`) until attendance at the lab is confirmed.
+- **Survey followed by Experiment (e.g. Pre-Screening Questionnaire -> Lab Experiment)**:
+  - Participants take the online pre-survey asynchronously.
+  - If a participant does not complete the pre-survey before the lab session, the lab session dashboard alerts the experimenter with an immediate cleanup action to remove non-completers prior to the lab session.
+- **Participant Portal & Dashboard Presentation**:
+  - Enrollment cards clearly highlight mixed groups with a distinct badge: **`Kombistudie (Präsenz & Online)`** (or **`Mehrteilige Online-Studie`** for multi-wave surveys).
+  - Each session part explicitly displays its format and time requirements: `[Präsenztermin]` with room and exact time slot vs. `[Online-Studie]` with flexible collection time window.
+  - On the participant dashboard, booked sessions reflect their chain context with badges like `Teil 1 von 2 (Präsenztermin)` and `Teil 2 von 2 (Online-Studie)`.
+
+
 

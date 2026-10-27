@@ -222,15 +222,20 @@ The interface provides a dynamic grid/table where rows representing individual s
     *   **Category**: Only relevant for **Mix & Match** group sign-up mode (participants must register for exactly one session from each category).
     *   **Token Source**: Choose the participant token source. If set to **upload**, a file upload input appears to attach the token file directly to that row.
 
-#### Selection and Grouping
+#### Selection, Grouping & Overlap Protection
 Sessions in the grid can be grouped together using the checkboxes on the left:
 *   **Group Selected**: Groups the checked sessions into a `SessionGroup` (assigned a distinct background color and group badge like *Group 1*, *Group 2*, etc.).
 *   **Ungroup Selected**: Removes the grouping mapping for the checked sessions.
 *   **Delete Selected**: Removes the selected rows from the batch creation list.
+*   **Real-Time Overlap Detection**: Whenever sessions are grouped or their dates/times/durations change, the grid evaluates whether sessions in the same group overlap in time. If an overlap is detected:
+    *   Affected rows immediately display a yellow warning badge (`Zeitüberschneidung!` / `Time overlap!`) with an explanatory tooltip.
+    *   A prominent alert banner appears above the batch table.
+    *   Submitting the form triggers a confirmation prompt asking whether the overlapping sessions should truly be created as planned.
 
 #### Bulk Edit Modal
 To quickly apply identical settings to multiple sessions in the grid, check the sessions and click **Bulk Edit**. This opens a modal to specify:
 *   **Location**: Predefined venue/room for the selected sessions.
+*   **Admission Mode**: Allows setting individual sessions to *Classic (In-Person)*, *Online Survey*, *Online Waiting Room*, or *QR Code*, enabling seamless batch configuration of mixed combination studies.
 *   **Duration**: Length of the sessions in minutes.
 *   **Needed & Reserve**: Total target and reserve participant counts.
 *   **Payout Settings**: Session payout amount, currency/payment types, rounding rules, and payout additions.
