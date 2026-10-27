@@ -3,10 +3,9 @@
 </p>
 
 * [[Home]]
-   1. [[About the hroot project]]
-   2. [[Features]]
-   3. [[Some terms and concepts in hroot]]
-   4. [[Software project overview]]
+   1. [[Features]]
+   2. [[Some terms and concepts in hroot]]
+   3. [[Software project overview]]
 
 1. [[Installation]]
    1. [[System Requirements and Prerequisites]]
