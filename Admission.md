@@ -29,37 +29,54 @@ hroot differentiates between four admission modes, each tailored to specific exp
 
 ## 2. Cockpit Master Header
 
-The cockpit header at the top of the session admission dashboard provides a clean, left-aligned status bar and toolbar:
+The cockpit header at the top of the session **Admission** (or in case of a survey **Monitoring / Admission**) dashboard provides a clean, left-aligned status bar and toolbar:
 - **Title & Admission Type**: Displays the active admission mode (e.g. Classic Admission, QR Code Admission, Online Waiting Room, or Online Survey).
 - **Status Badge**: Real-time status badge (Active/Open, Inactive/Closed, or Scheduled/Live Active for surveys).
 - **Action Toolbar**:
-  - `Message (All / Group)`: Quick access to live broadcasts or individual chats with participants.
+  - `Message (All / Group)`: Quick access to live broadcasts or individual chats with participants (only if Admission type is **Online Waiting Room** or **Online Survey**).  
   - `Participant Preview`: Pre-flight simulation view from the participant's perspective.
   - `Adjust Admission Configuration`: Opens the step-by-step configuration wizard modal.
   - `Open / Close Admission`: Distinctly color-coded toggle (`btn-success` / `btn-warning`) with state icons (`glyphicon-play` / `glyphicon-lock`) to enable or halt participant check-in.
 
----
+Cockpit Master Header:
+<p align="center">
+  <img src="images/05_experiment_management/admission/cockpit.png" alt="Example picture of Cockpit Master Header">
+</p>
+
 
 ## 3. Configuration Parameters & Tooltips (Wizard)
 
-All variables in the admission wizard feature explanatory tooltips (`i`-buttons) and dynamically render with the experiment's active currency symbol:
+The configuration wizard opens by pressing the **Adjust Admission Configuration** button in the cockpit master header.
 
-- **Minimum Privacy Reading Buffer (`wizard_reading_puffer`)**: Minimum duration in seconds that participants must spend reviewing the consent/privacy notice before becoming eligible for the seat lottery draw.
+All variables in the admission wizard feature explanatory tooltips (`i`-buttons) and dynamically render with the experiment's active currency symbol. Some of thse settings are:
+
+- **Minimum Reading Time Privacy (`wizard_reading_puffer`)**: Minimum duration in seconds that participants must spend reviewing the consent/privacy notice before becoming eligible for the seat lottery draw.
 - **Seat Draw Time Window (`wizard_draw_duration`)**: Duration in seconds of the animated lottery countdown phase in the waiting room.
-- **Queue Compensation per Minute (`wizard_queue_compensation`)**: Compensation per minute of waiting time in the online waiting room until the draw or release (displayed in the session's active currency, e.g. €/min or CHF/min).
-- **Waiting Room Opens Before Start (`wizard_wr_opens_before`)**: Lead time in minutes before scheduled session start when participants can enter the waiting room lounge.
-- **Waiting Room Closes After Start / No-Show Deadline (`wizard_wr_closes_after`)**: Grace period in minutes after session start, after which latecomers are locked out and recorded as no-shows.
-- **Draw Delay After Start (`wizard_wr_draw_delay`)**: Delay in minutes after official session start time before the automated lottery begins, allowing late-connecting participants to complete check-in.
-- **Show-Up Fee for Non-Drawn Participants (`wizard_wr_showup_fee`)**: Fixed compensation credited to on-time participants who could not be accommodated with an active seat (overbooking reserve).
+- **Waiting queue compensation (`wizard_queue_compensation`)**: Compensation per minute of waiting time in the online waiting room until the draw or release (displayed in the session's active currency, e.g. €/min or CHF/min).
+- **Waiting room opens before start (`wizard_wr_opens_before`)**: Lead time in minutes before scheduled session start when participants can enter the waiting room lounge.
+- **Waiting room closes after start (`wizard_wr_closes_after`)**: Grace period in minutes after session start, after which latecomers are locked out and recorded as no-shows.
+- **Draw delay (`wizard_wr_draw_delay`)**: Delay in minutes after official session start time before the automated lottery begins, allowing late-connecting participants to complete check-in.
+- **Show-up fee for unseated participants (`wizard_wr_showup_fee`)**: Fixed compensation credited to on-time participants who could not be accommodated with an active seat (overbooking reserve).
+
+Cut-out from the Configuration Wizard:
+<p align="center">
+  <img src="images/05_experiment_management/admission/wizard.png" alt="A cut-out picture from the Configuration Wizard.">
+</p>
 
 ---
 
 ## 4. Communication & Reminder Actions (Tab 4)
 
 In the **Link Dispatch & Reminders** tab, administrators can:
-- Review the total number of invited, dispatched, and checked-in participants.
+- Review the total number of invited participants, sent invitations, and checked-in participants.
 - Use **Compose Message (Broadcast / Chat)** to dispatch direct announcements, links, or instructions to all or selected session participants.
 - Inspect the automated session email reminder status (active/inactive and lead hours) with a direct link to configure reminder email templates.
+
+Link Dispatch & Reminders:
+<p align="center">
+  <img src="images/05_experiment_management/admission/link_dispatcher.png" alt="Image of the 4th tab: Link Dispatch & Reminders">
+</p>
+
 
 ---
 
