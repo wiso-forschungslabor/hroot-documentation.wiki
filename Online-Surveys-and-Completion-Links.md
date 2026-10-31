@@ -16,9 +16,16 @@ This page describes how `hroot` integrates with external survey platforms (like 
 
 For online surveys, instead of conducting them in a physical laboratory, participants can click a customized external link to start. To track whether participants actually complete the survey and reward them accordingly, `hroot` uses **Completion Links (Callbacks)**.
 
+Information on the current status of the survey are shown in **Monitoring / Admission**:
+
+<p align="center">
+  <img src="images/05_experiment_management/admission/survey/survey_status.png" alt="An image of an example survey status.">
+</p>
+
+
 ### Admission Type
 
-To use Online Surveys, your Experiment or Session must have the Admission Type set to **Online-Survey (`survey`)**. For an overview of other admission procedures in `hroot`, see the [[Entrance]] documentation.
+To use Online Surveys, your Experiment or Session must have the Admission Type set to **Online-Survey (`survey`)**. For an overview of other admission procedures in `hroot`, see [[Admission]].
 
 ### How it Works
 
@@ -42,6 +49,12 @@ To use Online Surveys, your Experiment or Session must have the Admission Type s
      - **Participated** (`#T`) is **not checked**
      - Slot is released (`release_slot!`) and payment is set to `0`. This allows them to register for other sessions of the same experiment.
    - **Re-participation Allowed** (`re-participation`): Participant did not complete but is allowed to sign up for other sessions in the same experiment (`#E` checked, `#R` checked, `#T` unchecked).
+
+Information on show-up, completion status and whether the participant is online, as well as the live chat may be accessed in **Monitoring/Admission**:
+
+<p align="center">
+  <img src="images/05_experiment_management/admission/survey/participant_list.png" alt="An image of an example participant list, with each of th epossible information.">
+</p>
 
 ### Slot Management & Circuit Breaker
 
