@@ -4,6 +4,16 @@ Depending on whether your study is conducted in a physical laboratory, asynchron
 
 ---
 
+## Table of Contents
+
+1. [Overview of the Four Admission Types](#1-overview-of-the-four-admission-types)
+2. [Cockpit Master Header](#2-cockpit-master-header)
+3. [Configuration Parameters & Tooltips (Wizard)](#3-configuration-parameters--tooltips-wizard)
+4. [Communication & Reminder Actions](#4-communication--reminder-actions-tab-4)
+5. [Sub-Guides & Detailed Setup](5-sub-guides--detailed-setup)
+
+---
+
 ## 1. Overview of the Four Admission Types
 
 hroot differentiates between four admission modes, each tailored to specific experimental setups and participant check-in workflows:

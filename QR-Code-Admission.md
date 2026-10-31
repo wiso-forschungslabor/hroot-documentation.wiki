@@ -3,7 +3,14 @@ The **QR-Code Admission (`qr_code`)** system is designed to streamline and autom
 
 ---
 
-## How It Works
+## Table of Contents
+
+1. [How It Works](#1-how-it-works)
+2. [Configuration & Options](#2-configuration--options)
+
+---
+
+## 1. How It Works
 
 1.  **Code Distribution**: When a participant registers for a session configured with the QR-Code Admission type, they automatically receive a unique QR code.
     *   The QR code is embedded in the registration confirmation email.
@@ -18,7 +25,7 @@ The **QR-Code Admission (`qr_code`)** system is designed to streamline and autom
 
 ---
 
-## Configuration & Options
+## 2. Configuration & Options
 
 To utilize QR-Code Admission, configure the following settings in your Experiment or Session:
 
