@@ -7,7 +7,7 @@ This page describes how `hroot` integrates with external survey platforms (like 
 
 1. [Setup Overview](#1-setup-overview)
 2. [Integration Examples (Redirects)](#2-integration-examples-redirects)
-3. [Survey Sets & Participant Surveys](#3-survey-sets--participant-surveys)
+3. [Multi-Wave & Grouped Surveys (Coupled Online Studies)](#3-multi-wave--grouped-surveys-coupled-online-studies)
 
 
 ---
@@ -121,23 +121,7 @@ oTree uses a built-in room feature to assign incoming participants.
 
 ---
 
-## 3. Survey Sets & Participant Surveys
-
-`hroot` features an integrated **Survey System** to administer profiles, registration, and screening surveys directly inside the application, reducing the need for external platforms for basic participant screening.
-
-### I. Survey Questions & Sets
-- **Survey Questions**: Admins can define custom survey questions under the admin menu. Questions support various input formats and can be paired with pools.
-- **Survey Sets**: Group questions together into a `SurveySet`. Sets can be configured as administrative views, screening sets, or profile surveys.
-
-### II. Integration & Flows
-- **Profile Surveys**: Automatically prompted on the user's dashboard or account settings.
-- **Screening Surveys**: Prompted during enrollment to screen eligible participants before allowing them to sign up for specific sessions.
-- **Token Lists & Resolved URLs**: Administrators and experimenters can review the generated survey tokens and resolved redirect URLs within enrollment details and completion views for troubleshooting and auditing.
-- **Active/Inactive Labels**: Displays active or inactive survey labels under the session management dashboard to easily track which sessions require surveys.
-
----
-
-## 4. Multi-Wave & Grouped Surveys (Coupled Online Studies)
+## 3. Multi-Wave & Grouped Surveys (Coupled Online Studies)
 
 For multi-part online studies (e.g. Wave 1, Wave 2, and Wave 3) where participants must participate across multiple waves before receiving compensation or qualifying for payouts, `hroot` provides specialized workflow automation:
 
