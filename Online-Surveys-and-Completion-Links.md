@@ -66,9 +66,12 @@ To prevent online studies from running out of control, `hroot` features built-in
 
 ## 2. Integration Examples (Redirects)
 
+  <img src="images/05_experiment_management/admission/survey/participant-survey-links.png" alt="An image of an example survey status." align="right" width="40%">
+
 Below are detailed configuration examples for popular survey and experiment engines. 
 
 In `hroot`, you can define these settings under the **Participation & Survey Links** section of your experiment. Use the placeholder chips to inject variables dynamically.
+
 
 ### I. oTree
 oTree uses a built-in room feature to assign incoming participants.
@@ -120,7 +123,7 @@ oTree uses a built-in room feature to assign incoming participants.
 
 ## 3. Survey Sets & Participant Surveys
 
-`hroot` features an integrated **Survey System** to administer profile, registration, and screening surveys directly inside the application, reducing the need for external platforms for basic participant screening.
+`hroot` features an integrated **Survey System** to administer profiles, registration, and screening surveys directly inside the application, reducing the need for external platforms for basic participant screening.
 
 ### I. Survey Questions & Sets
 - **Survey Questions**: Admins can define custom survey questions under the admin menu. Questions support various input formats and can be paired with pools.
