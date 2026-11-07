@@ -20,7 +20,5 @@ The integrated Surveý System is managed under **Site Settings -> Profile & Scre
 ## 2. Integration & Flows
 - **Profile Surveys**: Automatically prompted on the user's dashboard or account settings. (**Experiment Screening -> ASsociated Experiment: None**)
 - **Screening Surveys**: Prompted during enrollment to screen eligible participants before allowing them to sign up for specific sessions.
-- **Token Lists & Resolved URLs**: Administrators and experimenters can review the generated survey tokens and resolved redirect URLs within enrollment details and completion views for troubleshooting and auditing.
-- **Active/Inactive Labels**: Displays active or inactive survey labels under the session management dashboard to easily track which sessions require surveys.
 
 ---
