@@ -56,7 +56,7 @@
    6. [[Inviting participants]]
    7. [[Invitations Scheduling and Digests]]
    8. [[Session management]]
-   9. [[Participant Screening and Screening Sets]]
+   9. [[Screening participants]]
    10. [[Waiting list]]
    11. [[Admission]]
        * [[QR Code Admission]]
