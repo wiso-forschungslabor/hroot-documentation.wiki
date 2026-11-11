@@ -93,10 +93,17 @@ Because the previous installation was managed via rootful Docker, ensure your un
 From this point forward, **never run `sudo docker` again**. Simply launch HROOT with your regular user account:
 
 ```bash
-# Pull the latest image layers
+# 1. Authenticate Rootless Docker with GitHub Container Registry (GHCR)
+# Because the rootless daemon runs under your unprivileged user account, credentials
+# previously stored for root (/root/.docker/config.json) are not shared. Re-authenticate here:
+source .env 2>/dev/null || true
+echo "$UPDATE_GITHUB_TOKEN" | docker login ghcr.io -u "$UPDATE_GITHUB_USER" --password-stdin
+# (Alternatively: echo "<YOUR_PAT>" | docker login ghcr.io -u <YOUR_GITHUB_USER> --password-stdin)
+
+# 2. Pull the latest image layers
 docker compose pull
 
-# Start all services
+# 3. Start all services
 docker compose up -d
 
 # Verify startup logs
