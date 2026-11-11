@@ -100,7 +100,7 @@ source .env 2>/dev/null || true
 echo "$UPDATE_GITHUB_TOKEN" | docker login ghcr.io -u "$UPDATE_GITHUB_USER" --password-stdin
 # (Alternatively: echo "<YOUR_PAT>" | docker login ghcr.io -u <YOUR_GITHUB_USER> --password-stdin)
 
-# 2. Pull the latest image layers
+# 2. Pull the latest image layers (or use ./bin/update)
 docker compose pull
 
 # 3. Start all services
@@ -109,6 +109,15 @@ docker compose up -d
 # Verify startup logs
 docker compose logs -f web
 ```
+
+> [!TIP]
+> **Troubleshooting `not found: not found` during `docker compose pull`:**  
+> If pulling fails with `failed to copy: httpReadSeeker ... not found: not found`, GitHub Container Registry rejected access. This happens if the PAT in `.env` has expired or lacks the `read:packages` scope.  
+> You can simply run HROOT's built-in update tool:
+> ```bash
+> ./bin/update
+> ```
+> It automatically tests your GitHub token, prompts for a new Classic PAT if expired, saves it in `.env`, and executes the pull safely.
 
 ---
 

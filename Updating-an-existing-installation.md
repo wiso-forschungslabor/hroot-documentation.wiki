@@ -62,24 +62,49 @@ Administrators can check for updates and trigger upgrades directly within the we
 
 ---
 
-## 2. Docker Update with Precompiled Image (`docker compose pull`)
+## 2. Docker Update with Precompiled Image (`./bin/update` or `docker compose pull`)
 
 *Best for: Production Docker setups managed via command line or automated server cronjobs.*
 
-1. **Create a quick database backup:**
+### Recommended Method: Automated Interactive Update Tool (`./bin/update`)
+
+HROOT provides a dedicated update command that automatically verifies your GitHub Personal Access Token (PAT), prompts for renewal if expired, creates a database backup, and pulls the latest images:
+
+```bash
+cd ~/hroot
+./bin/update
+```
+*(If you are running from outside the repo, you can also run: `curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/update | bash`)*
+
+---
+
+### Manual Method: Step-by-Step CLI Commands
+
+If you prefer executing update commands manually:
+
+1. **Verify / Authenticate with GitHub Container Registry (GHCR):**
+   ```bash
+   # Load credentials and log in to GHCR
+   source .env 2>/dev/null || true
+   echo "$UPDATE_GITHUB_TOKEN" | docker login ghcr.io -u "$UPDATE_GITHUB_USER" --password-stdin
+   ```
+   > [!NOTE]
+   > If pulling fails with `failed to copy: httpReadSeeker ... not found: not found`, your GitHub Personal Access Token (PAT) has expired or lacks the `read:packages` scope. Generate a new Classic PAT at https://github.com/settings/tokens, update `UPDATE_GITHUB_TOKEN` in `.env`, and re-authenticate.
+
+2. **Create a quick database backup:**
    ```bash
    docker compose exec db mysqldump -u hroot -p${DATABASE_PASSWORD} ${DATABASE_NAME:-hroot_production} > backup_pre_update_$(date +%F).sql
    ```
-2. **Pull the latest precompiled Docker image from `ghcr.io`:**
+3. **Pull the latest precompiled Docker image from `ghcr.io`:**
    ```bash
    docker compose pull
    ```
-3. **Restart containers with the updated image:**
+4. **Restart containers with the updated image:**
    ```bash
    docker compose up -d
    ```
    *The container entrypoint automatically executes `db:prepare` to apply any new database schema migrations.*
-4. **Verify container logs:**
+5. **Verify container logs:**
    ```bash
    docker compose logs -f web cron
    ```
