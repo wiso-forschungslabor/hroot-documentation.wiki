@@ -85,6 +85,10 @@ systemctl --user daemon-reload
 
 # Enable and start user systemd service
 systemctl --user enable --now docker
+
+# Ensure your shell automatically connects to the Rootless Docker socket:
+grep -q "DOCKER_HOST" ~/.bashrc || echo 'export DOCKER_HOST=unix:///run/user/$UID/docker.sock' >> ~/.bashrc
+export DOCKER_HOST=unix:///run/user/$UID/docker.sock
 ```
 
 Verify that Rootless Docker is active:
@@ -115,8 +119,9 @@ Because the previous installation was managed via rootful Docker, ensure your un
 ---
 
 ### Step 6: Start HROOT Unprivileged
-From this point forward, **never run `sudo docker` again**. Simply launch HROOT with your regular user account:
+From this point forward, **never run `sudo docker` again**. Simply launch HROOT with your regular user account.
 
+#### Option A: Using Pre-built GHCR Images (Standard)
 ```bash
 # 1. Authenticate Rootless Docker with GitHub Container Registry (GHCR)
 # Because the rootless daemon runs under your unprivileged user account, credentials
@@ -129,6 +134,19 @@ echo "$UPDATE_GITHUB_TOKEN" | docker login ghcr.io -u "$UPDATE_GITHUB_USER" --pa
 docker compose pull
 
 # 3. Start all services
+docker compose up -d
+
+# Verify startup logs
+docker compose logs -f web
+```
+
+#### Option B: Building Images Locally (Self-Compiled / Custom Fork)
+If you build container images directly from source (e.g. `docker-compose.build.yml` or local Dockerfile):
+```bash
+# 1. Build images in user space (no GHCR token required)
+docker compose build
+
+# 2. Start all services
 docker compose up -d
 
 # Verify startup logs
