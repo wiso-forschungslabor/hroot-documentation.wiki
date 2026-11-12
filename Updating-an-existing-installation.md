@@ -1,5 +1,3 @@
-# Updating an Existing Installation
-
 This guide covers all update workflows for `hroot`, ranging from seamless **One-Click In-App updates** to manual bare-metal command-line upgrades.
 
 > [!IMPORTANT]
