@@ -18,6 +18,7 @@ Administrators can configure languages dynamically without restarting the server
 4. **Custom Formats:** Adjust date formats (e.g. `DD.MM.YYYY` vs `YYYY-MM-DD`), 12h/24h time display, and currency symbols per language under the format settings.
 5. **Add New Languages:** Use the **Add Language** button to introduce a new language code and copy strings from an existing template.
 6. **Live-Edit Translation Mode:** Activate the *Live-Edit Mode* to display clickable pencil icons next to any UI label and translate strings directly on the screen (saved as database overrides).
+7. **Current System Time & Timezone Display:** A live system clock and timezone indicator are displayed directly above the format settings, showing the exact server time that controls invitation dispatching, reminders, and deadline enforcement.
 
 ### Method B: Environment-Based Default (`.env` / Setup Assistant)
 
