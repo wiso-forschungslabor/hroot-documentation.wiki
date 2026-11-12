@@ -74,6 +74,15 @@ Switch to (or remain logged in as) your unprivileged service user and start the 
 # Initialize Docker in user space (~/.local/share/docker)
 dockerd-rootless-setuptool.sh install
 
+# Note: If the service fails to start with "iptables failed: ... Permission denied (you must be root)",
+# configure RootlessKit to execute in the isolated network namespace:
+mkdir -p ~/.config/systemd/user/docker.service.d
+cat << 'EOF' > ~/.config/systemd/user/docker.service.d/override.conf
+[Service]
+Environment="DOCKERD_ROOTLESS_ROOTLESSKIT_DETACH_NETNS=false"
+EOF
+systemctl --user daemon-reload
+
 # Enable and start user systemd service
 systemctl --user enable --now docker
 ```
