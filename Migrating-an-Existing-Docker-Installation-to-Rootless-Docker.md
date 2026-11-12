@@ -50,7 +50,11 @@ echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/50-rootle
 grep -q "^$USER:" /etc/subuid || echo "$USER:100000:65536" | sudo tee -a /etc/subuid
 grep -q "^$USER:" /etc/subgid || echo "$USER:100000:65536" | sudo tee -a /etc/subgid
 
-# 4. Enable linger so user services continue running after logout and on boot
+# 4. Load required iptables kernel modules for user-namespace NAT
+sudo modprobe ip_tables iptable_nat iptable_mangle iptable_raw
+printf "ip_tables\niptable_nat\niptable_mangle\niptable_raw\n" | sudo tee /etc/modules-load.d/rootless-docker.conf
+
+# 5. Enable linger so user services continue running after logout and on boot
 sudo loginctl enable-linger $USER
 ```
 
