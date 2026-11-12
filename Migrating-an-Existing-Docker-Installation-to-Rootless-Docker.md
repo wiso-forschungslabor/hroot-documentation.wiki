@@ -50,9 +50,12 @@ echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/50-rootle
 grep -q "^$USER:" /etc/subuid || echo "$USER:100000:65536" | sudo tee -a /etc/subuid
 grep -q "^$USER:" /etc/subgid || echo "$USER:100000:65536" | sudo tee -a /etc/subgid
 
-# 4. Load required iptables kernel modules for user-namespace NAT
+# 4. Load required iptables kernel modules and use legacy iptables (Debian/Ubuntu)
+# Note: iptables-nft causes 'Could not fetch rule set generation id: Permission denied' in rootless mode
 sudo modprobe ip_tables iptable_nat iptable_mangle iptable_raw
 printf "ip_tables\niptable_nat\niptable_mangle\niptable_raw\n" | sudo tee /etc/modules-load.d/rootless-docker.conf
+sudo update-alternatives --set iptables /usr/sbin/iptables-legacy
+sudo update-alternatives --set ip6tables /usr/sbin/ip6tables-legacy
 
 # 5. Enable linger so user services continue running after logout and on boot
 sudo loginctl enable-linger $USER
