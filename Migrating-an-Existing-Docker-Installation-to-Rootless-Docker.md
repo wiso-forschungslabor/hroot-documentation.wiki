@@ -46,9 +46,9 @@ sudo apt update && sudo apt install -y uidmap slirp4netns dbus-user-session dock
 sudo sysctl -w net.ipv4.ip_unprivileged_port_start=80
 echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/50-rootless-docker.conf
 
-# 3. Configure subuid and subgid (if not already present)
-echo "$USER:100000:65536" | sudo tee -a /etc/subuid
-echo "$USER:100000:65536" | sudo tee -a /etc/subgid
+# 3. Configure subuid and subgid (if not already present - ensure no duplicate entries!)
+grep -q "^$USER:" /etc/subuid || echo "$USER:100000:65536" | sudo tee -a /etc/subuid
+grep -q "^$USER:" /etc/subgid || echo "$USER:100000:65536" | sudo tee -a /etc/subgid
 
 # 4. Enable linger so user services continue running after logout and on boot
 sudo loginctl enable-linger $USER
