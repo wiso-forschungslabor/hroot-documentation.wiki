@@ -66,15 +66,19 @@ Administrators can check for updates and trigger upgrades directly within the we
 
 *Best for: Production Docker setups managed via command line or automated server cronjobs.*
 
-### Recommended Method: Automated Interactive Update Tool (`./bin/update`)
+### Recommended Method: Automated Interactive Update Tool (`update.sh` or `./bin/update`)
 
 HROOT provides a dedicated update command that automatically verifies your GitHub Personal Access Token (PAT), prompts for renewal if expired, creates a database backup, and pulls the latest images:
 
 ```bash
+# Option A: Run directly from your HROOT directory
 cd ~/hroot
 ./bin/update
+
+# Option B: Run via one-line curl command
+cd ~/hroot
+curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/update.sh | bash
 ```
-*(If you are running from outside the repo, you can also run: `curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/update | bash`)*
 
 ---
 

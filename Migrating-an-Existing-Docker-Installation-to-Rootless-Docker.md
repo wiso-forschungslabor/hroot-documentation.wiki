@@ -116,6 +116,8 @@ docker compose logs -f web
 > You can simply run HROOT's built-in update tool:
 > ```bash
 > ./bin/update
+> # Or via one-liner:
+> curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/update.sh | bash
 > ```
 > It automatically tests your GitHub token, prompts for a new Classic PAT if expired, saves it in `.env`, and executes the pull safely.
 
