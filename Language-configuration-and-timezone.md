@@ -1,40 +1,84 @@
-### Language configuration
+### Language & Timezone Configuration
 
-The user interface of hroot can be used in different languages. System defaults are defined in `config/application.rb` and environment files, but administrators can also manage languages and translate strings dynamically directly within the web UI.
+HROOT provides full multi-language capabilities and configurable timezone handling. In modern Docker-based installations (v4.0+), both languages and timezones are managed seamlessly via the **Web UI** and the **`.env` configuration file**—editing backend Ruby files is no longer necessary.
 
-#### File-Based Configuration (System Setup)
-Developers and system administrators can customize the available locales in the backend via `config/application.rb`:
+---
 
-    config.locales = [:en, :de]
-    config.locale_names = {:en => 'English (en)', :de => 'Deutsch (de)'}
+## 1. Language Configuration
 
-If you only want to provide an English user interface, change this to:
+HROOT allows participants and administrators to use the system in English, German, Spanish, French, Italian, and Czech, or add custom translations.
 
-    config.locales = [:en]
-    config.locale_names = {:en => 'English (en)'}
+### Method A: UI-Based Management (Recommended)
 
-You can set the default locale with:
+Administrators can configure languages dynamically without restarting the server:
 
-    config.i18n.default_locale = :en   # English as default
+1. Navigate to **Options → Translations** (`/options/translation`).
+2. **Manage Active Languages:** Check or uncheck languages in the table to control which languages are displayed in the language selector dropdown for users.
+3. **Set Default Language:** Select the radio button in the **Default** column next to your preferred language (e.g. German or English) and click **Update Language Settings**. When a new participant visits HROOT for the first time, this language will be selected automatically.
+4. **Custom Formats:** Adjust date formats (e.g. `DD.MM.YYYY` vs `YYYY-MM-DD`), 12h/24h time display, and currency symbols per language under the format settings.
+5. **Add New Languages:** Use the **Add Language** button to introduce a new language code and copy strings from an existing template.
+6. **Live-Edit Translation Mode:** Activate the *Live-Edit Mode* to display clickable pencil icons next to any UI label and translate strings directly on the screen (saved as database overrides).
 
-or:
+### Method B: Environment-Based Default (`.env` / Setup Assistant)
 
-    config.i18n.default_locale = :de   # German as default
+The global fallback locale used before database initialization is defined in `.env`:
 
-When a user visits hroot for the first time, the default locale is chosen. The language choice of the user is stored in a cookie, in case the user opts for a different locale.
+```ini
+# Default system fallback language (en, de, es, fr, it, cs)
+I18N_FALLBACK_LOCALE=en
+```
 
-#### UI-Based Language Management & Live-Edit Mode
-Administrators can configure translations dynamically via the **Site Settings** under the **Translations & Languages** tab.
+You can also adjust this setting in the **Setup Assistant** (`/setup`) under the general settings tab.
 
-*   **Manage & Add Languages:** Add new languages (such as Spanish or French) by providing a locale code, native name, and selecting a template language to copy strings from. Custom languages can be activated/deactivated, renamed, or deleted directly in the UI.
-*   **Live-Edit Mode:** Allows administrators to translate UI elements in real-time. When enabled, pencil icons appear next to translatable strings. Clicking them opens an interface where you can save changes as a *Database Override* or write them directly into the underlying *YAML locale files*.
+> [!NOTE]
+> **Legacy / Developer Note:**  
+> In older HROOT v3 setups, locales had to be hardcoded in `config/application.rb` (`config.locales = [...]`). In HROOT v4+, locales are loaded dynamically from YAML files and database settings. **Do not edit `config/application.rb` in Docker deployments**, as manual file edits inside containers are overwritten during updates.
 
-For a detailed setup guide, see the **Translations & Languages** section on the [[Settings]] page.
+---
 
-### Time zone of the server
+## 2. Server Timezone Configuration
 
-You can set the timezone of the server with
+Accurate timezone configuration ensures that experiment session schedules, calendar exports (ICS), participant reminder emails, and automated cancellation deadlines reflect your laboratory's local time.
 
-    config.time_zone = 'Berlin'
+### Method A: `.env` File (Recommended)
 
-You can run `rake time:zones:all` to see all possible time zone values.
+In modern HROOT installations, the timezone is configured in `.env` using standard IANA timezone identifiers:
+
+```ini
+# Timezone for database timestamps, calendar schedules, and notifications
+APP_TIMEZONE=Europe/Berlin
+```
+
+When started via Docker Compose, this environment variable is automatically passed to:
+- The Linux system clock of all containers (`TZ: ${APP_TIMEZONE}`)
+- The Rails application runtime (`config.time_zone`)
+- The internal Cron scheduler for invitation dispatching
+
+After modifying `APP_TIMEZONE` in `.env`, restart your containers to apply the change:
+```bash
+docker compose up -d
+```
+
+### Method B: Web-Based Setup Assistant
+
+Administrators can also select the timezone from a dropdown list within the browser:
+1. Open the Setup Assistant at `/setup` (or `/setup?view=tabs`).
+2. Navigate to the **Server & Logging** tab.
+3. Choose your laboratory's local timezone from the **APP_TIMEZONE** dropdown.
+4. Save settings (the wizard automatically updates `.env` and restarts the web worker).
+
+### Finding Supported Timezone Identifiers
+
+Common timezone identifiers:
+- `Europe/Berlin` (Central European Time)
+- `Europe/London` (Greenwich Mean Time / British Summer Time)
+- `Europe/Zurich` (Swiss Time)
+- `America/New_York` (Eastern Time)
+- `America/Chicago` (Central Time)
+- `America/Los_Angeles` (Pacific Time)
+- `UTC` (Universal Coordinated Time)
+
+To view the complete list of available timezone names supported by your system, run:
+```bash
+docker compose exec web bin/rails time:zones:all
+```
