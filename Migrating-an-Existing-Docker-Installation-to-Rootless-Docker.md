@@ -38,14 +38,19 @@ sudo docker compose exec db mysqldump -u hroot -p${DATABASE_PASSWORD} ${DATABASE
 Run these one-time commands as administrator to install rootless helper utilities, allow unprivileged binding to ports 80/443, and enable background process persistence:
 
 ```bash
-# 1. Install user-namespace tools and session bus (Ubuntu/Debian)
-sudo apt update && sudo apt install -y uidmap slirp4netns dbus-user-session docker.io docker-compose-v2
+# 1. Install user-namespace tools, session bus, and rootless extras (Ubuntu/Debian)
+# Note: For Docker CE, install docker-ce-rootless-extras; for Ubuntu docker.io setups, see Step 4 below.
+sudo apt update && sudo apt install -y uidmap slirp4netns dbus-user-session docker-ce-rootless-extras docker-compose-v2
 
 # 2. Allow unprivileged ports for standard HTTP/HTTPS (< 1024)
 sudo sysctl -w net.ipv4.ip_unprivileged_port_start=80
 echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/50-rootless-docker.conf
 
-# 3. Enable linger so user services continue running after logout and on boot
+# 3. Configure subuid and subgid (if not already present)
+echo "$USER:100000:65536" | sudo tee -a /etc/subuid
+echo "$USER:100000:65536" | sudo tee -a /etc/subgid
+
+# 4. Enable linger so user services continue running after logout and on boot
 sudo loginctl enable-linger $USER
 ```
 
@@ -55,6 +60,10 @@ sudo loginctl enable-linger $USER
 Switch to (or remain logged in as) your unprivileged service user and start the rootless daemon:
 
 ```bash
+# If dockerd-rootless-setuptool.sh is not found (command not found), install the rootless binaries in user space:
+# curl -fsSL https://get.docker.com/rootless | sh
+# export PATH=$HOME/bin:$PATH
+
 # Initialize Docker in user space (~/.local/share/docker)
 dockerd-rootless-setuptool.sh install
 
