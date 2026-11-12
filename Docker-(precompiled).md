@@ -154,6 +154,17 @@ Administrators can check for updates and trigger system upgrades directly in the
 
 *For a detailed comparison of all update methods (including CLI and source-build updates), see **[[Updating an existing installation]]**.*
 
+> [!TIP]
+> **Command-Line Updates (`./bin/update` or `update.sh`):**  
+> You can also update from the command line at any time. The automated update tool validates your GitHub PAT token, creates a pre-update database backup, and pulls the newest images:
+> ```bash
+> cd ~/hroot
+> ./bin/update
+> 
+> # Or via one-liner:
+> curl -fsSL https://raw.githubusercontent.com/wiso-forschungslabor/hroot-documentation/master/update.sh | bash
+> ```
+
 ---
 
 ## 7. Server Reboot & Autostart Behavior
