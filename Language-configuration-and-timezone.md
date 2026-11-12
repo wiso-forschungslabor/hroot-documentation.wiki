@@ -12,7 +12,7 @@ HROOT allows participants and administrators to use the system in English, Germa
 
 Administrators can configure languages dynamically without restarting the server:
 
-1. Navigate to **Options → Translations** (`/options/translation`).
+1. Navigate to **Options → Translations** (`/admin/options/translation` via *Optionen → Sprache & Übersetzung*).
 2. **Manage Active Languages:** Check or uncheck languages in the table to control which languages are displayed in the language selector dropdown for users.
 3. **Set Default Language:** Select the radio button in the **Default** column next to your preferred language (e.g. German or English) and click **Update Language Settings**. When a new participant visits HROOT for the first time, this language will be selected automatically.
 4. **Custom Formats:** Adjust date formats (e.g. `DD.MM.YYYY` vs `YYYY-MM-DD`), 12h/24h time display, and currency symbols per language under the format settings.
@@ -59,13 +59,16 @@ After modifying `APP_TIMEZONE` in `.env`, restart your containers to apply the c
 docker compose up -d
 ```
 
-### Method B: Web-Based Setup Assistant
+### Method B: Web-Based Setup Assistant (`/setup`)
 
-Administrators can also select the timezone from a dropdown list within the browser:
+Banking administrators (or during first-run deployment) can also configure the timezone via the browser wizard without opening a terminal:
 1. Open the Setup Assistant at `/setup` (or `/setup?view=tabs`).
-2. Navigate to the **Server & Logging** tab.
-3. Choose your laboratory's local timezone from the **APP_TIMEZONE** dropdown.
-4. Save settings (the wizard automatically updates `.env` and restarts the web worker).
+2. Navigate to the **Basic Configuration** tab.
+3. Choose your laboratory's local timezone from the **APP_TIMEZONE** dropdown list.
+4. Save settings (the wizard validates the timezone, writes it to `.env`, and reloads the application environment).
+
+> [!NOTE]
+> The server timezone cannot be changed in the regular **Options** (`/admin/options`) area, as changing the runtime timezone affects container system clocks, database timestamp parsers, and cron scheduling jobs.
 
 ### Finding Supported Timezone Identifiers
 
